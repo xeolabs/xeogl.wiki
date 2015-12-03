@@ -1,11 +1,11 @@
 This document is aimed at developers who want to know a little more about the internal design of [xeoEngine](xeoEngine).
 
 # API
-xeoEngine is abstract and data-driven on the outside, while highly-performant on the inside. Like [SceneJS](SceneJS), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its data-driven API), without sacrificing internal performance.  
+xeoEngine is abstract and data-driven on the outside, while highly-performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its data-driven API), without sacrificing internal performance.  
 
-Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a nice friendly ***logically-oriented*** design at its highest layer (the API) and a  ***performance-oriented*** design at its lowest layer (which drives WebGL). 
+Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a nice friendly **logically-oriented** design at its highest layer (the API) and a  **performance-oriented** design at its lowest layer (which drives WebGL). 
 
-Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques which I'll describe here.
+Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques, which I'll summarize here.
 
 ### Components and properties
 A xeoEngine scene is a soup of various types [components]() that are tied together into entities by [GameObjects]().
@@ -83,4 +83,4 @@ Care was taken when setting the size of the time budget. When too small, the tas
 ### Render graph compilation
 High-performance engines don't typically traverse the scene graph each time they need to render a frame. That's because they would be needlessly visiting entities that are not even visible, and because scene graphs are usually designed in a logically-oriented way that is efficient for updating, but not for rendering. 
 
-xeoEngine deals with this by dynamically compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), batched and sorted in order to issue calls to WebGL in the most optimal order possible.
+Like  [SceneJS](http://scenejs.org), xeoEngine deals with this by dynamically compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), batched and sorted in order to issue calls to WebGL in the most optimal order possible.
