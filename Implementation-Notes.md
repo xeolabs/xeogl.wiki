@@ -3,7 +3,7 @@ This document is aimed at developers who want to know a little more about the in
 # API
 xeoEngine is abstract and data-driven on the outside, while highly-performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its data-driven API), without sacrificing internal performance.  
 
-Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a nice friendly **logically-oriented** design at its highest layer (the API) and a  **performance-oriented** design at its lowest layer (which drives WebGL). 
+Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a nice friendly *logically-oriented* design at its highest layer (the API) and a  *performance-oriented* design at its lowest layer (which drives WebGL). 
 
 Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques, which I'll summarize here.
 
