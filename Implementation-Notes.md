@@ -15,16 +15,16 @@ Table of Contents
 
 
 # API
-xeoEngine is abstract and data-driven on the outside, while highly-performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its data-driven API), without sacrificing internal performance.  
+xeoEngine is abstract and data-driven on the outside, while highly performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its API), without sacrificing internal performance.  
 
 Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a nice friendly *logically-oriented* design at its highest layer (the API) and a  *performance-oriented* design at its lowest layer (which drives WebGL). 
 
 Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques, which I'll summarize here.
 
 ### Components and properties
-A xeoEngine scene is a soup of various types [components]() that are tied together into entities by [GameObjects]().
+As described on its [project page](http://xeoengine.org), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into entities by [GameObjects](http://xeoengine.org/docs/classes/GameObject.html).
 
-xeoEngine components expose their state via *properties*, rather than getter and setter methods. This is largely sugar, to make the API feel a bit lighter to code with. It also has benefits for documentation, where we document a single property instead of a pair of accessor methods, and also for API cleanliness, where we have a neat semantic mapping of property names to their update events.
+xeoEngine components expose their state via *properties*, rather than getter and setter methods. This is largely sugar, to make the API feel a bit lighter to code with. It also has benefits for documentation, where we document a single property instead of a pair of accessor methods. It's also great for API cleanliness, where we have a neat semantic mapping of property names to their update events.
 
 Compare the following two expressions - note how the property style is so much quicker to type and read:
 ````Javascript
@@ -35,7 +35,7 @@ myRotate.angle += 0.5;
 myRotate.setAngle(myRotate.getAngle() + 0.5);
 ````
 
-In a 3D engine, properties will always need to set some sort of dirty flag when modified, to signal the engine that it needs to update the view etc. Internally, xeoEngine's component classes define their properties using [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty), via a little bit of abstractifying sugar. The snippet below shows the general idea:   
+In a 3D engine, properties will always need to set some sort of dirty flag when modified, to signal the engine that it needs to update the view etc. The snippet below shows how properties are defined in xeoEngine's component class definitions, using a sort of shorthand form that internally translates into [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty) calls.    
 
 ````Javascript
 var XEO.MyComponent = XEO.Component.extend({
@@ -85,7 +85,54 @@ unneccessary work done by xeoEngine.
 ### Caching
 xeoEngine caches computation results wherever it can, to avoid needlessly recomputing them. An example is
 
+#### Scratch variables
+````Javascript
+XEO.Scene = XEO.Component.extend({
+
+    //...
+    
+    pick: (function () {
+
+        //...
+
+        var tempVec2 = XEO.math.vec2();
+
+        //..
+
+        return function (params) {
+
+            params = params || {};
+
+            params.canvasPos = params.canvasPos || tempVec2;
+
+            //...
+        }
+
+    })()
+});
+````
+
+#### Caching callbacks
+In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet is taken from the CameraFlight component, which flies the camera to a specified position. On each scene "tick" event, we're updating the camera position to animate it. 
 TODO: example of caching of callbacks to avoid GC
+````Javascript  
+XEO.CameraFlight = XEO.Component.extend({
+
+    /** Initiates a camera flight animation
+     */
+    flyTo: function (params, callback, scope) {
+
+        //...
+
+        this.scene.on("tick", this._update, this);
+    },
+
+    _update: function () {
+        // Update the camera animation
+        //...
+    }
+});
+````
 
 ### Instancing
 
