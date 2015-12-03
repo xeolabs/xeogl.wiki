@@ -1,5 +1,19 @@
 This document is aimed at developers who want to know a little more about the internal design of [xeoEngine](xeoEngine).
 
+Table of Contents
+=================
+
+  * [API](#api)
+      * [Components and properties](#components-and-properties)
+  * [Performance](#performance)
+      * [Lazy evaluation](#lazy-evaluation)
+      * [Batching](#batching)
+      * [Caching](#caching)
+      * [Instancing](#instancing)
+      * [Task queuing](#task-queuing)
+      * [Render graph compilation](#render-graph-compilation)
+
+
 # API
 xeoEngine is abstract and data-driven on the outside, while highly-performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its data-driven API), without sacrificing internal performance.  
 
