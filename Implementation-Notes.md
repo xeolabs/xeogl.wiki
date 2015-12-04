@@ -86,26 +86,27 @@ game loop. Because we're generally interseted in the most recent of these sorts 
 unneccessary work done by xeoEngine.
 
 ### Caching
-xeoEngine caches computation results wherever it can, to avoid needlessly recomputing them. An example is
+xeoEngine caches as much as it can, in order to avoid re-computation and garbage collection. As of writing this, garbage 
+collection is looking pretty low so far (but there's always room for improvement):
 
-#### Scratch Variables
+<img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/garbageCollection.png" width="100%">
+
+The [Scene]() class' [pick]() method is an example of where variables, such as vectors, are cached in a closure to be 
+reused by the method:
+
 ````Javascript
 XEO.Scene = XEO.Component.extend({
 
     //...
     
-    pick: (function () {
-
-        //...
+    pick: (function () {        
 
         var tempVec2 = XEO.math.vec2();
 
         //..
 
         return function (params) {
-
             params = params || {};
-
             params.canvasPos = params.canvasPos || tempVec2;
 
             //...
@@ -115,7 +116,6 @@ XEO.Scene = XEO.Component.extend({
 });
 ````
 
-#### Caching Callbacks
 In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet is taken from the CameraFlight component, which flies the camera to a specified position. On each scene "tick" event, we're updating the camera position to animate it. 
 TODO: example of caching of callbacks to avoid GC
 ````Javascript  
