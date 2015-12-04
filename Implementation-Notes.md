@@ -1,3 +1,5 @@
+![](https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg)
+
 This document is aimed at developers who want to know a little more about the internal design of [xeoEngine](xeoEngine).
 
 Table of Contents
@@ -12,8 +14,6 @@ Table of Contents
       * [Instancing](#instancing)
       * [Task queuing](#task-queuing)
       * [Render graph compilation](#render-graph-compilation)
-
-![](https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg)
 
 # API
 xeoEngine is abstract and data-driven on the outside, while highly performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its API), without sacrificing internal performance.  
