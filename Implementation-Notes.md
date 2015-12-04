@@ -16,7 +16,7 @@ Contents
       * [Render Graph Compilation](#render-graph-compilation)
 
 # API Design
-xeoEngine is abstract and data-driven on the outside, while highly performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its API), without sacrificing internal performance.  
+xeoEngine is abstract and data-driven on the outside, while highly performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to "[program to the interface]"(https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its API), without sacrificing internal performance.  
 
 Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a user-friendly *logically-oriented* design at its highest layer (the scene graph API) and a WebGL-friendly *performance-oriented* design at its lowest layer (the renderer). 
 
@@ -86,13 +86,10 @@ game loop. Because we're generally interseted in the most recent of these sorts 
 unneccessary work done by xeoEngine.
 
 ### Caching
-xeoEngine caches as much as it can, in order to avoid re-computation and garbage collection. As of writing this, garbage 
-collection is looking pretty low so far (but there's always room for improvement):
+xeoEngine caches as much as it can, in order to avoid garbage collection and re-computation.
 
-<img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/garbageCollection.png" width="100%">
-
-The [Scene]() class' [pick]() method is an example of where variables, such as vectors, are cached in a closure to be 
-reused by the method:
+The snippet below, from the [Scene]() class' [pick]() method, is an example of how xeoEngine caches variables in  
+of vector objects that are cached in a closure: 
 
 ````Javascript
 XEO.Scene = XEO.Component.extend({
@@ -102,7 +99,6 @@ XEO.Scene = XEO.Component.extend({
     pick: (function () {        
 
         var tempVec2 = XEO.math.vec2();
-
         //..
 
         return function (params) {
@@ -116,8 +112,11 @@ XEO.Scene = XEO.Component.extend({
 });
 ````
 
-In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet is taken from the CameraFlight component, which flies the camera to a specified position. On each scene "tick" event, we're updating the camera position to animate it. 
-TODO: example of caching of callbacks to avoid GC
+We also try to cache callbacks, wherever practical. In xeoEngine, any method that accepts a callback also accepts an 
+optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class 
+member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet below is 
+taken from the CameraFlight component, which flies the camera to a specified position. On each scene "tick" event, 
+we're updating the camera position to animate it. 
 ````Javascript  
 XEO.CameraFlight = XEO.Component.extend({
 
