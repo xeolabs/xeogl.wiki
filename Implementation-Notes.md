@@ -1,6 +1,6 @@
-![](https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg)
-
 This document is aimed at developers who want to know a little more about the internal design of [xeoEngine](xeoEngine).
+
+![](https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg)
 
 Table of Contents
 =================
