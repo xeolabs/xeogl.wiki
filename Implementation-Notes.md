@@ -2,27 +2,27 @@ This document is aimed at developers who want to know a little more about the in
 
 ![](https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg)
 
-Table of Contents
+Contents
 =================
 
-  * [API](#api)
-      * [Components and properties](#components-and-properties)
+  * [API Design](#api)
+      * [Components and Properties](#components-and-properties)
   * [Performance](#performance)
-      * [Lazy evaluation](#lazy-evaluation)
+      * [Lazy Evaluation](#lazy-evaluation)
       * [Batching](#batching)
       * [Caching](#caching)
       * [Instancing](#instancing)
-      * [Task queuing](#task-queuing)
-      * [Render graph compilation](#render-graph-compilation)
+      * [Task Queuing](#task-queuing)
+      * [Render Graph Compilation](#render-graph-compilation)
 
-# API
+# API Design
 xeoEngine is abstract and data-driven on the outside, while highly performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its API), without sacrificing internal performance.  
 
 Therefore, like many 3D engines, xeoEngine's implementation is layered like an onion, with a user-friendly *logically-oriented* design at its highest layer (the scene graph API) and a WebGL-friendly *performance-oriented* design at its lowest layer (the renderer). 
 
 Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques, which I'll summarize here.
 
-### Components and properties
+### Components and Properties
 As described on its [website](http://xeoengine.org), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into entities by [GameObjects](http://xeoengine.org/docs/classes/GameObject.html).
 
 xeoEngine components expose their state via *properties*, rather than getter and setter methods. This is largely sugar, to make the API feel a bit lighter to code with. It also has benefits for documentation, where we document a single property instead of a pair of accessor methods. It's also great for API cleanliness, where we have a neat semantic mapping of property names to their update events.
@@ -86,7 +86,7 @@ unneccessary work done by xeoEngine.
 ### Caching
 xeoEngine caches computation results wherever it can, to avoid needlessly recomputing them. An example is
 
-#### Scratch variables
+#### Scratch Variables
 ````Javascript
 XEO.Scene = XEO.Component.extend({
 
@@ -113,7 +113,7 @@ XEO.Scene = XEO.Component.extend({
 });
 ````
 
-#### Caching callbacks
+#### Caching Callbacks
 In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet is taken from the CameraFlight component, which flies the camera to a specified position. On each scene "tick" event, we're updating the camera position to animate it. 
 TODO: example of caching of callbacks to avoid GC
 ````Javascript  
@@ -137,12 +137,12 @@ XEO.CameraFlight = XEO.Component.extend({
 
 ### Instancing
 
-### Task queuing
+### Task Queuing
 When a xeoEngine component needs to perform some non-trivial task, such as generating some geometry or a matrix, it will push the task to a [FIFO queue]() for execution on the next frame. On each frame, xeoEngine pops and executes as many tasks as possible, within a per-frame time budget, leaving behind in the queue any tasks that didn’t get a chance to run within the budget, to be processed on subsequent frames. 
 
 Care was taken when setting the size of the time budget. When too small, the task queue tends to grow large with the backlog of tasks, and interactivity gets sluggish with all the late processing. When too big, the FPS will stutter whenever there is a surge of tasks and xeoEngine attempts to execute too many of them on each frame.     
 
-### Render graph compilation
+### Render Graph Compilation
 High-performance engines don't typically traverse the scene graph each time they need to render a frame. That's because they would be needlessly visiting entities that are not even visible, and because scene graphs are usually designed in a logically-oriented way that is efficient for updating, but not for rendering. 
 
 Like  [SceneJS](http://scenejs.org), xeoEngine deals with this by dynamically compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), batched and sorted in order to issue calls to WebGL in the most optimal order possible.
