@@ -13,7 +13,7 @@ Table of Contents
       * [Task queuing](#task-queuing)
       * [Render graph compilation](#render-graph-compilation)
 
-![](https://github.com/github/xeoengine/blob/master/assets/images/blackboard.jpg)
+![](https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg)
 
 # API
 xeoEngine is abstract and data-driven on the outside, while highly performant on the inside. Like [SceneJS](http://scenejs.org), xeoEngine's design philosophy is always to ["program to the interface"](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) (ie. its API), without sacrificing internal performance.  
