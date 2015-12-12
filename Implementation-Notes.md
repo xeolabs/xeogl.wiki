@@ -1,4 +1,4 @@
-This document is aimed at developers who want to know a little more about the internal design of [xeoEngine](xeoEngine).
+This document is aimed at developers who want to know a little more about the internal workings of [xeoEngine](xeoEngine).
 
 <img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg" width="100%">
 
@@ -89,8 +89,7 @@ unneccessary work done by xeoEngine.
 ### Caching
 xeoEngine caches as much as it can, in order to avoid garbage collection and re-computation.
 
-The snippet below, from the [Scene]() class' [pick]() method, is an example of how xeoEngine caches variables in  
-of vector objects that are cached in a closure: 
+The snippet below, from the [Scene](http://xeoengine.org/docs/classes/Scene.html) class' [pick](http://xeoengine.org/docs/classes/Scene.html#method_pick) method, is an example of how xeoEngine caches variables in a closure: 
 
 ````Javascript
 XEO.Scene = XEO.Component.extend({
@@ -116,7 +115,7 @@ XEO.Scene = XEO.Component.extend({
 We also try to cache callbacks, wherever practical. In xeoEngine, any method that accepts a callback also accepts an 
 optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class 
 member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet below is 
-taken from the CameraFlight component, which flies the camera to a specified position. On each scene "tick" event, 
+taken from the [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) component, which flies the camera to a specified position. On each scene "tick" event, 
 we're updating the camera position to animate it. 
 ````Javascript  
 XEO.CameraFlight = XEO.Component.extend({
@@ -139,8 +138,10 @@ XEO.CameraFlight = XEO.Component.extend({
 
 ### Instancing
 
+TODO
+
 ### Task Queuing
-When a xeoEngine component needs to perform some non-trivial task, such as generating some geometry or a matrix, it will push the task to a [FIFO queue]() for execution on the next frame. On each frame, xeoEngine pops and executes as many tasks as possible, within a per-frame time budget, leaving behind in the queue any tasks that didn’t get a chance to run within the budget, to be processed on subsequent frames. 
+When a xeoEngine component needs to perform some non-trivial task, such as generating some geometry or a matrix, it will push the task to a FIFO queue for execution on the next frame. On each frame, xeoEngine pops and executes as many tasks as possible, within a per-frame time budget, leaving behind in the queue any tasks that didn’t get a chance to run within the budget, to be processed on subsequent frames. 
 
 Care was taken when setting the size of the time budget. When too small, the task queue tends to grow large with the backlog of tasks, and interactivity gets sluggish with all the late processing. When too big, the FPS will stutter whenever there is a surge of tasks and xeoEngine attempts to execute too many of them on each frame.     
 
@@ -148,3 +149,5 @@ Care was taken when setting the size of the time budget. When too small, the tas
 High-performance engines don't typically traverse the scene graph each time they need to render a frame. That's because they would be needlessly visiting entities that are not even visible, and because scene graphs are usually designed in a logically-oriented way that is efficient for updating, but not for rendering. 
 
 Like  [SceneJS](http://scenejs.org), xeoEngine deals with this by dynamically compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), batched and sorted in order to issue calls to WebGL in the most optimal order possible.
+
+(Work in progress)
