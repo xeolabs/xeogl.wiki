@@ -140,6 +140,17 @@ When a xeoEngine component needs to perform some non-trivial task, such as gener
 
 Care was taken when setting the size of the time budget. When too small, the task queue tends to grow large with the backlog of tasks, and interactivity gets sluggish with all the late processing. When too big, the FPS will stutter whenever there is a surge of tasks and xeoEngine attempts to execute too many of them on each frame.     
 
+Tasks may be scheduled on xeoEngine using the ````scheduleTask```` method, like so:
+
+````Javascript
+ var callback = function() { ... }; // Callback to perform the task
+ var scope = this; // Scope on which to execute the callback
+
+ XEO.scheduleTask(callback, scope);
+````
+
+Using this public API method, the application layer can push its own tasks to the task queue, if desired, to have them executed within the per-frame time budget, alongside as the xeoEngine components' tasks.
+
 ### Render Graph Compilation
 High-performance engines don't typically traverse the scene graph each time they need to render a frame. That's because they would be needlessly visiting entities that are not even visible, and because scene graphs are usually designed in a logically-oriented way that is efficient for updating, but not for rendering. 
 
