@@ -9,7 +9,7 @@ xeoEngine's scene graph is designed to be simple and logical to use, however tha
 #### State Sorting
 The state sorting mentioned earlier is crucial to performance. The sort order is chosen to make WebGL do the 
    least amount of thrashing with binding and unbinding textures and geometry, while at the same time enforcing the 
-   *render binning* set up by [Layer](http://xeoengine.org/docs/classes/Layer.html) and [Stage](http://xeoengine.org/docs/classes/Stage.html) components, 
+   *render binning* set up by [Stage](http://xeoengine.org/docs/classes/Stage.html) and [Layer](http://xeoengine.org/docs/classes/Layer.html) components, 
    as well as the *transparency binning* (opaque objects before transparent objects for alpha blending) set up by [Modes](http://xeoengine.org/docs/classes/Modes.html) components. 
     
 The snippet below, taken from WebGL renderer at the core of xeoEngine as of writing this page, assigns sort keys to the objects within the 
