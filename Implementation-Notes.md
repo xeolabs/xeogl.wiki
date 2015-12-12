@@ -156,6 +156,7 @@ xeoEngine's scene graph is designed to be simple and logical to use, however tha
  traverse when rendering each frame, especially if we're trying to sustain 60FPS. xeoEngine deals with this by dynamically 
  compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph 
  consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), 
- batched and sorted in order to issue calls to WebGL in the most optimal order possible.
+ batched and sorted, to apply them in most optimal order possible. As the scene graph changes, xeoEngine internally keeps 
+  the render graph synchronized.
 
 TODO: info on renderer implementation - how state sort keys are computed etc
