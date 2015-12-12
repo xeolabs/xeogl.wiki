@@ -82,9 +82,7 @@ geometry or transforms updating, but it´s not until you
 reference the Boundary3D´s **aabb** or **obb** properties that it actually builds its extents from the current state of the geometry and transforms.
 
 ### Batching
-Many updates in xeoEngine, such as input, matrix cakculations or canvas size updates, are batched and processed on the next 
-game loop. Because we're generally interseted in the most recent of these sorts of updates, this helps reduce the amount of 
-unneccessary work done by xeoEngine.
+Many updates in xeoEngine, such as input, matrix calculations or canvas size updates, are batched and processed on the next game loop. Because we're generally interested in the most recent of these sorts of updates, this helps reduce the amount of unnecessary work done.
 
 ### Caching
 xeoEngine caches as much as it can, in order to avoid garbage collection and re-computation.
@@ -112,10 +110,7 @@ XEO.Scene = XEO.Component.extend({
 });
 ````
 
-We also try to cache callbacks, wherever practical. In xeoEngine, any method that accepts a callback also accepts an 
-optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class 
-member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet below is 
-taken from the [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) component, which flies the camera to a specified position. On each scene "tick" event, 
+We also try to cache callbacks, wherever practical. In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet below is taken from the [CameraFlight] (http://xeoengine.org/docs/classes/CameraFlight.html) component, which flies the camera to a specified position. On each scene "tick" event, 
 we're updating the camera position to animate it. 
 ````Javascript  
 XEO.CameraFlight = XEO.Component.extend({
