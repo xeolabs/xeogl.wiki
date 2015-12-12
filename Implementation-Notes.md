@@ -160,12 +160,14 @@ xeoEngine's scene graph is designed to be simple and logical to use, however tha
   the render graph synchronized.
 
 #### State Sorting
-The state chunk sorting is crucial to performance. The ordering of the chunks is intended to cause WebGL to do the 
+The state chunk sorting mentioned earlier is crucial to performance. The sort order that's chosen is intended to make WebGL do the 
    least amount of thrashing with binding and unbinding textures and geometry, while at the same time enforcing the 
    *render binning* set up by [Layer](http://xeoengine.org/docs/classes/Layer.html) and [Stage](http://xeoengine.org/docs/classes/Stage.html) nodes. 
     
-The snippet below, taken from WebGL renderer at the core of xeoEngine as of writing this page, assigns state sort keys to objects within the 
-  render graph. Hopefully that can give you some insight into xeoEngine's state chunk sorting.     
+The snippet below, taken from WebGL renderer at the core of xeoEngine as of writing this page, assigns sort keys to objects within the 
+  render graph. Hopefully that gives some insight into how sort keys are generated. When rendering the objects, the state chunks 
+  of each object will then be applied in the object-sorted order, determined by the sort key on each object. 
+       
 
 ````Javascript
     /**
