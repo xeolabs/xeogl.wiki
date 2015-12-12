@@ -159,4 +159,30 @@ xeoEngine's scene graph is designed to be simple and logical to use, however tha
  batched and sorted, to apply them in most optimal order possible. As the scene graph changes, xeoEngine internally keeps 
   the render graph synchronized.
 
-TODO: info on renderer implementation - how state sort keys are computed etc
+The state chunk sorting is crucial to performance. The ordering of the chunks is intended to cause WebGL to do the 
+   least amount of thrashing with binding and unbinding textures and geometry, while at the same time enforcing the 
+   *render binning* set up by [Layer]() and [Stage]() nodes. 
+    
+The snippet below, taken from WebGL renderer at the core of xeoEngine as of writing this page, assigns state sort keys to objects within the 
+  render graph. Hopefully that can give you some insight into xeoEngine's state chunk sorting.     
+
+````Javascript
+    /**
+     * Generates object state sort keys
+     */
+    XEO.renderer.Renderer.prototype._makeStateSortKeys = function () {
+        var object;
+        for (var i = 0, len = this._objectListLen; i < len; i++) {
+            object = this._objectList[i];
+      
+            object.sortKey =
+                ((object.stage.priority + 1) * 10000000000000000)
+                + ((object.modes.transparent ? 2 : 1) * 100000000000000)
+                + ((object.layer.priority + 1) * 10000000000000)
+                + ((object.program.id + 1) * 100000000)
+                + ((object.material.id + 1) * 10000)
+                + object.geometry.id;
+            }
+        }
+    };
+````
