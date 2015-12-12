@@ -152,8 +152,10 @@ Tasks may be scheduled on xeoEngine using the ````scheduleTask```` method, like 
 Using this public API method, the application layer can push its own tasks to the task queue, if desired, to have them executed within the per-frame time budget, alongside as the xeoEngine components' tasks.
 
 ### Render Graph Compilation
-High-performance engines don't typically traverse the scene graph each time they need to render a frame. That's because they would be needlessly visiting entities that are not even visible, and because scene graphs are usually designed in a logically-oriented way that is efficient for updating, but not for rendering. 
+xeoEngine's scene graph is designed to be simple and logical to use, however that also makes it inefficient for xeoEngine to 
+ traverse when rendering each frame, especially if we're trying to sustain 60FPS. xeoEngine deals with this by dynamically 
+ compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph 
+ consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), 
+ batched and sorted in order to issue calls to WebGL in the most optimal order possible.
 
-Like  [SceneJS](http://scenejs.org), xeoEngine deals with this by dynamically compiling the scene graph to an internal *render graph* that is very efficient to traverse and render. The render graph consists of nodes containing chunks of state changes to apply to WebGL (variable loads, buffer binds, draw calls etc), batched and sorted in order to issue calls to WebGL in the most optimal order possible.
-
-(Work in progress)
+TODO: info on renderer implementation - how state sort keys are computed etc
