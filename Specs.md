@@ -1,4 +1,4 @@
-#Coordinate System and Units
+###Coordinate System and Units
 
 xeoEngine uses a right-handed coordinate system, that is, the cross product of x and y yields z. glTF defines the y axis as up.
 
