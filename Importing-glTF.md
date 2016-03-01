@@ -1,4 +1,3 @@
-[Lindsay Kay](), February 16, 2016
 
 |[<img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/glTFGearbox.png" width="100%">](http://xeoengine.org/examples/#importing_gltf_gearbox)|
 |--------------------------|
