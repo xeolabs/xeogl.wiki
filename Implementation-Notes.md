@@ -23,7 +23,7 @@ Therefore, like many 3D engines, xeoEngine's implementation is layered like an o
 Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques, which I'll summarize here.
 
 ### Components and Properties
-As described on its [website](http://xeoengine.org#concepts), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into entities by [Entities](http://xeoengine.org/docs/classes/Entity.html).
+As described on its [website](http://xeoengine.org#concepts), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into drawables by [Entities](http://xeoengine.org/docs/classes/Entity.html).
 
 <img src="http://xeoengine.org/assets/images/conceptScene.png">
 
