@@ -23,7 +23,7 @@ Therefore, like many 3D engines, xeoEngine's implementation is layered like an o
 Consequently, much of xeoEngine's implementation is about efficiently synchronizing state between those layers, using a few common game engine techniques, which I'll summarize here.
 
 ### Components and Properties
-As described on its [website](http://xeoengine.org#concepts), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into entities by [GameObjects](http://xeoengine.org/docs/classes/GameObject.html).
+As described on its [website](http://xeoengine.org#concepts), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into entities by [Entities](http://xeoengine.org/docs/classes/Entity.html).
 
 <img src="http://www.gliffy.com/go/publish/image/7304207/L.png">
 
@@ -77,7 +77,7 @@ Pretty much every property setter in the engine will do the following:
 # Performance
 ### Lazy evaluation
 xeoEngine tries to lazy-compute things only once they are actually needed. An example of this are the boundaries of geometries and objects. When you get,
-say, a worldBoundary from a GameObject, you get a Boundary3D instance that fires "update" events whenever it´s extents change as a result of the GameObjectś 
+say, a worldBoundary from a Entity, you get a Boundary3D instance that fires "update" events whenever it´s extents change as a result of the Entityś 
 geometry or transforms updating, but it´s not until you 
 reference the Boundary3D´s **aabb** or **obb** properties that it actually builds its extents from the current state of the geometry and transforms.
 
