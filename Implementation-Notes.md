@@ -25,7 +25,7 @@ Consequently, much of xeoEngine's implementation is about efficiently synchroniz
 ### Components and Properties
 As described on its [website](http://xeoengine.org#concepts), a xeoEngine scene is a soup containing various types [components](http://xeoengine.org/docs/classes/Component.html) that are tied together into entities by [Entities](http://xeoengine.org/docs/classes/Entity.html).
 
-<img src="http://www.gliffy.com/go/publish/image/7304207/L.png">
+<img src="http://xeoengine.org/assets/images/conceptScene.png">
 
 xeoEngine components expose their state as *properties*, rather than via accessor methods. This is largely sugar, to make the API feel a bit lighter to code with. It also has benefits for documentation, where we document a single property instead of a pair of accessor methods. It's also great for API cleanliness, where we have a neat semantic mapping of property names to their update events.
 
