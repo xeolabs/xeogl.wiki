@@ -1,4 +1,4 @@
-This document is aimed at developers who want to know a little more about the internal workings of [xeoEngine](xeoEngine).
+This document is aimed at developers who want to know a little more about the internal workings of [xeoEngine](http://xeoengine.org).
 
 <img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/blackboard.jpg" width="100%">
 
@@ -38,6 +38,8 @@ myRotate.on("angle", function (angle) {
     this.log("angle updated: " + angle);
 });
 ````
+
+TODO: A caveat about not directly-modifying array properties.
 
 The snippet below shows how properties are defined on xeoEngine component classes. In this example, we're extending the [Component](http://xeoengine.org/docs/classes/Component) 
  base class to create a custom MyComponent subclass that has a single "foo" property. The getter and setter functions 
@@ -157,36 +159,36 @@ Using this public API method, the application layer can push its own tasks to th
 xeoEngine's scene graph is designed to be simple and logical to use. However, that would make it inefficient to 
  traverse directly when rendering each frame, especially if we're trying to sustain 60FPS. xeoEngine deals with this by dynamically 
  compiling the scene graph to an internal *render graph* that's very efficient to traverse and render. The render graph 
- consists nodes, each corresponding to an [Entity](http://xeoengine.org/docs/classes/Entity), containing chunks of WebGL state changes (variable loads, buffer binds, draw calls etc), 
- that are batched and sorted, so as to apply them in the most optimal order possible. As the scene graph changes, xeoEngine internally keeps 
-  the render graph synchronized.
+ is a list of nodes, each corresponding to an [Entity](http://xeoengine.org/docs/classes/Entity). The nodes contains chunks of WebGL state changes (uniforms, buffers, draw calls etc) 
+ and are batched and sorted so as to apply them in the most optimal order possible. As the scene graph changes, xeoEngine internally keeps 
+  the render graph synchronized accordingly.
 
 #### State Sorting
 The state chunk sorting mentioned earlier is crucial to performance. The sort order chosen for xeoEngine is intended to make WebGL do the 
    least amount of thrashing when binding and unbinding buffers for [Textures](http://xeoengine.org/docs/classes/Texture) and [Geometries](http://xeoengine.org/docs/classes/Geometry), while at the same time enforcing the *render binning* set up by [Layer](http://xeoengine.org/docs/classes/Layer.html) and [Stage](http://xeoengine.org/docs/classes/Stage.html) components, 
-   as well as the *transparency binning* (ie. to render all opaque Entities before transparent Entities for alpha blending) set up by [Modes](http://xeoengine.org/docs/classes/Modes.html) components. 
+   as well as the *transparency binning* (ie. to render all opaque nodes before transparent nodes for alpha blending) set up by [Modes](http://xeoengine.org/docs/classes/Modes.html) components. 
     
-The snippet below, taken from WebGL renderer at the core of xeoEngine as of writing this page, assigns sort keys to Entities within the 
-  render graph. Hopefully that gives some insight into how sort keys are generated. When rendering the Entities, the state chunks 
+The snippet below, taken from WebGL renderer at the core of xeoEngine as of writing this page, assigns sort keys to nodes within the 
+  render graph. Hopefully that gives some insight into how sort keys are generated. When rendering the nodes, the state chunks 
   of each Entity will then be applied in the sorted order, as determined by the sort keys. 
        
 
 ````Javascript
     /**
-     * Generates entity state sort keys
+     * Generates state sorting keys on render graph nodes
      */
     XEO.renderer.Renderer.prototype._makeStateSortKeys = function () {
-        var entity;
-        for (var i = 0, len = this._entityListLen; i < len; i++) {
-            entity = this._entityList[i];
+        var node;
+        for (var i = 0, len = this._nodeListLen; i < len; i++) {
+            node = this._nodeList[i];
       
-            entity.sortKey =
-                ((entity.stage.priority + 1) * 10000000000000000)
-                + ((entity.modes.transparent ? 2 : 1) * 100000000000000)
-                + ((entity.layer.priority + 1) * 10000000000000)
-                + ((entity.program.id + 1) * 100000000)
-                + ((entity.material.id + 1) * 10000)
-                + entity.geometry.id;
+            node.sortKey =
+                ((node.stage.priority + 1) * 10000000000000000)
+                + ((node.modes.transparent ? 2 : 1) * 100000000000000)
+                + ((node.layer.priority + 1) * 10000000000000)
+                + ((node.program.id + 1) * 100000000)
+                + ((node.material.id + 1) * 10000)
+                + node.geometry.id;
             }
         }
     };
