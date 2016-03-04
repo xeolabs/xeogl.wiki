@@ -206,7 +206,7 @@ canvasBoundary.on("updated", function() {
 ````
 
 ### Flying a camera to an entity
-Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly the [Camera](http://xeoengine.org/docs/classes/Camera.html) to look entities:
+Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly the [Camera](http://xeoengine.org/docs/classes/Camera.html) to look at entities:
 ````javascript
 var cameraFlight = new XEO.CameraFlight(); 
 cameraFlight.flyTo("gearbox#n273348_washer-node_3.entity.0");
@@ -218,7 +218,7 @@ This CameraFlight is flying the default scene Camera to the World-space boundary
 For convenience, a Model holds its components in a [Collection](http://xeoengine.org/docs/classes/Collection.html), 
 which allows us to process them as a set, to do things like iterate over them, get their collective boundary etc.
 
-Iterate over the Components in a Collection like so:
+Iterate over the Components in a Model's Collection like so:
 ````javascript
 var components = gearboxModel.collection.components;
 for (var id in components) {
