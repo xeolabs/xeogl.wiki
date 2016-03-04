@@ -1,3 +1,4 @@
+**DRAFT**
 
 |[<img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/glTFGearbox.png" width="100%">](http://xeoengine.org/examples/#importing_gltf_gearbox)|
 |--------------------------|
@@ -5,13 +6,12 @@
 
 |[<img src="http://xeoengine.org/assets/images/gltf/glTF_explorer_medium.png" width="100%">](http://xeoengine.org/examples/#demos_ui_explorer)|[<img src="http://xeoengine.org/assets/images/gltf/glTF_flyTo_medium.png" width="100%">](http://xeoengine.org/examples/#boundaries_flyToBoundary)|[<img src="http://xeoengine.org/assets/images/gltf/glTF_buggy_medium.jpg" width="100%">](http://xeoengine.org/examples/#importing_gltf_buggy)|[<img src="http://xeoengine.org/assets/images/gltf/glTF_reciprocatingSaw_medium.png" width="100%">](http://xeoengine.org/examples/#importing_gltf_ReciprocatingSaw)|[<img src="http://xeoengine.org/assets/images/gltf/glTF_duck_medium.png" width="100%">](http://xeoengine.org/examples/#importing_gltf_duck)|
 |----------|---------|----------|-----------|----------|
-|[Entity Explorer Demo](http://xeoengine.org/examples/#demos_ui_explorer)|[Flying to Boundaries](http://xeoengine.org/examples/#boundaries_flyToBoundary)|[Buggy](http://xeoengine.org/examples/#importing_gltf_buggy)|[Reciprocating Saw](http://xeoengine.org/examples/#importing_gltf_ReciprocatingSaw)|[Duck with Texture](http://xeoengine.org/examples/#importing_gltf_duck)|
+|[Entity Explorer Demo](http://xeoengine.org/examples/#demos_ui_explorer)|[Flying to Boundaries](http://xeoengine.org/examples/#boundaries_flyToBoundary)|[Buggy](http://xeoengine.org/examples/#importing_gltf_buggy)|[Reciprocating Saw](http://xeoengine.org/examples/#importing_gltf_ReciprocatingSaw)|[Duck](http://xeoengine.org/examples/#importing_gltf_duck)|
 
 
 Contents
 ========
 
-  * [Contents](Importing-glTF.md#contents)
   * [Introduction](Importing-glTF.md#introduction)
     * [Motivation](Importing-glTF.md#motivation)
   * [Techniques](Importing-glTF.md#techniques)
@@ -137,7 +137,7 @@ applied. Each Entity provides its Local boundary as a [Boundary3D](http://xeoeng
 which we can then get OBB and AABB representations: 
   
 ````javascript
-var washer = gearbox.scene.components["gearbox#n273348_washer-node_3.entity0"];
+var washer = gearbox.scene.components["gearbox#n273348_washer-node_3.entity.0"];
 
 var localBoundary = washer.localBoundary;
 
@@ -180,7 +180,7 @@ We can also fly the [Camera](http://xeoengine.org/docs/classes/Camera.html) to l
 
 ````javascript
 var cameraFlight = new XEO.CameraFlight(); // Uses default Camera in the default Scene
-cameraFlight.flyTo("gearbox#n273348_washer-node_3.entity0");
+cameraFlight.flyTo("gearbox#n273348_washer-node_3.entity.0");
 ````
 
 ### Iterating over components
@@ -251,6 +251,11 @@ var center = worldBoundary.center; // 3D point
 
 ## Transforming a Model
 
+Like Entities, Models can be attached to the leaves of transform hierarchies, to scale, rotate and translate 
+them within the World coordinate system. 
+
+Transform hierarchies can be attached through Model constructors: 
+
 ````javascript
 var gearbox = new XEO.Model({
         id: "gearbox",
@@ -273,6 +278,7 @@ var gearbox = new XEO.Model({
         })
     });
 ````
+Alternatively, following xeoEngine's emphasis on complete scene mutability, existing Model instances can be dynamically attached to transform hierarchies: 
 
 ````javascript
 gearbox.transform = new XEO.Scale({
@@ -292,20 +298,16 @@ gearbox.transform = new XEO.Scale({
     });
 ````
 
-# Supported glTF Elements
+We can then animate the transforms in the usual way:
 
-| glTF Element | xeoEngine Component   | Component ID | Notes |
-|--------------|-----------------------|--------------|-------|
-| mesh         | [XEO.Entity]()        |5#n274242_hub-node_1.entity_0           |       |
-|              | [XEO.Geometry]()      |              |       |
-|              | [XEO.Transform]()     |              |       |
-|              | [XEO.Translate]()     |              |       |
-|              | [XEO.Rotate]()        |              |       |
-|              | [XEO.Scale]()         |              |       |
-|              | [XEO.PhongMaterial]() |              |       |
-|              | [XEO.Texture]()       |              |       |
+````javascript
+// Update the angle on the Rotate component
+gearbox.transform.angle++;
 
+// Update the Translation component
+gearbox.transform.parent.xyz = [2,0,0];
 
+````
 
 # Acknowledgements
 
