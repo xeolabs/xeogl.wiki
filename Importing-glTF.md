@@ -125,7 +125,7 @@ by "transform" to distinguish the transform's ID from other components loaded fr
 
 ### Accessing entities
 
-We can also access the Entity that represents that gear: 
+We can also access the [Entity](http://xeoengine.org/docs/classes/Entity.html) that represents that gear: 
 ````javascript
 var gear53 = XEO.scene.components["gearbox#n274017_gear_53.entity.0"];
 ````
@@ -136,47 +136,42 @@ gear53.visibility.visible = false;
 ````
 
 Note the format of the Entity's ID:
- 
  ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
 A glTF scene node can contain multiple meshes, and for each mesh xeoEngine creates a separate Entity. As before, the part 
-before the hash is the ID of the Model, followed the ID of the glTF node, then "entity" to signify that this is an Entity ID, 
+before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, 
 followed by an index to differentiate the mesh from others on the glTF node. 
 
 ### Querying entity boundaries
-Entity's provide their object-aligned boundaries (OBB) and axis-aligned boundaries (AABB) in the Local, World, View and Canvas coordinate systems.  
+[Entity](http://xeoengine.org/docs/classes/Entity.html)'s provide their object-aligned boundaries (OBB) and axis-aligned boundaries (AABB) in the Local, World, View and Canvas coordinate systems.  
 
-**Local-space** is the 3D coordinate system that's local to the an Entity's Geometry, ie. before modelling transforms are 
+**Local-space** is the 3D coordinate system that's local to the an Entity's [Geometry](http://xeoengine.org/docs/classes/Geometry.html), ie. before modelling transforms are 
 applied. Each Entity provides its Local boundary as a [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D.html), from 
 which we can then get OBB and AABB representations: 
-  
 ````javascript
 var washer = gearbox.scene.components["gearbox#n273348_washer-node_3.entity.0"];
 
 var localBoundary = washer.localBoundary;
 
-var aabb = localBoundary.aabb; // Object containing min/max for each axis 
+var aabb = localBoundary.aabb; // Object containing 3D min/max for each axis 
 var obb = localBoundary.obb; // Flattened array of eight 3D box vertices 
 var center = localBoundary.center; // 3D point
 ````
 
-We can get a notification from the Boundary3D whenever its boundary changes (which happens when we edit 
-the Entity's Geometry):  
-
+Local-space Boundary3Ds automatically update whenever their Entity's Geometries are edited. We can subscribe to notifications 
+of their boundary updates like so:
 ````javascript
-localBoundary.on("updated", function() {
-    
-        var aabb = this.aabb;
-        var obb = this.obb;
-    
-        // ...etc.
-
-    });
+localBoundary.on("updated", function() {    
+      var aabb = this.aabb;
+      var obb = this.obb;
+      var center = this.center;
+      // ...etc.
+  });
 ````
 
 **World-space** is the 3D coordinate system after modelling transforms are applied, and **View-space** is the 3D coordinate 
 system after both modelling and viewing transforms. Entity's also provide boundaries within those as Boundary3D's, which work 
-in same way as for Local-space:    
+in same way as the Local-space ones we just saw:    
 
 ````javascript
 var worldBoundary = washer.worldBoundary;
@@ -186,7 +181,29 @@ var viewBoundary = washer.viewBoundary;
 //... etc
 ````
 
-**Canvas-Space** is the 2D canvas coordinate system, after the View-space coordinate system is projected by the projection transform.  
+World-space Boundary3Ds automatically update whenever their Entity's Geometries or modelling Transforms are updated. View-space 
+Boundary3Ds automatically update whenever their Entity's Geometries, modelling Transforms or associated 
+[Camera](http://xeoengine.org/docs/classes/Camera.html)'s view transformations are updated. Subscribe to updates on those in the same way as shown above for Local-space Boundaries.
+
+**Canvas-Space** is the 2D canvas coordinate system after modelling, viewing and projection transforms are applied. Each 
+Entity provides its Canvas boundary as a [Boundary2D](http://xeoengine.org/docs/classes/Boundary2D.html), which provides 
+a 2D AABB representation, along with a center point.                     
+````javascript
+var canvasBoundary = washer.canvasBoundary;
+
+var aabb = canvasBoundary.aabb; // Object containing 2D min/max for each axis  
+var center = canvasBoundary.center; // 2D point
+````
+
+Boundary2Ds automatically update their boundaries whenever their Entity's Geometry, modelling Transforms, or Cameras viewing
+ or projection transforms are updated. As with Boundary3Ds, we can subscribe to their boundary updates like so:
+````javascript
+canvasBoundary.on("updated", function() {    
+     var aabb = this.aabb;
+     var center = this.center;
+     // ...etc.
+  });
+````
 
 ### Flying a camera to an entity
 Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly the [Camera](http://xeoengine.org/docs/classes/Camera.html) to look entities:
