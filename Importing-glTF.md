@@ -67,11 +67,9 @@ var gearboxModel = new XEO.Model({
 });
 ````
 
-This particular Model is created within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), since 
-we didn't specify a Scene to its constructor. Internally, xeoEngine lazy-creates the default Scene at this point, along 
-with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in order to keep the code simple. 
+We've created particular Model, within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), since we didn't specify a Scene to its constructor. Internally, xeoEngine has lazy-created the default Scene at this point, along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in order to keep the code simple. 
   
-The Model will prefix its own ID to the IDs of its components. Like all components, the Model's ID is optional, and will default to the value of the Model's ````src```` property when omitted. Therefore, we're providing our own Model ID so that those component IDs don't get too long.
+A Model prefixes its own ID to the IDs of its components. Like all components, the Model's ID is optional, and defaults to the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs short and easy to use.
   
 ### Subscribing to load completion 
 The Model begins loading the glTF file immediately. To get a notification when the Model has loaded, bind a callback (which fires immediately if the Model happens to be already loaded):
@@ -97,7 +95,9 @@ TODO: A diagram showing the mapping between glTF and xeoEngine components.
 ### Accessing transforms
 
 Let's update the [Transform](http://xeoengine.org/docs/classes/Transform.html) that positions the gear highlighted 
-in Figure XX, to move the gear ten units along the negative Z-axis. We'll get the Transform by ID:
+in Figure XX, to move the gear ten units along the negative Z-axis. 
+
+Get the Transform by ID, then set its ````matrix```` property:
 
 ````javascript
 var transform = 
@@ -109,7 +109,7 @@ Note the format of the Transform's ID:
  
  ````<Model ID>#<glTF node ID>.transform````
  
-From left to right, the ID contains the Model ID, the ID of the glTF node that contains the transform, then "transform", to distinguish the ID from those of other components loaded from elements on the glTF node. 
+From left to right, it contains the Model's ID, the ID of the glTF node that contains the transform, then "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
 
 ### Accessing entities
 
@@ -126,7 +126,7 @@ gear53.visibility.visible = false;
 Note the format of the Entity's ID:
  ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
-A glTF scene node can contain multiple meshes, and for each mesh xeoEngine creates a separate Entity. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from others on the glTF node. 
+A glTF scene node may contain multiple meshes, and for each mesh xeoEngine creates a separate Entity. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from any others loaded from the same glTF node. 
 
 ### Querying entity boundaries
 [Entity](http://xeoengine.org/docs/classes/Entity.html)'s provide their object-aligned boundaries (OBB) and axis-aligned boundaries (AABB) in the Local, World, View and Canvas coordinate systems.  
