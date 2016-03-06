@@ -95,7 +95,7 @@ TODO: A diagram showing the mapping between glTF and xeoEngine components.
  
 ### Accessing transforms
 
-Let's update the [Transform](http://xeoengine.org/docs/classes/Transform.html) that positions one of the gears, then update its ````matrix```` to move it 10 units along the negative X-axis:
+Let's get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that positions one of the gears, then update its ````matrix```` to move the gear 10 units along the negative X-axis:
 
 ````javascript
 var transform = 
@@ -103,28 +103,21 @@ var transform =
 transform.matrix = XEO.math.translationMat4v([0,0,-10]);
 ````
 
-Note the format of the Transform's ID:
+Note the format of the Transform's ID: ````<Model ID>#<glTF node ID>.transform````
  
- ````<Model ID>#<glTF node ID>.transform````
- 
-From left to right, it contains the Model's ID, the ID of the glTF node that contains the transform, then "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
+From left to right, format contains the Model's ID, the ID of the glTF node that contains the transform, then "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
 
 ### Accessing entities
 
-We can also access the [Entity](http://xeoengine.org/docs/classes/Entity.html) that represents that gear: 
+Let's access the [Entity](http://xeoengine.org/docs/classes/Entity.html) that represents that gear and make it invisible: 
 ````javascript
 var gear53 = XEO.scene.components["gearbox#n274017_gear_53.entity.0"];
-````
-
-Now we can do various things with the Entity, such as toggle its visibility:
-````javascript
 gear53.visibility.visible = false;
 ````
 
-Note the format of the Entity's ID:
- ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
+Note the format of the Entity's ID: ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
-A glTF scene node may contain multiple meshes, and for each mesh xeoEngine creates a separate Entity. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from any others loaded from the same glTF node. 
+A glTF scene node may contain multiple meshes and xeoEngine will create a separate Entity for each of those. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from any others loaded from the same glTF node. 
 
 ### Querying entity boundaries
 [Entity](http://xeoengine.org/docs/classes/Entity.html)'s provide their object-aligned boundaries (OBB) and axis-aligned boundaries (AABB) in the Local, World, View and Canvas coordinate systems.  
