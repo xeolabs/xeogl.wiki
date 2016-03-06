@@ -30,8 +30,6 @@ Contents
     * [Attaching Transforms to Models](Importing-glTF.md#attaching-transforms-to-models)
   * [Acknowledgements](Importing-glTF.md#acknowledgements)
 
-
-
 # Introduction
 
 [glTF](https://github.com/KhronosGroup/glTF) (GL Transmission Format) is an efficient and extensible runtime asset 
@@ -124,10 +122,10 @@ gear53.visibility.visible = false;
 
 Note the format of the Entity's ID: ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
-A glTF scene node may contain multiple meshes and xeoEngine will create a separate Entity for each of those. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from any others loaded from the same glTF node. 
+A glTF scene node may contain multiple meshes and xeoEngine will create an individual Entity for each one. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from any others loaded from the same glTF node. 
 
 ### Querying entity boundaries
-[Entity](http://xeoengine.org/docs/classes/Entity.html)'s provide their object-aligned boundaries (OBB) and axis-aligned boundaries (AABB) in the Local, World, View and Canvas coordinate systems.  
+We can query an Entity's boundary within the Local, World, View and Canvas coordinate systems, and also attach a callbacks (TODO)    
 
 **Local-space** is the 3D coordinate system that's local to the an Entity's [Geometry](http://xeoengine.org/docs/classes/Geometry.html), ie. before modelling transforms are 
 applied. Each Entity provides its Local boundary as a [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D.html), from 
