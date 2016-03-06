@@ -67,7 +67,7 @@ var gearboxModel = new XEO.Model({
 });
 ````
 
-We've created particular Model, within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), since we didn't specify a Scene to its constructor. Internally, xeoEngine has lazy-created the default Scene at this point, along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in order to keep the code simple. 
+We've created this particular Model within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), since we didn't specify a Scene to its constructor. Internally, xeoEngine has lazy-created the default Scene at this point, along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in order to keep the code simple. 
   
 A Model prefixes its own ID to the IDs of its components. Like all components, the Model's ID is optional, and defaults to the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs short and easy to use.
   
