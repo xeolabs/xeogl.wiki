@@ -61,7 +61,7 @@ If you're not already familiar with xeoEngine, I recommend reading the [quick st
 Load a glTF file by creating a [Model](http://xeoengine.org/docs/classes/Model.html) component:
 
 ````javascript
-var gearboxModel = new XEO.Model({
+var gearbox = new XEO.Model({
    id: "gearbox",
    src: "models/gltf/gearbox/gearbox_assy.gltf"
 });
@@ -75,7 +75,7 @@ A Model prefixes its own ID to those of its components. Like all components, the
 The Model begins loading the glTF file immediately. To be notified when the Model has loaded, bind a callback (which fires immediately if the Model happens to be already loaded):
   
 ````javascript
-gearboxModel.on("loaded", function() {
+gearbox.on("loaded", function() {
         // Model has loaded!
     });
 ````
@@ -84,7 +84,7 @@ gearboxModel.on("loaded", function() {
 To switch a Model to a different glTF file, simply update its ````src```` property:
 
 ````javascript
-gearboxModel.src = "models/gltf/buggy/buggy.gltf"
+gearbox.src = "models/gltf/buggy/buggy.gltf"
 ````
 Recall that almost everything in xeoEngine is dynamically editable. 
 
@@ -93,7 +93,7 @@ Once the Model has loaded, its Scene will contain various [Components](http://xe
 
 Every Component has a reference to its Scene, so we'll get ours from the Model:
 
-````var scene = gearboxModel.scene;````
+````var scene = gearbox.scene;````
 
 Since the Scene happens to be xeoEngine's default one, we can also get it off the XEO namespace:
 
@@ -118,7 +118,7 @@ From left to right, the format contains the Model's ID, the ID of the glTF node 
 Let's access the [Entity](http://xeoengine.org/docs/classes/Entity.html) that represents that gear and make it invisible: 
 
 ````javascript
-var gear53 = XEO.scene.components["gearbox#n274017_gear_53.entity.0"];
+var gear53 = scene.components["gearbox#n274017_gear_53.entity.0"];
 gear53.visibility.visible = false;
 ````
 
@@ -133,17 +133,15 @@ A glTF scene node may contain multiple meshes and xeoEngine will create a separa
 applied. Each Entity provides its Local boundary as a [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D.html), from 
 which we can then get OBB and AABB representations: 
 ````javascript
-var washer = gearbox.scene.components["gearbox#n273348_washer-node_3.entity.0"];
-
-var localBoundary = washer.localBoundary;
+var localBoundary = gear53.localBoundary;
 
 var aabb = localBoundary.aabb; // Object containing 3D min/max for each axis 
 var obb = localBoundary.obb; // Flattened array of eight 3D box vertices 
 var center = localBoundary.center; // 3D point
 ````
 
-Local-space Boundary3Ds automatically update whenever their Entity's Geometries are edited. We can subscribe to notifications 
-of their boundary updates like so:
+Local-space Boundary3Ds automatically update whenever their Entity's Geometries are edited. We can subscribe to notifications of their boundary updates like so:
+
 ````javascript
 localBoundary.on("updated", function() {    
       var aabb = this.aabb;
@@ -156,10 +154,10 @@ localBoundary.on("updated", function() {
 **World-space** is the 3D coordinate system after modelling transforms are applied, and **View-space** is the 3D coordinate system after both modelling and viewing transforms. Entity's also provide boundaries within those as Boundary3D's, which work in same way as the Local-space ones we just saw:    
 
 ````javascript
-var worldBoundary = washer.worldBoundary;
+var worldBoundary = gear53.worldBoundary;
 //... etc
 
-var viewBoundary = washer.viewBoundary;
+var viewBoundary = gear53.viewBoundary;
 //... etc
 ````
 
@@ -168,13 +166,14 @@ World-space Boundary3Ds automatically update whenever their Entity's Geometries 
 
 **Canvas-Space** is the 2D canvas coordinate system after modelling, viewing and projection transforms are applied. Each Entity provides its Canvas boundary as a [Boundary2D](http://xeoengine.org/docs/classes/Boundary2D.html), which provides a 2D AABB representation, along with the center point.                     
 ````javascript
-var canvasBoundary = washer.canvasBoundary;
+var canvasBoundary = gear53.canvasBoundary;
 
 var aabb = canvasBoundary.aabb; // Object containing 2D min/max for each axis  
 var center = canvasBoundary.center; // 2D point
 ````
 
 Boundary2Ds automatically update their boundaries whenever their Entity's Geometry, modelling Transforms, or Cameras viewing or projection transforms are updated. As with Boundary3Ds, we can subscribe to their boundary updates like so:
+
 ````javascript
 canvasBoundary.on("updated", function() {    
      var aabb = this.aabb;
@@ -184,12 +183,15 @@ canvasBoundary.on("updated", function() {
 ````
 
 ### Flying a camera to an entity
+
 Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly the [Camera](http://xeoengine.org/docs/classes/Camera.html) to look at entities:
+
 ````javascript
 var cameraFlight = new XEO.CameraFlight(); 
-cameraFlight.flyTo("gearbox#n273348_washer-node_3.entity.0");
+cameraFlight.flyTo(gear53);
 ````
-This CameraFlight is flying the default scene Camera to the World-space boundary of the given Entity. CameraFlights are pretty flexible - they can be set up to control different Cameras, as well as fly to anything that provides an AABB or OBB. 
+
+This CameraFlight is flying the default scene Camera to the World-space boundary of our gear Entity. CameraFlights are pretty flexible - they can be set up to control different Cameras, as well as fly to anything that provides an AABB or OBB. 
  
 ### Iterating over components
 A Model holds its components in a [Collection](http://xeoengine.org/docs/classes/Collection.html), 
