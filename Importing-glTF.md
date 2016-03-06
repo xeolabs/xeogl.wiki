@@ -91,13 +91,13 @@ Recall that almost everything in xeoEngine is dynamically editable.
 ## Accessing Model Components
 Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent the elements of the glTF file. We'll now access some of those components by ID, to query and update them programmatically. 
 
-Every Component has a reference to its Scene, so we'll get the Scene from the Model:
+Every Component has a reference to its Scene, so we'll get ours from the Model:
+
 ````var scene = gearboxModel.scene;````
 
-Since the Scene happens to be xeoEngine's default one, we can also get it like this:
+Since the Scene happens to be xeoEngine's default one, we can also get it off the XEO namespace:
+
 ````var scene = XEO.scene;````
- 
-TODO: A diagram showing the mapping between glTF and xeoEngine components.
  
 ### Accessing transforms
 
@@ -111,11 +111,12 @@ transform.matrix = XEO.math.translationMat4v([0,0,-10]);
 
 Note the format of the Transform's ID: ````<Model ID>#<glTF node ID>.transform````
  
-From left to right, format contains the Model's ID, the ID of the glTF node that contains the transform, then "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
+From left to right, the format contains the Model's ID, the ID of the glTF node that contains the transform, then "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
 
 ### Accessing entities
 
 Let's access the [Entity](http://xeoengine.org/docs/classes/Entity.html) that represents that gear and make it invisible: 
+
 ````javascript
 var gear53 = XEO.scene.components["gearbox#n274017_gear_53.entity.0"];
 gear53.visibility.visible = false;
