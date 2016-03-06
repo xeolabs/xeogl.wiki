@@ -69,10 +69,10 @@ var gearboxModel = new XEO.Model({
 
 We've created this particular Model within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), since we didn't specify a Scene to its constructor. Internally, xeoEngine has lazy-created the default Scene at this point, along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in order to keep the code simple. 
   
-A Model prefixes its own ID to the IDs of its components. Like all components, the Model's ID is optional, and defaults to the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs short and easy to use.
+A Model prefixes its own ID to those of its components. Like all components, the Model's ID is optional, and defaults to the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs short and easy to use.
   
 ### Subscribing to load completion 
-The Model begins loading the glTF file immediately. To get a notification when the Model has loaded, bind a callback (which fires immediately if the Model happens to be already loaded):
+The Model begins loading the glTF file immediately. To be notified when the Model has loaded, bind a callback (which fires immediately if the Model happens to be already loaded):
   
 ````javascript
 gearboxModel.on("loaded", function() {
@@ -81,12 +81,12 @@ gearboxModel.on("loaded", function() {
 ````
 
 ### Switching to a different glTF file
-We can switch a Model to a different glTF file simply by updating its ````src```` property:
+To switch a Model to a different glTF file, simply update its ````src```` property:
 
 ````javascript
 gearboxModel.src = "models/gltf/buggy/buggy.gltf"
 ````
-Note that almost everything in xeoEngine is dynamically editable. 
+Recall that almost everything in xeoEngine is dynamically editable. 
 
 ## Accessing Model Components
 Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent the elements of the glTF file. We can then access those components by ID to query and update them programmatically. 
@@ -103,7 +103,7 @@ var transform =
 transform.matrix = XEO.math.translationMat4v([0,0,-10]);
 ````
 
-Note the format of the Transform's ID, which is:
+Note the format of the Transform's ID:
  
  ````<Model ID>#<glTF node ID>.transform````
  
