@@ -81,23 +81,21 @@ gearboxModel.on("loaded", function() {
 ````
 
 ### Switching to a different glTF file
-Almost everything in xeoEngine is dynamically editable. We could switch the Model to a different glTF file simply by updating its ````src```` property:
+We can switch a Model to a different glTF file simply by updating its ````src```` property:
 
 ````javascript
 gearboxModel.src = "models/gltf/buggy/buggy.gltf"
 ````
+Note that almost everything in xeoEngine is dynamically editable. 
 
 ## Accessing Model Components
-Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent elements of the glTF file, which we can then access by ID. 
+Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent the elements of the glTF file. We can then access those components by ID to query and update them programmatically. 
 
 TODO: A diagram showing the mapping between glTF and xeoEngine components.
  
 ### Accessing transforms
 
-Let's update the [Transform](http://xeoengine.org/docs/classes/Transform.html) that positions the gear highlighted 
-in Figure XX, to move the gear ten units along the negative Z-axis. 
-
-Get the Transform by ID, then set its ````matrix```` property:
+Let's update the [Transform](http://xeoengine.org/docs/classes/Transform.html) that positions one of the gears, then update its ````matrix```` to move it 10 units along the negative X-axis:
 
 ````javascript
 var transform = 
@@ -105,7 +103,7 @@ var transform =
 transform.matrix = XEO.math.translationMat4v([0,0,-10]);
 ````
 
-Note the format of the Transform's ID:
+Note the format of the Transform's ID, which is:
  
  ````<Model ID>#<glTF node ID>.transform````
  
