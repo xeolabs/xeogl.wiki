@@ -89,8 +89,14 @@ gearboxModel.src = "models/gltf/buggy/buggy.gltf"
 Recall that almost everything in xeoEngine is dynamically editable. 
 
 ## Accessing Model Components
-Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent the elements of the glTF file. We can then access those components by ID to query and update them programmatically. 
+Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent the elements of the glTF file. We'll now access some of those components by ID, to query and update them programmatically. 
 
+Every Component has a reference to its Scene, so we'll get the Scene from the Model:
+````var scene = gearboxModel.scene;````
+
+Since the Scene happens to be xeoEngine's default one, we can also get it like this:
+````var scene = XEO.scene;````
+ 
 TODO: A diagram showing the mapping between glTF and xeoEngine components.
  
 ### Accessing transforms
@@ -99,7 +105,7 @@ Let's get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that
 
 ````javascript
 var transform = 
-  gearbox.scene.components["gearbox#n274017_gear_53t-node.transform"];
+    scene.components["gearbox#n274017_gear_53t-node.transform"];
 transform.matrix = XEO.math.translationMat4v([0,0,-10]);
 ````
 
