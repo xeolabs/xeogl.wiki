@@ -29,6 +29,7 @@ Contents
     * [Querying a Model's Boundary](Importing-glTF.md#querying-a-models-boundary)
       * [Rendering a model's boundary](Importing-glTF.md#rendering-a-models-boundary)
     * [Attaching Transforms to Models](Importing-glTF.md#attaching-transforms-to-models)
+    * [Optimizing glTF for Performance](Importing-glTF.md#optimizing-gltf-for-performance)
   * [Acknowledgements](Importing-glTF.md#acknowledgements)
 
 # Introduction
@@ -240,7 +241,7 @@ which conveniently lets us process them as a set, to iterate over them, get thei
 
 Iterate over the Collection like so:
 ````javascript
-var components = gearboxModel.collection.components;
+var components = gearbox.collection.components;
 for (var id in components) {
   if (components.hasOwnProperty(id)) {
       var component = components[id];
@@ -252,7 +253,7 @@ for (var id in components) {
 ````
 or with the convenient iterator method:
 ````javascript
-gearboxModel.collection.iterate(function(component) {
+gearbox.collection.iterate(function(component) {
     if (component.isType("XEO.Entity")) {
         this.log("Entity found: " + component.id);
     }
@@ -268,7 +269,7 @@ is responsible for the life cycles of the components within its Collection.
 
 A Collection also organizes its components by type:
 ````javascript
-var entities = gearboxModel.collection.types["XEO.Entity"];
+var entities = gearbox.collection.types["XEO.Entity"];
 for (var id in entities) {
   if (entities.hasOwnProperty(id)) {
       var entity = entities[id];  
@@ -370,10 +371,14 @@ gearbox.transform.parent.parent.xyz = [2,0,0];
 
 // Alternatively, since we put IDs on the transform components, 
 // we can find them by ID
-var translate = gearbox.scene.components["gearboxPosition"];
+var translate = scene.components["gearboxPosition"];
 translate.xyz = [2,0,0];
 
 ````
+
+## Optimizing glTF for Performance
+
+TODO: Notes on how best to structure glTF for fast rendering on xeoEngine
 
 # Acknowledgements
 
