@@ -143,12 +143,13 @@ gear53.visibility.visible = false;
 
 Note the format of the Entity's ID: ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
-A glTF scene node may contain multiple meshes, and for each of those xeoEngine will create an individual Entity. As before, the 
-part before the hash is the ID of the Model, which is then followed by the ID of the glTF node, then "entity" to signify 
-that this is an Entity ID, then finally an index to differentiate the mesh from other meshes loaded from the same glTF node.
+A glTF scene node may contain multiple meshes, and for each of those xeoEngine will create an individual Entity. As 
+before, the part before the hash is the ID of the Model, which is then followed by the ID of the glTF node, then "entity" 
+to signify that this is an Entity ID, then finally an index to differentiate the Entity from those loaded from other 
+meshes on the same glTF node.
  
-When we load multiple Entities from a glTF node, then they will share the same Transform and Visibility components, so 
-that we can update their transformation and visibility as a group, as if they were a composite entity that represents 
+When we load multiple Entities from a glTF node, then they will share the same Transform and Visibility components. This 
+lets us update their transformation and visibility as a group, as if they were a composite entity that represents 
 the glTF node.
 
 ### Querying entity boundaries
