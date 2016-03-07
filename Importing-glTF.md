@@ -41,7 +41,7 @@ focuses on loading **static models** while allowing us to access their component
 programmatically rig them with our own tweens, lights, cameras and so on. Also, xeoEngine (currently) ignores glTF shaders, 
 opting instead to rely on its own internally-generated shaders.  
   
-In this tutorial, we're going to load the sample gearbox model (shown below) and show how to interact with its elements 
+In this tutorial, we're going to load the sample gearbox model (see screenshot above) and show how to interact with its elements 
 via the xeoEngine API. We've added IDs to some of the elements within the glTF file so that we can find them within the 
 xeoEngine scene graph.
 
@@ -336,7 +336,7 @@ Alternatively, following xeoEngine's emphasis on complete scene mutability, exis
 attached to transform hierarchies: 
 
 ````javascript
-// Bolting an existing Model to a transform hierarchy
+// Attaching an existing Model to a transform hierarchy
 gearbox.transform = new XEO.Scale({        
         xyz: [0.5, 0.5, 0.5],
             
