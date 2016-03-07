@@ -20,6 +20,7 @@ Contents
       * [Switching to a different glTF file](Importing-glTF.md#switching-to-a-different-gltf-file)
     * [Accessing Model Components](Importing-glTF.md#accessing-model-components)
       * [Accessing transforms](Importing-glTF.md#accessing-transforms)
+      * [Accessing materials](Importing-glTF.md#accessing-materials)
       * [Accessing entities](Importing-glTF.md#accessing-entities)
       * [Querying entity boundaries](Importing-glTF.md#querying-entity-boundaries)
       * [Flying a camera to an entity](Importing-glTF.md#flying-a-camera-to-an-entity)
@@ -130,6 +131,10 @@ Note the format of the Transform's ID:
  
 From left to right, the format contains the Model's ID, the ID of the glTF node that contains the transform, then 
 "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
+
+### Accessing materials
+
+TODO
 
 ### Accessing entities
 
