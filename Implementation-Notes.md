@@ -80,7 +80,7 @@ Pretty much every property setter in xeoEngine will do the following:
 
 # Performance
 ### Lazy evaluation
-xeoEngine tries to lazy-compute things only once they are actually needed. An example of this are the boundaries of [Geometry's](http://xeoengine.org/docs/classes/Geometry) and [Entities](http://xeoengine.org/docs/classes/Entity). When you get,
+xeoEngine lazy-computes things only when they are actually needed. An example of this are the boundaries of [Geometry's](http://xeoengine.org/docs/classes/Geometry) and [Entities](http://xeoengine.org/docs/classes/Entity). When you get,
 say, a worldBoundary from an Entity, you get a [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D) instance that fires "update" events whenever it´s extents change as a result of the Entityś 
 geometry or transforms updating, but it´s not until you 
 reference the Boundary3D´s **aabb** or **obb** properties that it actually builds its extents from the current state of the geometry and transforms.
@@ -114,7 +114,7 @@ XEO.Scene = XEO.Component.extend({
 });
 ````
 
-We also try to cache callbacks, wherever practical. In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet below is taken from the [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) component, which flies a [Camera] (http://xeoengine.org/docs/classes/Camera.html) to a specified position. On each scene "tick" event, 
+We also cache callbacks wherever practical. In xeoEngine, any method that accepts a callback also accepts an optional scope on which to execute the callback. As shown in the snippet below, this lets us define a callback as a class member, so that we can reuse the callback function instead of redefining it each time we make the call. The snippet below is taken from the [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) component, which flies a [Camera] (http://xeoengine.org/docs/classes/Camera.html) to a specified position. On each scene "tick" event, 
 we're updating the camera position to animate it. 
 ````Javascript  
 XEO.CameraFlight = XEO.Component.extend({
@@ -140,7 +140,7 @@ XEO.CameraFlight = XEO.Component.extend({
 TODO
 
 ### Task Queuing
-When a xeoEngine component needs to perform some non-trivial task, such as generating some geometry or a matrix, it will push the task to a FIFO queue for execution on the next frame. On each frame, xeoEngine pops and executes as many tasks as possible, within a per-frame time budget, leaving behind in the queue any tasks that didn’t get a chance to run within the budget, to be processed on subsequent frames. 
+When a xeoEngine component needs to perform some non-trivial task, such as generating some geometry or a matrix, it will push the task to a FIFO queue for execution on the next frame. On each frame, xeoEngine pops and executes as many tasks as possible within a fixed per-frame time budget, leaving behind in the queue any tasks that didn’t get a chance to run within the budget, to be processed on subsequent frames. 
 
 Care was taken when setting the size of the time budget. When too small, the task queue tends to grow large with the backlog of tasks, and interactivity gets sluggish with all the late processing. When too big, the FPS will stutter whenever there is a surge of tasks and xeoEngine attempts to execute too many of them on each frame.     
 
@@ -156,8 +156,8 @@ Tasks may be scheduled on xeoEngine using the ````scheduleTask```` method, like 
 Using this public API method, the application layer can push its own tasks to the task queue, if desired, to have them executed within the per-frame time budget, alongside as the xeoEngine components' tasks.
 
 ### Render Graph Compilation
-xeoEngine's scene graph is designed to be simple and logical to use. However, that would make it inefficient to 
- traverse directly when rendering each frame, especially if we're trying to sustain 60FPS. xeoEngine deals with this by dynamically 
+xeoEngine's scene graph is simple and logical to use, however that would make it inefficient to 
+ traverse directly in order to render each frame, especially if we're trying to sustain 60FPS. xeoEngine deals with this by dynamically 
  compiling the scene graph to an internal *render graph* that's very efficient to traverse and render. The render graph 
  is a list of nodes, each corresponding to an [Entity](http://xeoengine.org/docs/classes/Entity). The nodes contains chunks of WebGL state changes (uniforms, buffers, draw calls etc) 
  and are batched and sorted so as to apply them in the most optimal order possible. As the scene graph changes, xeoEngine internally keeps 
