@@ -35,11 +35,11 @@ Contents
 [glTF](https://github.com/KhronosGroup/glTF) (GL Transmission Format) is an efficient and extensible runtime asset 
 delivery format that bridges the gap between content authoring tools and WebGL/OpenGL-based viewing applications. 
 
-[xeoEngine](xeoEngine) is a WebGL-based 3D visualization engine which supports glTF as its native data format. xeoEngine 
-intentionally does not (yet) load animations, cameras and lights from glTF. Instead, it focuses on loading **static models** 
-while allowing us to access their components via its scene graph API, so that we can programmatically rig them with 
-our own tweens, lights, cameras and so on. Also, xeoEngine (currently) ignores glTF shaders, opting instead to rely on 
-its own internally-generated shaders.  
+[xeoEngine](xeoEngine) is an open-source (MIT license) WebGL-based 3D visualization engine which supports glTF as its 
+native data format. xeoEngine intentionally does not (yet) load animations, cameras and lights from glTF. Instead, it 
+focuses on loading **static models** while allowing us to access their components via its scene graph API, so that we can 
+programmatically rig them with our own tweens, lights, cameras and so on. Also, xeoEngine (currently) ignores glTF shaders, 
+opting instead to rely on its own internally-generated shaders.  
   
 In this tutorial, we're going to load the sample gearbox model (shown below) and show how to interact with its elements 
 via the xeoEngine API. We've added IDs to some of the elements within the glTF file so that we can find them within the 
@@ -372,9 +372,9 @@ translate.xyz = [2,0,0];
 
 # Acknowledgements
 
-* [Khronos Group]()
-* [Patrick Cozzi]() and [Tony Parisi]() for the glTF specification and accompanying tutorials
-* [Tony Parisi]() for the [boilerplate glTF parser]() on which xeoEngine's parser is based   
+* The [Khronos Group](https://github.com/KhronosGroup) and the [glTF](https://github.com/KhronosGroup/glTF) project 
+* [Patrick Cozzi](https://github.com/pjcozzi) and [Tony Parisi](https://github.com/tparisi) for the glTF specification and accompanying tutorials
+* Tony Parisi for the [glTF parsers](https://github.com/KhronosGroup/glTF/tree/master/loaders) on which xeoEngine's parser is based   
 
 
 
