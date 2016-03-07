@@ -36,15 +36,19 @@ Contents
 delivery format that bridges the gap between content authoring tools and WebGL/OpenGL-based viewing applications. 
 
 [xeoEngine](xeoEngine) is a WebGL-based 3D visualization engine which supports glTF as its native data format. xeoEngine 
-intentionally does not (yet) load animations, cameras and lights from glTF. Instead, it focuses on loading **static models** while allowing you to access their components via 
-its scene graph API, so that you can programmatically rig them with your own tweens, lights, cameras and so on. Also, xeoEngine 
-(currently) ignores glTF shaders, opting instead to rely on its own internally-generated shaders.  
+intentionally does not (yet) load animations, cameras and lights from glTF. Instead, it focuses on loading **static models** 
+while allowing us to access their components via its scene graph API, so that we can programmatically rig them with 
+our own tweens, lights, cameras and so on. Also, xeoEngine (currently) ignores glTF shaders, opting instead to rely on 
+its own internally-generated shaders.  
   
 In this tutorial, we're going to load the sample gearbox model (shown below) and show how to interact with its elements 
-via the xeoEngine API. For the purposes of this tutorial, the glTF file has been modified slightly by adding IDs to some 
-of its elements, so that we can easily find them within the xeoEngine scene graph.
+via the xeoEngine API. We've added IDs to some of the elements within the glTF file so that we can find them within the 
+xeoEngine scene graph.
 
-If you're not already familiar with xeoEngine, I recommend reading the [quick start guide]() first.
+If you're not already familiar with xeoEngine, I recommend first reading the [Concept](http://xeoengine.org/#concept) section 
+on the project homepage. Also, you can get finer details on each of the xeoEngine components in the 
+[API documentation](http://xeoengine.org/docs/). And if you find anything broken or missing, please hit 
+the [issue tracker](https://github.com/xeolabs/xeoengine/issues).  
 
 ## Motivation
 
@@ -65,12 +69,18 @@ var gearbox = new XEO.Model({
 });
 ````
 
-We've created this particular Model within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), since we didn't specify a Scene to its constructor. Internally, xeoEngine has lazy-created the default Scene at this point, along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in order to keep the code simple. 
+We've created this particular Model within xeoEngine's default [Scene](http://xeoengine.org/docs/classes/Scene.html), 
+since we didn't specify a Scene to its constructor. Internally, xeoEngine has lazy-created the default Scene at this point, 
+along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in 
+order to keep the code simple. 
   
-A Model prefixes its own ID to those of its components. Like all components, the Model's ID is optional, and defaults to the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs short and easy to use.
+A Model prefixes its own ID to those of its components. Like all components, the Model's ID is optional, and defaults to 
+the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs 
+short and easy to use.
   
 ### Subscribing to load completion 
-The Model begins loading the glTF file immediately. To be notified when the Model has loaded, bind a callback (which fires immediately if the Model happens to be already loaded):
+The Model begins loading the glTF file immediately. To be notified when the Model has loaded, bind a callback (which 
+fires immediately if the Model happens to be already loaded):
   
 ````javascript
 gearbox.on("loaded", function() {
@@ -87,19 +97,26 @@ gearbox.src = "models/gltf/buggy/buggy.gltf"
 Recall that almost everything in xeoEngine is dynamically editable. 
 
 ## Accessing Model Components
-Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) that represent the elements of the glTF file. We'll now access some of those components by ID, to query and update them programmatically. 
+Once the Model has loaded, its Scene will contain various [Components](http://xeoengine.org/docs/classes/Component.html) 
+that represent the elements of the glTF file. We'll now access some of those components by ID, to query and update them 
+programmatically. 
 
 Every Component has a reference to its Scene, so we'll get ours from the Model:
 
-````var scene = gearbox.scene;````
+````javascript
+var scene = gearbox.scene;
+````
 
-Since the Scene happens to be xeoEngine's default one, we can also get it off the XEO namespace:
+We can also get our Scene off the XEO namespace, since it happens to be the default Scene:
 
-````var scene = XEO.scene;````
+````javascript
+var scene = XEO.scene;
+````
  
 ### Accessing transforms
 
-Let's get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that positions one of the gears, then update its ````matrix```` to move the gear 10 units along the negative X-axis:
+Let's move one of the Entities in our Model. We'll get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that 
+positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative X-axis.
 
 ````javascript
 var transform = 
@@ -107,13 +124,17 @@ var transform =
 transform.matrix = XEO.math.translationMat4v([0,0,-10]);
 ````
 
-Note the format of the Transform's ID: ````<Model ID>#<glTF node ID>.transform````
+Note the format of the Transform's ID: 
+
+````<Model ID>#<glTF node ID>.transform````
  
-From left to right, the format contains the Model's ID, the ID of the glTF node that contains the transform, then "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
+From left to right, the format contains the Model's ID, the ID of the glTF node that contains the transform, then 
+"transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
 
 ### Accessing entities
 
-Let's access the [Entity](http://xeoengine.org/docs/classes/Entity.html) that represents that gear and make it invisible: 
+Let's make our gear Entity invisible. This time we'll get the Entity itself, then update 
+its [Entity](http://xeoengine.org/docs/classes/Visibility.html) component: 
 
 ````javascript
 var gear53 = scene.components["gearbox#n274017_gear_53.entity.0"];
@@ -122,7 +143,13 @@ gear53.visibility.visible = false;
 
 Note the format of the Entity's ID: ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
-A glTF scene node may contain multiple meshes and xeoEngine will create an individual Entity for each one. As before, the part before the hash is the ID of the Model, followed by the ID of the glTF node, then "entity" to signify that this is an Entity ID, followed by an index to differentiate the mesh from any others loaded from the same glTF node. 
+A glTF scene node may contain multiple meshes and xeoEngine will create an individual Entity for each one. As before, the 
+part before the hash is the ID of the Model, which is then followed by the ID of the glTF node, then "entity" to signify 
+that this is an Entity ID, then finally an index to differentiate the mesh from other meshes loaded from the same glTF node.
+ 
+When we load multiple Entities from a glTF node, then they will share the same Transform and Visibility components, so 
+that we can update their transformation and visibility as a group, as if they were a composite entity that represents 
+the glTF node.
 
 ### Querying entity boundaries
 We can query an Entity's boundary within the Local, World, View and Canvas coordinate systems, and also attach a callbacks (TODO)    
@@ -138,7 +165,8 @@ var obb = localBoundary.obb; // Flattened array of eight 3D box vertices
 var center = localBoundary.center; // 3D point
 ````
 
-Local-space Boundary3Ds automatically update whenever their Entity's Geometries are edited. We can subscribe to notifications of their boundary updates like so:
+Local-space Boundary3Ds automatically update whenever their Entity's Geometries are edited. We can subscribe to 
+notifications of their boundary updates like so:
 
 ````javascript
 localBoundary.on("updated", function() {    
@@ -149,7 +177,9 @@ localBoundary.on("updated", function() {
   });
 ````
 
-**World-space** is the 3D coordinate system after modelling transforms are applied, and **View-space** is the 3D coordinate system after both modelling and viewing transforms. Entity's also provide boundaries within those as Boundary3D's, which work in same way as the Local-space ones we just saw:    
+**World-space** is the 3D coordinate system after modelling transforms are applied, and **View-space** is the 3D 
+coordinate system after both modelling and viewing transforms. Entity's also provide boundaries within those as 
+Boundary3D's, which work in same way as the Local-space ones we just saw:    
 
 ````javascript
 var worldBoundary = gear53.worldBoundary;
@@ -159,10 +189,14 @@ var viewBoundary = gear53.viewBoundary;
 //... etc
 ````
 
-World-space Boundary3Ds automatically update whenever their Entity's Geometries or modelling Transforms are updated. View-space Boundary3Ds automatically update whenever their Entity's Geometries, modelling Transforms or associated 
-[Camera](http://xeoengine.org/docs/classes/Camera.html)'s view transformations are updated. Subscribe to updates on those in the same way as shown above for Local-space Boundaries.
+World-space Boundary3Ds automatically update whenever their Entity's Geometries or modelling Transforms are updated. View-space 
+Boundary3Ds automatically update whenever their Entity's Geometries, modelling Transforms or associated 
+[Camera](http://xeoengine.org/docs/classes/Camera.html)'s view transformations are updated. Subscribe to updates on those 
+in the same way as shown above for Local-space Boundaries.
 
-**Canvas-Space** is the 2D canvas coordinate system after modelling, viewing and projection transforms are applied. Each Entity provides its Canvas boundary as a [Boundary2D](http://xeoengine.org/docs/classes/Boundary2D.html), which provides a 2D AABB representation, along with the center point.                     
+**Canvas-Space** is the 2D canvas coordinate system after modelling, viewing and projection transforms are applied. Each 
+Entity provides its Canvas boundary as a [Boundary2D](http://xeoengine.org/docs/classes/Boundary2D.html), which provides 
+a 2D AABB representation, along with the center point.                     
 ````javascript
 var canvasBoundary = gear53.canvasBoundary;
 
@@ -170,7 +204,8 @@ var aabb = canvasBoundary.aabb; // Object containing 2D min/max for each axis
 var center = canvasBoundary.center; // 2D point
 ````
 
-Boundary2Ds automatically update their boundaries whenever their Entity's Geometry, modelling Transforms, or Cameras viewing or projection transforms are updated. As with Boundary3Ds, we can subscribe to their boundary updates like so:
+Boundary2Ds automatically update their boundaries whenever their Entity's Geometry, modelling Transforms, or Cameras 
+viewing or projection transforms are updated. As with Boundary3Ds, we can subscribe to their boundary updates like so:
 
 ````javascript
 canvasBoundary.on("updated", function() {    
@@ -182,14 +217,16 @@ canvasBoundary.on("updated", function() {
 
 ### Flying a camera to an entity
 
-Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly the [Camera](http://xeoengine.org/docs/classes/Camera.html) to look at entities:
+Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly 
+the [Camera](http://xeoengine.org/docs/classes/Camera.html) to look at entities:
 
 ````javascript
 var cameraFlight = new XEO.CameraFlight(); 
 cameraFlight.flyTo(gear53);
 ````
 
-This CameraFlight is flying the default scene Camera to the World-space boundary of our gear Entity. CameraFlights are pretty flexible - they can be set up to control different Cameras, as well as fly to anything that provides an AABB or OBB. 
+This CameraFlight is flying the default scene Camera to the World-space boundary of our gear Entity. CameraFlights are 
+pretty flexible - they can be set up to control different Cameras, as well as fly to anything that provides an AABB or OBB. 
  
 ### Iterating over components
 A Model holds its components in a [Collection](http://xeoengine.org/docs/classes/Collection.html), 
@@ -216,7 +253,8 @@ gearboxModel.collection.iterate(function(component) {
 });
 ````
 
-* Note how we can check the type of each Component using its ````isType```` method, which returns ````true```` if the Component is the given type, or extends the given type.  
+* Note how we can check the type of each Component using its ````isType```` method, which returns ````true```` if the 
+Component is the given type, or extends the given type.  
 * It's a bad idea to add or remove Components to and from a Model's Collection; the Model 
 is responsible for the life cycles of the components within its Collection.
 
@@ -234,7 +272,8 @@ for (var id in entities) {
 ```` 
 
 ## Querying a Model's Boundary
-Use a [CollectionBoundary](http://xeoengine.org/docs/classes/CollectionBoundary.html) to get the collective World-space AABB and OBB of the Entities within the Model's Collection: 
+Use a [CollectionBoundary](http://xeoengine.org/docs/classes/CollectionBoundary.html) to get the collective World-space 
+AABB and OBB of the Entities within the Model's Collection: 
 ````javascript
 var collectionBoundary = new XEO.CollectionBoundary({
     collection: gearbox.collection
@@ -292,7 +331,8 @@ var gearbox = new XEO.Model({
         })
     });
 ````
-Alternatively, following xeoEngine's emphasis on complete scene mutability, existing Model instances can be dynamically attached to transform hierarchies: 
+Alternatively, following xeoEngine's emphasis on complete scene mutability, existing Model instances can be dynamically 
+attached to transform hierarchies: 
 
 ````javascript
 // Bolting an existing Model to a transform hierarchy
