@@ -116,7 +116,7 @@ var scene = XEO.scene;
 ### Accessing transforms
 
 Let's reposition one of the Entities in our Model. We'll get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that 
-positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative X-axis.
+positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative Z-axis.
 
 ````javascript
 var transform = 
