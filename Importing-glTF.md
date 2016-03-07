@@ -115,7 +115,7 @@ var scene = XEO.scene;
  
 ### Accessing transforms
 
-Let's move one of the Entities in our Model. We'll get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that 
+Let's reposition one of the Entities in our Model. We'll get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that 
 positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative X-axis.
 
 ````javascript
@@ -134,7 +134,7 @@ From left to right, the format contains the Model's ID, the ID of the glTF node 
 ### Accessing entities
 
 Let's make our gear Entity invisible. This time we'll get the Entity itself, then update 
-its [Entity](http://xeoengine.org/docs/classes/Visibility.html) component: 
+its [Visibility](http://xeoengine.org/docs/classes/Visibility.html) component: 
 
 ````javascript
 var gear53 = scene.components["gearbox#n274017_gear_53.entity.0"];
@@ -143,7 +143,7 @@ gear53.visibility.visible = false;
 
 Note the format of the Entity's ID: ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
  
-A glTF scene node may contain multiple meshes and xeoEngine will create an individual Entity for each one. As before, the 
+A glTF scene node may contain multiple meshes, and for each of those xeoEngine will create an individual Entity. As before, the 
 part before the hash is the ID of the Model, which is then followed by the ID of the glTF node, then "entity" to signify 
 that this is an Entity ID, then finally an index to differentiate the mesh from other meshes loaded from the same glTF node.
  
