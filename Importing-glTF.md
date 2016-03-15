@@ -12,23 +12,25 @@
 Contents
 ========
 
-  * [Introduction](Importing-glTF.md#introduction)
-    * [Motivation](Importing-glTF.md#motivation)
-  * [Techniques](Importing-glTF.md#techniques)
-    * [Loading a glTF Model](Importing-glTF.md#loading-a-gltf-model)
-      * [Subscribing to load completion](Importing-glTF.md#subscribing-to-load-completion)
-      * [Switching to a different glTF file](Importing-glTF.md#switching-to-a-different-gltf-file)
-    * [Accessing Model Components](Importing-glTF.md#accessing-model-components)
-      * [Accessing transforms](Importing-glTF.md#accessing-transforms)
-      * [Accessing entities](Importing-glTF.md#accessing-entities)
-      * [Querying entity boundaries](Importing-glTF.md#querying-entity-boundaries)
-      * [Flying a camera to an entity](Importing-glTF.md#flying-a-camera-to-an-entity)
-      * [Iterating over components](Importing-glTF.md#iterating-over-components)
-      * [Finding components by type](Importing-glTF.md#finding-components-by-type)
-    * [Querying a Model's Boundary](Importing-glTF.md#querying-a-models-boundary)
-      * [Rendering a model's boundary](Importing-glTF.md#rendering-a-models-boundary)
-    * [Attaching Transforms to Models](Importing-glTF.md#attaching-transforms-to-models)
-  * [Acknowledgements](Importing-glTF.md#acknowledgements)
+  * [Introduction](#introduction)
+    * [Motivation](#motivation)
+  * [Techniques](#techniques)
+    * [Loading a glTF Model](#loading-a-gltf-model)
+      * [Subscribing to load completion](#subscribing-to-load-completion)
+      * [Switching to a different glTF file](#switching-to-a-different-gltf-file)
+    * [Accessing Model Components](#accessing-model-components)
+      * [Accessing transforms](#accessing-transforms)
+      * [Accessing materials](#accessing-materials)
+      * [Accessing entities](#accessing-entities)
+      * [Querying entity boundaries](#querying-entity-boundaries)
+      * [Flying a camera to an entity](#flying-a-camera-to-an-entity)
+      * [Iterating over components](#iterating-over-components)
+      * [Finding components by type](#finding-components-by-type)
+    * [Querying a Model's Boundary](#querying-a-models-boundary)
+      * [Rendering a model's boundary](#rendering-a-models-boundary)
+    * [Attaching Transforms to Models](#attaching-transforms-to-models)
+    * [Optimizing glTF for Performance](#optimizing-gltf-for-performance)
+  * [Acknowledgements](#acknowledgements)
 
 # Introduction
 
@@ -116,7 +118,7 @@ var scene = XEO.scene;
 ### Accessing transforms
 
 Let's reposition one of the Entities in our Model. We'll get the [Transform](http://xeoengine.org/docs/classes/Transform.html) that 
-positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative X-axis.
+positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative Z-axis.
 
 ````javascript
 var transform = 
@@ -130,6 +132,10 @@ Note the format of the Transform's ID:
  
 From left to right, the format contains the Model's ID, the ID of the glTF node that contains the transform, then 
 "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
+
+### Accessing materials
+
+TODO
 
 ### Accessing entities
 
@@ -237,7 +243,7 @@ which conveniently lets us process them as a set, to iterate over them, get thei
 
 Iterate over the Collection like so:
 ````javascript
-var components = gearboxModel.collection.components;
+var components = gearbox.collection.components;
 for (var id in components) {
   if (components.hasOwnProperty(id)) {
       var component = components[id];
@@ -249,7 +255,7 @@ for (var id in components) {
 ````
 or with the convenient iterator method:
 ````javascript
-gearboxModel.collection.iterate(function(component) {
+gearbox.collection.iterate(function(component) {
     if (component.isType("XEO.Entity")) {
         this.log("Entity found: " + component.id);
     }
@@ -265,7 +271,7 @@ is responsible for the life cycles of the components within its Collection.
 
 A Collection also organizes its components by type:
 ````javascript
-var entities = gearboxModel.collection.types["XEO.Entity"];
+var entities = gearbox.collection.types["XEO.Entity"];
 for (var id in entities) {
   if (entities.hasOwnProperty(id)) {
       var entity = entities[id];  
@@ -378,6 +384,10 @@ var buggyRotation = gearbox.scene.components["buggyRotation"];
 buggyRotation.angle = 45;
 
 ````
+
+## Optimizing glTF for Performance
+
+TODO: Notes on how best to structure glTF for fast rendering on xeoEngine
 
 # Acknowledgements
 
