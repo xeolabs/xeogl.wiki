@@ -1,7 +1,4 @@
-In this first tutorial we'll create the spinning torus in the screenshot below. To show how xeoEngine scenes 
-are dynamically editable, we'll create the scene incrementally: first we'll create the basic torus entity, then
-set it spinning, and then add texture. Finally, to show how data-driven xeoEngine is, we'll clone the scene, which
-involves serializing and deserializing it as JSON.
+[xeoEngine](http://xeoEngine.org) is a WebGL-based 3D visualization engine that's very easy to use. In this first tutorial we'll create the spinning torus shown in the screenshot below. To show how scenes are dynamically editable, we'll create it incrementally: first we'll create the basic torus entity, then set it spinning, and then add texture. 
         
 <a href="http://xeoengine.org/examples/#materials_fresnel_specular"><img src="http://xeoengine.org/assets/images/torus.png" width="500px"></a>
       
