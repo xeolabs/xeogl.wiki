@@ -1,4 +1,4 @@
-In this walkthrough we'll create the spinning torus in the screenshot below. To show how xeoEngine scenes 
+In this first tutorial we'll create the spinning torus in the screenshot below. To show how xeoEngine scenes 
 are dynamically editable, we'll create the scene incrementally: first we'll create the basic torus entity, then
 set it spinning, and then add texture. Finally, to show how data-driven xeoEngine is, we'll clone the scene, which
 involves serializing and deserializing it as JSON.
