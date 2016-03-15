@@ -227,7 +227,9 @@ cameraFlight.flyTo(gear53);
 ````
 
 This CameraFlight is flying the default scene Camera to the World-space boundary of our gear Entity. CameraFlights are 
-pretty flexible - they can be set up to control different Cameras, as well as fly to anything that provides an AABB or OBB. 
+pretty flexible - they can be set up to control different Cameras, as well as fly to anything that provides an AABB or OBB.
+ 
+See a live example of this [here](http://xeoengine.org/examples/#boundaries_flyToBoundary).
  
 ### Iterating over components
 A Model holds its components in a [Collection](http://xeoengine.org/docs/classes/Collection.html), 
@@ -306,67 +308,74 @@ worldBoundary.on("updated", function() {
 // TODO
 
 ## Attaching Transforms to Models
-Like Entities, we can attach Models to the leaves of transform hierarchies, to scale, rotate and translate 
-them within the World coordinate system. 
+Like Entities, we can attach Models to the leaves of [Transform](http://xeoengine.org/docs/classes/Transform.html) hierarchies, 
+to scale, rotate and translate them within the World coordinate system. 
+
+### Attaching via constructor
 
 We can attach Transform hierarchies to a Model via the Model's constructor: 
 
 ````javascript
 // Creating a transform hierarchy within the Model constructor
-var gearbox = new XEO.Model({
-        id: "gearbox",
-        src: "models/gltf/gearbox/gearbox_assy.gltf",
-                
-        transform: new XEO.Scale({            
-            xyz: [0.5, 0.5, 0.5],
-            
-            parent: new XEO.Rotate({                
-                xyz: [0, 1, 0],
-                angle: 0,
+var buggy = new XEO.Model({
+    src: "models/gltf/buggy/buggy.gltf",
 
-                parent: new XEO.Translate({
-                    id: "gearboxPosition",
-                    xyz: [0, 0, 0]
-                })
-            )}
+    transform: new XEO.Translate({ // Translate Model to rotate roughly about center
+        xyz: [-35, 0, 0],
+        parent: new XEO.Rotate({ // Rotate about center
+            id: "buggyRotation",
+            xyz: [0, 1, 0],
+            angle: 0,
+            parent: new XEO.Scale({ // Scale just for kicks
+                xyz: [0.5, 0.5, 0.5]
+            })
         })
-    });
+    })
+});
 ````
+
+See a live example of this [here](http://xeoengine.org/examples/#importing_gltf_techniques_configTransform).
+
+### Attaching after loading
+
 Alternatively, following xeoEngine's emphasis on complete scene mutability, existing Model instances can be dynamically 
-attached to transform hierarchies: 
+attached to [Transform](http://xeoengine.org/docs/classes/Transform.html) hierarchies at any time: 
 
 ````javascript
 // Attaching an existing Model to a transform hierarchy
-gearbox.transform = new XEO.Scale({        
-        xyz: [0.5, 0.5, 0.5],
-            
-        parent: new XEO.Rotate({
-            xyz: [0, 1, 0],
-            angle: 0,
+buggy.transform = new XEO.Translate({ // Translate Model to rotate roughly about center
+    xyz: [-35, 0, 0],
 
-            parent: new XEO.Translate({
-                id: "gearboxPosition",
-                xyz: [0, 0, 0]
-            })
-        )}
-    });
+    parent: new XEO.Rotate({ // Rotate about center
+        id: "buggyRotation",
+        xyz: [0, 1, 0],
+        angle: 0,
+        parent: new XEO.Scale({ // Scale just for kicks
+            xyz: [0.5, 0.5, 0.5]
+        })
+    })
+});
 ````
 
-We can then animate the transforms in the usual way:
+See a live example of this [here](http://xeoengine.org/examples/#importing_gltf_techniques_attachTransform).
+
+### Animating transforms
+
+Now we can animate the [Transforms](http://xeoengine.org/docs/classes/Transform.html) in the usual way:
 
 ````javascript
 // Walk up the Model's transform hierarchy to the Rotate
 // and update its angle 
-gearbox.transform.parent.angle++;
+buggy.transform.parent.angle++;
 
 // Walk up the Model's transform hierarchy to the Translate 
 // and update its translation vector
-gearbox.transform.parent.parent.xyz = [2,0,0];
+buggy.transform.parent.parent.xyz = [2,0,0];
 
 // Alternatively, since we put IDs on the transform components, 
 // we can find them by ID
-var translate = gearbox.scene.components["gearboxPosition"];
-translate.xyz = [2,0,0];
+var buggyRotation = gearbox.scene.components["buggyRotation"];
+buggyRotation.angle = 45;
 
 ````
 
