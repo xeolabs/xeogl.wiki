@@ -42,7 +42,7 @@ Contents
 [glTF](https://github.com/KhronosGroup/glTF) (GL Transmission Format) is an efficient and extensible runtime asset 
 delivery format that bridges the gap between content authoring tools and WebGL/OpenGL-based viewing applications. 
 
-[xeoEngine](xeoEngine) is an open-source (MIT license) WebGL-based 3D visualization engine which supports glTF as its 
+[xeoEngine](http://xeoengine.org) is an open-source (MIT license) WebGL-based 3D visualization engine which supports glTF as its 
 native data format. xeoEngine intentionally does not (yet) load animations, cameras and lights from glTF. Instead, it 
 focuses on loading **static models** while allowing us to access their components via its scene graph API, so that we can 
 programmatically rig them with our own tweens, lights, cameras and so on. Also, xeoEngine (currently) ignores glTF shaders, 
