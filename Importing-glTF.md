@@ -12,25 +12,28 @@
 Contents
 ========
 
-  * [Introduction](#introduction)
-    * [Motivation](#motivation)
-  * [Techniques](#techniques)
-    * [Loading a glTF Model](#loading-a-gltf-model)
-      * [Subscribing to load completion](#subscribing-to-load-completion)
-      * [Switching to a different glTF file](#switching-to-a-different-gltf-file)
-    * [Accessing Model Components](#accessing-model-components)
-      * [Accessing transforms](#accessing-transforms)
-      * [Accessing materials](#accessing-materials)
-      * [Accessing entities](#accessing-entities)
-      * [Querying entity boundaries](#querying-entity-boundaries)
-      * [Flying a camera to an entity](#flying-a-camera-to-an-entity)
-      * [Iterating over components](#iterating-over-components)
-      * [Finding components by type](#finding-components-by-type)
-    * [Querying a Model's Boundary](#querying-a-models-boundary)
-      * [Rendering a model's boundary](#rendering-a-models-boundary)
-    * [Attaching Transforms to Models](#attaching-transforms-to-models)
-    * [Optimizing glTF for Performance](#optimizing-gltf-for-performance)
-  * [Acknowledgements](#acknowledgements)
+    * [Introduction](#introduction)
+      * [Motivation](#motivation)
+    * [Techniques](#techniques)
+      * [Loading a glTF Model](#loading-a-gltf-model)
+        * [Subscribing to load completion](#subscribing-to-load-completion)
+        * [Switching to a different glTF file](#switching-to-a-different-gltf-file)
+      * [Accessing Model Components](#accessing-model-components)
+        * [Accessing transforms](#accessing-transforms)
+        * [Accessing materials](#accessing-materials)
+        * [Accessing entities](#accessing-entities)
+        * [Querying entity boundaries](#querying-entity-boundaries)
+        * [Flying a camera to an entity](#flying-a-camera-to-an-entity)
+        * [Iterating over components](#iterating-over-components)
+        * [Finding components by type](#finding-components-by-type)
+      * [Querying a Model's Boundary](#querying-a-models-boundary)
+        * [Rendering a model's boundary](#rendering-a-models-boundary)
+      * [Attaching Transforms to Models](#attaching-transforms-to-models)
+        * [Attaching via constructor](#attaching-via-constructor)
+        * [Attaching after loading](#attaching-after-loading)
+        * [Animating transforms](#animating-transforms)
+      * [Optimizing glTF for Performance](#optimizing-gltf-for-performance)
+    * [Acknowledgements](#acknowledgements)
 
 # Introduction
 
@@ -326,7 +329,7 @@ We can attach Transform hierarchies to a Model via the Model's constructor:
 var buggy = new XEO.Model({
     src: "models/gltf/buggy/buggy.gltf",
 
-    transform: new XEO.Translate({ // Translate Model to rotate roughly about center
+    transform: new XEO.Translate({ 
         xyz: [-35, 0, 0],
         parent: new XEO.Rotate({ // Rotate about center
             id: "buggyRotation",
@@ -349,7 +352,7 @@ attached to [Transform](http://xeoengine.org/docs/classes/Transform.html) hierar
 
 ````javascript
 // Attaching an existing Model to a transform hierarchy
-buggy.transform = new XEO.Translate({ // Translate Model to rotate roughly about center
+buggy.transform = new XEO.Translate({ 
     xyz: [-35, 0, 0],
 
     parent: new XEO.Rotate({ // Rotate about center
