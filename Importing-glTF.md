@@ -52,8 +52,9 @@ In this tutorial, we're going to load the sample gearbox model (see screenshot a
 via the xeoEngine API. We've added IDs to some of the elements within the glTF file so that we can find them within the 
 xeoEngine scene graph.
 
-If you're not already familiar with xeoEngine, I recommend first reading the [Concept](http://xeoengine.org/#concept) section 
-on the project homepage. Also, you can get finer details on each of the xeoEngine components in the 
+If you're not already familiar with xeoEngine, I recommend first 
+reading [Getting Started](https://github.com/xeolabs/xeoengine/wiki/Getting-Started). Also, you can get finer details on 
+each of the xeoEngine components in the 
 [API documentation](http://xeoengine.org/docs/). And if you find anything broken or missing, please hit 
 the [issue tracker](https://github.com/xeolabs/xeoengine/issues).  
 
@@ -229,14 +230,14 @@ canvasBoundary.on("updated", function() {
 
 ### Visualizing entity boundaries
 
-To visualize the World-space [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D.html) of an 
+To visualize the World-space [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D.html) of our 
 Entity, simply create an Entity with a [BoundaryGeometry](http://xeoengine.org/docs/classes/BoundaryGeometry.html) that's 
-attached to the Boundary3D:
+attached to our Entity's World-space Boundary3D: 
 
 ````javascript
 new XEO.Entity({
     geometry: new XEO.BoundaryGeometry({
-        boundary: worldBoundary
+        boundary: gear53.worldBoundary
     }),
     material: new XEO.PhongMaterial({
         diffuse: [1,0,0],
@@ -307,7 +308,8 @@ for (var id in entities) {
 
 ## Querying a Model's Boundary
 Use a [CollectionBoundary](http://xeoengine.org/docs/classes/CollectionBoundary.html) to get the collective World-space 
-AABB and OBB of the Entities within the Model's Collection: 
+AABB and OBB of the Entities within our Model's Collection:
+ 
 ````javascript
 var collectionBoundary = new XEO.CollectionBoundary({
     collection: gearbox.collection
@@ -335,16 +337,12 @@ worldBoundary.on("updated", function() {
 
 ### Visualizing a model's boundary    
 
-To visualize the World-space boundary of a Model, create a [CollectionBoundary](http://xeoengine.org/docs/classes/CollectionBoundary.html), 
-then create an Entity with a [BoundaryGeometry](http://xeoengine.org/docs/classes/BoundaryGeometry.html) that's attached to the CollectionBoundary's 
+To visualize the World-space boundary of our Model, simply create an Entity with 
+a [BoundaryGeometry](http://xeoengine.org/docs/classes/BoundaryGeometry.html) that's attached to our CollectionBoundary's 
 Boundary3D:
 
 ````javascript
-var collectionBoundary = new XEO.CollectionBoundary({
-    collection: model.collection
-});
-     
-new XEO.Entity({
+  new XEO.Entity({
     geometry: new XEO.BoundaryGeometry({
         boundary: collectionBoundary.worldBoundary
     }),
