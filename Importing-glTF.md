@@ -1,4 +1,3 @@
-**Note that this document is at DRAFT status and xeoEngine is still in beta.**
 
 |[<img src="https://github.com/xeolabs/xeoengine/blob/master/assets/images/glTFGearbox.png" width="100%">](http://xeoengine.org/examples/#importing_gltf_gearbox)|
 |--------------------------|
