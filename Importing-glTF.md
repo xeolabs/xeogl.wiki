@@ -22,17 +22,19 @@ Contents
       * [Accessing materials](#accessing-materials)
       * [Accessing entities](#accessing-entities)
       * [Querying entity boundaries](#querying-entity-boundaries)
+      * [Visualizing entity boundaries](#visualizing-entity-boundaries)
       * [Flying a camera to an entity](#flying-a-camera-to-an-entity)
       * [Iterating over components](#iterating-over-components)
       * [Finding components by type](#finding-components-by-type)
     * [Querying a Model's Boundary](#querying-a-models-boundary)
-      * [Rendering a model's boundary](#rendering-a-models-boundary)
+      * [Visualizing a model's boundary](#visualizing-a-models-boundary)
     * [Attaching Transforms to Models](#attaching-transforms-to-models)
       * [Attaching via constructor](#attaching-via-constructor)
       * [Attaching after loading](#attaching-after-loading)
       * [Animating transforms](#animating-transforms)
     * [Optimizing glTF for Performance](#optimizing-gltf-for-performance)
   * [Acknowledgements](#acknowledgements)
+
 
 
 # Introduction
@@ -225,6 +227,26 @@ canvasBoundary.on("updated", function() {
   });
 ````
 
+### Visualizing entity boundaries
+
+To visualize the World-space [Boundary3D](http://xeoengine.org/docs/classes/Boundary3D.html) of an 
+Entity, simply create an Entity with a [BoundaryGeometry](http://xeoengine.org/docs/classes/BoundaryGeometry.html) that's 
+attached to the Boundary3D:
+
+````javascript
+new XEO.Entity({
+    geometry: new XEO.BoundaryGeometry({
+        boundary: worldBoundary
+    }),
+    material: new XEO.PhongMaterial({
+        diffuse: [1,0,0],
+        lineWidth: 2
+    })
+});
+````
+
+That Entity will render the Boundary3D as a wireframe box which will automatically adjust whenever the Boundary3D updates.  
+
 ### Flying a camera to an entity
 
 Use a [CameraFlight](http://xeoengine.org/docs/classes/CameraFlight.html) to fly 
@@ -303,18 +325,38 @@ different source, or whenever the Geometry or Transforms on the Model's Entities
 As shown earlier, subscribe to updates on the Boundary3D like so:
   
 ````javascript
-worldBoundary.on("updated", function() {
-      
+worldBoundary.on("updated", function() {     
      var aabb = this.aabb;
      var obb = this.obb;
       
      // ...etc.
-  
 });
 ````
 
-### Rendering a model's boundary
-// TODO
+### Visualizing a model's boundary    
+
+To visualize the World-space boundary of a Model, create a [CollectionBoundary](http://xeoengine.org/docs/classes/CollectionBoundary.html), 
+then create an Entity with a [BoundaryGeometry](http://xeoengine.org/docs/classes/BoundaryGeometry.html) that's attached to the CollectionBoundary's 
+Boundary3D:
+
+````javascript
+var collectionBoundary = new XEO.CollectionBoundary({
+    collection: model.collection
+});
+     
+new XEO.Entity({
+    geometry: new XEO.BoundaryGeometry({
+        boundary: collectionBoundary.worldBoundary
+    }),
+    material: new XEO.PhongMaterial({
+        diffuse: [1,0,0],
+        lineWidth: 2
+    })
+});
+````
+     
+That Entity will render the Boundary3D as a wireframe box which will automatically adjust whenever the Model is destroyed, reloaded 
+or its Entities are moved.
 
 ## Attaching Transforms to Models
 Like Entities, we can attach Models to the leaves of [Transform](http://xeoengine.org/docs/classes/Transform.html) hierarchies, 
