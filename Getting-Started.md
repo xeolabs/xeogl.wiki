@@ -48,7 +48,7 @@ var entity = new XEO.Entity(scene, {
 xeoEngine provides defaults for pretty much everything, which means that we only need to create things wherever we need 
 to override those defaults. For our [Entity](http://xeoengine.org/docs/classes/Entity.html), we provided our 
 own [PhongMaterial](http://xeoengine.org/docs/classes/PhongMaterial.html) and [Geometry](http://xeoengine.org/docs/classes/Geometry.html) components, leaving
-the entity to fall back on the [Scene](http://xeoengine.org/docs/classes/Scene.html) default flyweight instances for all 
+the entity to fall back on the [Scene](http://xeoengine.org/docs/classes/Scene.html)'s default flyweight instances for all 
 the other components it needs (eg. [Camera](http://xeoengine.org/docs/classes/Camera.html), 
 [Lights](http://xeoengine.org/docs/classes/Lights.html) etc).
 
