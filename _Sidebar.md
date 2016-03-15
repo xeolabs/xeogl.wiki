@@ -2,3 +2,4 @@
 * [Examples](http://xeoengine.org/examples)
 * [Features](http://xeoengine.org/#features)
 * [API Docs](http://xeoengine.org/docs)
+* [Download](https://github.com/xeolabs/xeoengine/archive/master.zip)
