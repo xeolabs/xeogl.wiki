@@ -1,10 +1,8 @@
+[xeoEngine](http://xeoengine.org) is a WebGL-based engine for quick and easy 3D visualization on the Web. In this tutorial I'll describe xeoEngine's GPU-assisted **picking** system, which allows you to efficiently select entities in complex 3D scenes.  
+ 
 [![]({{ site.url }}/images/xeoengine/worldRayPicking.gif)](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
 <br>[Click to run](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
-<br><br>
-**[xeoEngine](http://xeoengine.org)** is a WebGL-based engine for 3D visualization on the Web. In this 
-article I'm going to describe xeoEngine's GPU-assisted **picking** system, which allows you to efficiently select entities 
-in complex 3D scenes.  
- 
+
 # Introduction
 
 xeoEngine supports four basic types of picking, which I'll describe below:
