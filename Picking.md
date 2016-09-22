@@ -118,6 +118,7 @@ the near projection plane, then unproject that ray to get a ray in the entity's 
 to find the normal vector and UV coordinates at that position.  
 
 <br>
+* For step (4) we lazy-compute geometry arrays to render individually-colored triangles for the entity. This does have a small performance hit the first time you pick the entity, but those arrays are retained for the entity and reused as you continue to pick it.
 
 # Picking entities with a World-space ray
 
