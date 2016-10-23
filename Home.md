@@ -1,7 +1,7 @@
-Welcome to the xeoengine wiki!
+Welcome to the xeogl wiki!
 
 ## Contents
 
-* [Getting Started](https://github.com/xeolabs/xeoengine/wiki/Getting-Started)
-* [Importing glTF Files](https://github.com/xeolabs/xeoengine/wiki/Importing-glTF)
-* [Implementation Notes](https://github.com/xeolabs/xeoengine/wiki/Implementation-Notes) - Some notes on coding techniques used in the engine.
+* [Getting Started](https://github.com/xeolabs/xeogl/wiki/Getting-Started)
+* [Importing glTF Files](https://github.com/xeolabs/xeogl/wiki/Importing-glTF)
+* [Implementation Notes](https://github.com/xeolabs/xeogl/wiki/Implementation-Notes) - Some notes on coding techniques used in the engine.

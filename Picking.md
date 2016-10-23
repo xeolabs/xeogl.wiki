@@ -1,11 +1,11 @@
-[xeoEngine](http://xeoengine.org) is a WebGL-based engine for quick and easy 3D visualization on the Web. In this tutorial I'll describe xeoEngine's GPU-assisted **picking** system, which allows you to efficiently select entities in complex 3D scenes.  
+[xeogl](http://xeogl.org) is a WebGL-based engine for quick and easy 3D visualization on the Web. In this tutorial I'll describe xeogl's GPU-assisted **picking** system, which allows you to efficiently select entities in complex 3D scenes.
  
-[![]({{ site.url }}/images/xeoengine/worldRayPicking.gif)](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
-<br>[Click to run](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
+[![]({{ site.url }}/images/xeogl/worldRayPicking.gif)](http://xeogl.org/examples/#interaction_picking_raycasting_triangles)
+<br>[Click to run](http://xeogl.org/examples/#interaction_picking_raycasting_triangles)
 
 # Introduction
 
-xeoEngine supports four basic types of picking, which I'll describe below:
+xeogl supports four basic types of picking, which I'll describe below:
  
  1. Picking entity at canvas coordinates
  2. Picking entity surface at canvas coordinates
@@ -26,11 +26,11 @@ firing a ray through the canvas, down the negative Z-axis, to find the closest i
   picking only finds the entity and does not return any information about the ray intersection.
   
 <br>
-To start with, let's create a [Model](http://xeoengine.org/docs/classes/Model.html) 
+To start with, let's create a [Model](http://xeogl.org/docs/classes/Model.html)
 component that loads a glTF model of a gearbox. We'll use this scene in all our examples.
  
  ````javascript
- var gearbox = new XEO.Model({
+ var gearbox = new xeogl.Model({
      src: "models/gltf/gearbox/gearbox_assy.gltf"
  });
  
@@ -50,7 +50,7 @@ component that loads a glTF model of a gearbox. We'll use this scene in all our 
  });
  ````
  
- If we hit an entity, then xeoEngine will return a hit result containing a reference to the entity:
+ If we hit an entity, then xeogl will return a hit result containing a reference to the entity:
   
  ````javascript
  if (hit) { // Picked an Entity
@@ -58,11 +58,11 @@ component that loads a glTF model of a gearbox. We'll use this scene in all our 
  }
  ````
 
-Internally, xeoEngine performs the following steps for this type of picking:
+Internally, xeogl performs the following steps for this type of picking:
  
 1. User picks at given canvas coordinates.
 2. Do a render pass to a hidden frame buffer, rendering each entity with a unique colour. Each colour is the RBGA-encoded 
-index of the entity's position within xeoEngine's internal display list.
+index of the entity's position within xeogl's internal display list.
 3. Read the colour from the framebuffer at the canvas coordinates, map the colour back to the entity. 
 
 <br>
@@ -102,11 +102,11 @@ if (hit) { // Picked an Entity
 }
 ````
 
-xeoEngine performs the following steps for this type of picking:
+xeogl performs the following steps for this type of picking:
  
 1. User ray-picks at given canvas coordinates.
 2. Do a render pass to a hidden frame buffer, rendering each entity with a unique colour. Each colour is the RBGA-encoded 
-index of the entity within xeoEngine's internal display list.
+index of the entity within xeogl's internal display list.
 3. Read the colour from the framebuffer at the canvas coordinates, map the colour back to the entity. 
 4. Clear the framebuffer, and render a second render pass, this time rendering only the triangles of the picked entity, 
 each with a unique color. Each colour is the RBGA-encoded index of the triangle within the entity's geometry.
@@ -122,8 +122,8 @@ to find the normal vector and UV coordinates at that position.
 
 # Picking entities with a World-space ray
 
-[![]({{ site.url }}/images/xeoengine/worldRayPicking.gif)](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
-<br>[Click to run](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
+[![]({{ site.url }}/images/xeogl/worldRayPicking.gif)](http://xeogl.org/examples/#interaction_picking_raycasting_triangles)
+<br>[Click to run](http://xeogl.org/examples/#interaction_picking_raycasting_triangles)
 
 <br>
 
@@ -132,8 +132,8 @@ to find the normal vector and UV coordinates at that position.
 World-space ray casting involves fire an arbitrarily-positioned ray through the scene in World-space, to pick 
  the first entity that intersects the ray. This is usually done when we want to interact with a 
   scene using a 3D stylus input device.<br><br>
-[![]({{ site.url }}/images/xeoengine/worldRayPicking.gif)](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
-<br>[Click to run](http://xeoengine.org/examples/#interaction_picking_raycasting_triangles) 
+[![]({{ site.url }}/images/xeogl/worldRayPicking.gif)](http://xeogl.org/examples/#interaction_picking_raycasting_triangles)
+<br>[Click to run](http://xeogl.org/examples/#interaction_picking_raycasting_triangles)
 <br><br>
 Fire a ray through the scene in World-space, to pick a 3D position on the surface of the first entity hit by the ray:
 
@@ -161,11 +161,11 @@ if (hit) { // Picked an Entity with the ray
 }
 ````
 
-xeoEngine performs the following steps for this type of picking: 
+xeogl performs the following steps for this type of picking:
  
 1. User ray-picks at given canvas coordinates.
 2. Do a render pass to a hidden frame buffer, rendering each entity with a unique colour. Each colour is the RBGA-encoded 
-index of the entity within xeoEngine's internal display list.
+index of the entity within xeogl's internal display list.
 3. Read the colour from the framebuffer at the canvas coordinates, map the colour back to the entity. 
 4. Clear the framebuffer, and render a second render pass, this time rendering only the triangles of the picked entity, 
 each with a unique color. Each colour is the RBGA-encoded index of the triangle within the entity's geometry.
