@@ -68,36 +68,36 @@ the [issue tracker](https://github.com/xeolabs/xeogl/issues).
 
 ## Loading a glTF Model
 
-Load a glTF file by creating a [Model](http://xeogl.org/docs/classes/Model.html) component:
+Load a glTF file by creating a [glTFModel](http://xeogl.org/docs/classes/glTFModel.html) component:
 
 ````javascript
-var gearbox = new xeogl.Model({
+var gearbox = new xeogl.glTFModel({
    id: "gearbox",
    src: "models/gltf/gearbox/gearbox_assy.gltf"
 });
 ````
 
-We've created this particular Model within xeogl's default [Scene](http://xeogl.org/docs/classes/Scene.html),
+We've created this particular glTFModel within xeogl's default [Scene](http://xeogl.org/docs/classes/Scene.html),
 since we didn't specify a Scene to its constructor. Internally, xeogl has lazy-created the default Scene at this point,
 along with its HTML canvas, which fills the available space in the page. We use the default Scene in most examples in 
 order to keep the code simple. 
   
-A Model prefixes its own ID to those of its components. Like all components, the Model's ID is optional, and defaults to 
-the value of the Model's ````src```` property. Therefore, providing our own short Model ID keeps those component IDs 
+A glTFModel prefixes its own ID to those of its components. Like all components, the glTFModel's ID is optional, and defaults to
+the value of the glTFModel's ````src```` property. Therefore, providing our own short glTFModel ID keeps those component IDs
 short and easy to use.
   
 ### Subscribing to load completion 
-The Model begins loading the glTF file immediately. To be notified when the Model has loaded, bind a callback (which 
-fires immediately if the Model happens to be already loaded):
+The glTFModel begins loading the glTF file immediately. To be notified when the glTFModel has loaded, bind a callback (which
+fires immediately if the glTFModel happens to be already loaded):
   
 ````javascript
 gearbox.on("loaded", function() {
-        // Model has loaded!
+        // glTFModel has loaded!
     });
 ````
 
 ### Switching to a different glTF file
-To switch a Model to a different glTF file, simply update its ````src```` property:
+To switch a glTFModel to a different glTF file, simply update its ````src```` property:
 
 ````javascript
 gearbox.src = "models/gltf/buggy/buggy.gltf"
@@ -105,11 +105,11 @@ gearbox.src = "models/gltf/buggy/buggy.gltf"
 Recall that almost everything in xeogl is dynamically editable.
 
 ## Accessing Model Components
-Once the Model has loaded, its Scene will contain various [Components](http://xeogl.org/docs/classes/Component.html)
+Once the glTFModel has loaded, its Scene will contain various [Components](http://xeogl.org/docs/classes/Component.html)
 that represent the elements of the glTF file. We'll now access some of those components by ID, to query and update them 
 programmatically. 
 
-Every Component has a reference to its Scene, so we'll get ours from the Model:
+Every Component has a reference to its Scene, so we'll get ours from the glTFModel:
 
 ````javascript
 var scene = gearbox.scene;
@@ -123,7 +123,7 @@ var scene = xeogl.scene;
  
 ### Accessing transforms
 
-Let's reposition one of the Entities in our Model. We'll get the [Transform](http://xeogl.org/docs/classes/Transform.html) that
+Let's reposition one of the Entities in our glTFModel. We'll get the [Transform](http://xeogl.org/docs/classes/Transform.html) that
 positions our target Entity, in this case a gear. Then we'll update its matrix to translate it ten units along the negative Z-axis.
 
 ````javascript
@@ -134,9 +134,9 @@ transform.matrix = xeogl.math.translationMat4v([0,0,-10]);
 
 Note the format of the Transform's ID: 
 
-````<Model ID>#<glTF node ID>.transform````
+````<glTFModel ID>#<glTF node ID>.transform````
  
-From left to right, the format contains the Model's ID, the ID of the glTF node that contains the transform, then 
+From left to right, the format contains the glTFModel's ID, the ID of the glTF node that contains the transform, then
 "transform", to distinguish it from the IDs of any other components loaded from elements on the same glTF node. 
 
 ### Accessing materials
@@ -153,10 +153,10 @@ var gear53 = scene.components["gearbox#n274017_gear_53.entity.0"];
 gear53.visibility.visible = false;
 ````
 
-Note the format of the Entity's ID: ````<Model ID>#<glTF node ID>.entity.<glTF mesh index>````
+Note the format of the Entity's ID: ````<glTFModel ID>#<glTF node ID>.entity.<glTF mesh index>````
  
 A glTF scene node may contain multiple meshes, and for each of those xeogl will create an individual Entity. As
-before, the part before the hash is the ID of the Model, which is then followed by the ID of the glTF node, then "entity" 
+before, the part before the hash is the ID of the glTFModel, which is then followed by the ID of the glTF node, then "entity"
 to signify that this is an Entity ID, then finally an index to differentiate the Entity from those loaded from other 
 meshes on the same glTF node.
  
@@ -264,7 +264,7 @@ pretty flexible - they can be set up to control different Cameras, as well as fl
 See a live example of this [here](http://xeogl.org/examples/#boundaries_flyToBoundary).
  
 ### Iterating over components
-A Model holds its components in a [Collection](http://xeogl.org/docs/classes/Collection.html),
+A glTFModel holds its components in a [Collection](http://xeogl.org/docs/classes/Collection.html),
 which conveniently lets us process them as a set, to iterate over them, get their collective boundary etc.
 
 Iterate over the Collection like so:
@@ -290,7 +290,7 @@ gearbox.collection.iterate(function(component) {
 
 * Note how we can check the type of each Component using its ````isType```` method, which returns ````true```` if the 
 Component is the given type, or extends the given type.  
-* It's a bad idea to add or remove Components to and from a Model's Collection; the Model 
+* It's a bad idea to add or remove Components to and from a glTFModel's Collection; the glTFModel
 is responsible for the life cycles of the components within its Collection.
 
 ### Finding components by type
@@ -308,7 +308,7 @@ for (var id in entities) {
 
 ## Querying a Model's Boundary
 Use a [CollectionBoundary](http://xeogl.org/docs/classes/CollectionBoundary.html) to get the collective World-space
-AABB and OBB of the Entities within our Model's Collection:
+AABB and OBB of the Entities within our glTFModel's Collection:
  
 ````javascript
 var collectionBoundary = new xeogl.CollectionBoundary({
@@ -321,8 +321,8 @@ var aabb = worldBoundary.aabb; // Object containing min/max for each axis
 var obb = worldBoundary.obb; // Flattened array of eight box vertices 
 var center = worldBoundary.center; // 3D point
 ````
-The Boundary3D provided by the CollectionBoundary will automatically update whenever the Model is loaded from a 
-different source, or whenever the Geometry or Transforms on the Model's Entities are updated. 
+The Boundary3D provided by the CollectionBoundary will automatically update whenever the glTFModel is loaded from a
+different source, or whenever the Geometry or Transforms on the glTFModel's Entities are updated.
 
 As shown earlier, subscribe to updates on the Boundary3D like so:
   
@@ -365,8 +365,8 @@ to scale, rotate and translate them within the World coordinate system.
 We can attach Transform hierarchies to a Model via the Model's constructor: 
 
 ````javascript
-// Creating a transform hierarchy within the Model constructor
-var buggy = new xeogl.Model({
+// Creating a transform hierarchy within the glTFModel constructor
+var buggy = new xeogl.glTFModel({
     src: "models/gltf/buggy/buggy.gltf",
 
     transform: new xeogl.Translate({
@@ -387,11 +387,11 @@ See a live example of this [here](http://xeogl.org/examples/#importing_gltf_tech
 
 ### Attaching after loading
 
-Alternatively, following xeogl's emphasis on complete scene mutability, existing Model instances can be dynamically
+Alternatively, following xeogl's emphasis on complete scene mutability, existing glTFModel instances can be dynamically
 attached to [Transform](http://xeogl.org/docs/classes/Transform.html) hierarchies at any time:
 
 ````javascript
-// Attaching an existing Model to a transform hierarchy
+// Attaching an existing glTFModel to a transform hierarchy
 buggy.transform = new xeogl.Translate({
     xyz: [-35, 0, 0],
 
@@ -413,11 +413,11 @@ See a live example of this [here](http://xeogl.org/examples/#importing_gltf_tech
 Now we can animate the [Transforms](http://xeogl.org/docs/classes/Transform.html) in the usual way:
 
 ````javascript
-// Walk up the Model's transform hierarchy to the Rotate
+// Walk up the glTFModel's transform hierarchy to the Rotate
 // and update its angle 
 buggy.transform.parent.angle++;
 
-// Walk up the Model's transform hierarchy to the Translate 
+// Walk up the glTFModel's transform hierarchy to the Translate
 // and update its translation vector
 buggy.transform.parent.parent.xyz = [2,0,0];
 
