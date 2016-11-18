@@ -8,9 +8,11 @@
 * Remove RenderTarget, DepthTarget, Shader and ShaderParams components
 * Finish zSpace support
 * Finish WebVR support
+* Proof documentation
 * Design a logo
 * Make stickers, fridge magnet, poster for SIGGRAPH
 * PDF whitepaper
+* Release
 
 #V1.1.0
 
