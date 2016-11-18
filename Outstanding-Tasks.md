@@ -1,5 +1,7 @@
 ![](https://github.com/xeolabs/xeogl/blob/master/assets/images/glTFGearbox.png)
 
+A quick summary of what needs to be done. These will get crossed off as they are completed.
+
 #V1.0.0
 
 1. Fix custom canvas background
