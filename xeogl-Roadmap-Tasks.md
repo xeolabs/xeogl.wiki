@@ -1,4 +1,4 @@
-![](https://i.giphy.com/26ufd5bmPDWSD3cly.gif)
+![](https://github.com/xeolabs/xeogl/blob/master/assets/images/glTFGearbox.png)
 
 #V1.0.0
 
