@@ -8,7 +8,7 @@ Welcome to the xeogl wiki!
 
 ## Resources
 
-* [Debugging gists](https://gist.github.com/search?utf8=%E2%9C%93&q=%23xeogl+%23debugging) that you can drop into your JavaScript console to help you debug your scenes
+* [Debugging gists](https://gist.github.com/search?utf8=%E2%9C%93&q=%23xeogl+%23debugging) that you can drop into your JavaScript console to help debug your scenes
 
 ## Housekeeping
 
