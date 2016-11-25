@@ -1,11 +1,11 @@
 
-|[<img src="https://github.com/xeolabs/xeogl/blob/master/assets/images/glTFGearbox.png" width="100%">](http://xeogl.org/examples/#importing_gltf_gearbox)|
+|[<img src="https://github.com/xeolabs/xeogl/blob/master/assets/images/glTFGearbox.png" width="100%">](http://xeogl.org/examples/#models_GLTFModel_gearbox)|
 |--------------------------|
-|xeogl [gearbox visualization](http://xeogl.org/examples/#importing_gltf_gearbox), loaded from [sample model](https://github.com/KhronosGroup/glTF/tree/master/sampleModels/gearbox_assy) provided by the Khronos Group|
+|xeogl [gearbox visualization](http://xeogl.org/examples/#models_GLTFModel_gearbox), loaded from [sample model](https://github.com/KhronosGroup/glTF/tree/master/sampleModels/gearbox_assy) provided by the Khronos Group|
 
-|[<img src="http://xeogl.org/assets/images/gltf/glTF_explorer_small.png" width="100%">](http://xeogl.org/examples/#demos_ui_explorer)|[<img src="http://xeogl.org/assets/images/gltf/glTF_flyTo_small.png" width="100%">](http://xeogl.org/examples/#boundaries_flyToBoundary)|[<img src="http://xeogl.org/assets/images/gltf/glTF_buggy_small.jpg" width="100%">](http://xeogl.org/examples/#importing_gltf_buggy)|[<img src="http://xeogl.org/assets/images/gltf/glTF_reciprocatingSaw_small.png" width="100%">](http://xeogl.org/examples/#importing_gltf_ReciprocatingSaw)|[<img src="http://xeogl.org/assets/images/gltf/glTF_duck_small.png" width="100%">](http://xeogl.org/examples/#importing_gltf_duck)|
+|[<img src="http://xeogl.org/assets/images/gltf/glTF_explorer_small.png" width="100%">](http://xeogl.org/examples/#demos_ui_explorer)|[<img src="http://xeogl.org/assets/images/gltf/glTF_flyTo_small.png" width="100%">](http://xeogl.org/examples/#boundaries_flyToBoundary)|[<img src="http://xeogl.org/assets/images/gltf/glTF_buggy_small.jpg" width="100%">](http://xeogl.org/examples/#models_GLTFModel_buggy)|[<img src="http://xeogl.org/assets/images/gltf/glTF_reciprocatingSaw_small.png" width="100%">](http://xeogl.org/examples/#models_GLTFModel_ReciprocatingSaw)|[<img src="http://xeogl.org/assets/images/gltf/glTF_duck_small.png" width="100%">](http://xeogl.org/examples/#models_GLTFModel_duck)|
 |----------|---------|----------|-----------|----------|
-|[Entity Explorer Demo](http://xeogl.org/examples/#demos_ui_explorer)|[Flying to Boundaries](http://xeogl.org/examples/#boundaries_flyToBoundary)|[Buggy](http://xeogl.org/examples/#importing_gltf_buggy)|[Reciprocating Saw](http://xeogl.org/examples/#importing_gltf_ReciprocatingSaw)|[Duck](http://xeogl.org/examples/#importing_gltf_duck)|
+|[Entity Explorer Demo](http://xeogl.org/examples/#demos_ui_explorer)|[Flying to Boundaries](http://xeogl.org/examples/#boundaries_flyToBoundary)|[Buggy](http://xeogl.org/examples/#models_GLTFModel_buggy)|[Reciprocating Saw](http://xeogl.org/examples/#models_GLTFModel_ReciprocatingSaw)|[Duck](http://xeogl.org/examples/#models_GLTFModel_duck)|
 
 
 Contents
@@ -383,7 +383,7 @@ var buggy = new xeogl.glTFModel({
 });
 ````
 
-See a live example of this [here](http://xeogl.org/examples/#importing_gltf_techniques_configTransform).
+See a live example of this [here](http://xeogl.org/examples/#models_configureTransform).
 
 ### Attaching after loading
 
@@ -406,7 +406,7 @@ buggy.transform = new xeogl.Translate({
 });
 ````
 
-See a live example of this [here](http://xeogl.org/examples/#importing_gltf_techniques_attachTransform).
+See a live example of this [here](http://xeogl.org/examples/#models_attachTransform).
 
 ### Animating transforms
 
