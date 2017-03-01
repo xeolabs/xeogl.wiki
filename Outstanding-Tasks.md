@@ -11,9 +11,9 @@ A quick summary of what needs to be done. These will get crossed off as they are
 5. ~~Reintegrate into [BIMSurfer](http://bimsurfer.org)~~
 6. Finish [zSpace](http://xeogl.org/docs/classes/ZSpaceEffect.html) support
 7. Finish WebVR support
-8. PBR materials
-9. Load PBR materials from glTF
-10. Proofread documentation
+8. ~~PBR materials~~
+9. ~~Load PBR materials from glTF~~
+10. ~~Proofread documentation~~
 11. Design a logo (anyone?)
 12. Make stickers, fridge magnet, poster for SIGGRAPH!
 13. PDF whitepaper
@@ -24,3 +24,4 @@ A quick summary of what needs to be done. These will get crossed off as they are
 1. Add RenderTarget, DepthTarget, Shader and ShaderParams components
 2. Custom clipping planes
 3. Spotlights
+4. Shadows
