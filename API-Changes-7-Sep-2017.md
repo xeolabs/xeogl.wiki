@@ -38,6 +38,6 @@ I took some cues from the glTF 2 spec and made these changes to [xeogl.MetallicM
 * added ````alphaMode````, which gets a value of either "opaque", "blend" or "mask" to indicate how alpha is treated,  and 
 * added ````alphaCutoff````, which specifies the alpha threshold for "mask".
 
-The ````alphaMode```` property now effectively does what the ````xeogl.Modes```` ````transparent```` property used to do, where it enables transparency not "opaque".
+The ````alphaMode```` property now effectively does what the ````xeogl.Modes```` ````transparent```` property used to do, where it enables transparency when its value is not "opaque".
 
 Check out the API docs of those components for more info.
