@@ -1,5 +1,7 @@
 Oh no, more API changes! But not big ones, and easy to update your code for.
 
+In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.5
+
 ## Removed Components
 
 I've removed these component classes and moved their properties to [xeogl.Entity](http://xeogl.org/docs/classes/Entity.html):
