@@ -14,14 +14,11 @@ A quick summary of what needs to be done. These will get crossed off as they are
 8. ~~PBR materials~~
 9. ~~Load PBR materials from glTF~~
 10. ~~Proofread documentation~~
-11. Design a logo (anyone?)
-12. Make stickers, fridge magnet, poster for SIGGRAPH!
+11. Design a logo
+12. Make stickers, fridge magnet, poster
 13. PDF whitepaper
-14. Release and hide.
 
 #V1.1.0
 
-1. Add RenderTarget, DepthTarget, Shader and ShaderParams components
-2. Custom clipping planes
-3. Spotlights
-4. Shadows
+1. Custom clipping planes
+2. Spotlights
