@@ -4,7 +4,7 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 
 ## Removed Components
 
-I've removed these component classes and moved their properties to [xeogl.Entity](http://xeogl.org/docs/classes/Entity.html):
+I've removed these component classes and moved their properties into [xeogl.Entity](http://xeogl.org/docs/classes/Entity.html):
 
 * ````xeogl.Modes````
 * ````xeogl.Visibility````
