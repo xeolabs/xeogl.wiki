@@ -1,4 +1,4 @@
-Oh no, more API changes! But not big ones, and easy to update your code for.
+Oh no, more API changes! But not big ones.
 
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.5
 
