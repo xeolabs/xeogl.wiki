@@ -12,4 +12,5 @@ Welcome to the xeogl wiki!
 
 ## Housekeeping
 
+* [API-Changes-7-Sep-2017](https://github.com/xeolabs/xeogl/wiki/API-Changes-7-Sep-2017)
 * [Outstanding Tasks](https://github.com/xeolabs/xeogl/wiki/Outstanding-Tasks)
