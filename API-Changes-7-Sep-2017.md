@@ -19,7 +19,7 @@ When sharing components, we never really knew if, for example, a ````Visibility`
 
 ## Better glTF Loading
 
-Yip I finally rewrote the glTF parser to load glTF 2. It basically loads what xeogl needs for visualizing static models:
+I finally rewrote the glTF parser to load glTF 2. It loads just what xeogl needs for visualizing static models:
 
 * Geometries
 * Transforms
@@ -34,10 +34,10 @@ While upgrading glTF support, I also improved the way materials specify transpar
 I took some cues from the glTF 2 spec and made these changes to [xeogl.MetallicMaterial](http://xeogl.org/docs/classes/MetallicMaterial.html), [xeogl.SpecularMaterial](http://xeogl.org/docs/classes/SpecularMaterial.html) and
  [xeogl.PhongMaterial](http://xeogl.org/docs/classes/PhongMaterial.html):
 
-* renamed ````opacity```` to ````alpha````, and
+* renamed ````opacity```` to ````alpha````, 
 * added ````alphaMode````, which gets a value of either "opaque", "blend" or "mask" to indicate how alpha is treated,  and 
 * added ````alphaCutoff````, which specifies the alpha threshold for "mask".
 
-The ````alphaMode```` property now effectively does what the ````xeogl.Modes```` ````transparent```` property used to do, where it enables transparency when its value is not "opaque".
+The ````alphaMode```` property now does what the ````xeogl.Modes```` ````transparent```` property used to do, where it enables transparency when its value is not "opaque".
 
 Check out the API docs of those components for more info.
