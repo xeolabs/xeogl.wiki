@@ -13,7 +13,7 @@ I've removed these component classes and moved their properties into [xeogl.Enti
 * ````xeogl.Billboard````
 * ````xeogl.Layer````
 
-My rationale is that its usually more useful for each ````Entity```` to have its own separate copy of this sort of state, rather than share it with other ````Entities```` via components (ie. the ones I just removed). 
+My rationale is that its usually more useful for each ````Entity```` to have its own separate copy of this sort of state, rather than share it with other ````Entities```` via these components. 
 
 When sharing components, we never really knew if, for example, a ````Visibility```` attached to a target ````Entity```` is also attached to other ````Entities```` as well, and that updating it will inadvertently show or hide those ````Entities````. 
 
