@@ -44,6 +44,9 @@ Check out the API docs of those components for more info.
 
 ## TODO
 
+glTF-related things to do:
+
 * Make the image based lighting way better (eg. more precision, hemispherical lights?)
-* Correct gamma and maybe tone mapping in shader
+* Correct gamma and maybe tone mapping in shader?
 * Support binary for glTF delivery
+* Support compressed textures?
