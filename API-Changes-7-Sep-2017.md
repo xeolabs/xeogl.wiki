@@ -24,8 +24,8 @@ I finally rewrote the glTF parser to load glTF 2. It loads just what xeogl needs
 * Geometries
 * Transforms
 * Standard metal-rough PBR material
-* KHR_materials_pbrSpecularGlossiness
-* KHR_materials_common
+* [KHR_materials_pbrSpecularGlossiness](https://github.com/KhronosGroup/glTF/tree/master/extensions/Khronos/KHR_materials_pbrSpecularGlossiness)
+* [KHR_materials_common](https://github.com/KhronosGroup/glTF/tree/master/extensions/Khronos/KHR_materials_common)
 
 ## Completed Materials Transparency
 
