@@ -41,3 +41,9 @@ I took some cues from the glTF 2 spec and made these changes to [xeogl.MetallicM
 The ````alphaMode```` property now does what the ````xeogl.Modes```` ````transparent```` property used to do, where it enables transparency when its value is not "opaque".
 
 Check out the API docs of those components for more info.
+
+## TODO
+
+* Make the image based lighting way better (eg. more precision, hemispherical lights?)
+* Correct gamma and maybe tone mapping in shader
+* Support binary for glTF delivery
