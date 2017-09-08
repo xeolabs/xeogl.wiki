@@ -46,6 +46,7 @@ Check out the API docs of those components for more info.
 
 glTF-related things to do:
 
+* Load completion on GLTFModel is firing a little too early - entities are not properly created until the next engine "tick". Need to track loading progress more cleanly.
 * Make the image based lighting way better (eg. more precision, hemispherical lights?)
 * Correct gamma and maybe tone mapping in shader?
 * Support binary for glTF delivery
