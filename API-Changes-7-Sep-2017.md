@@ -17,7 +17,7 @@ My rationale is that its usually more useful for each ````Entity```` to have its
 
 When sharing components, we never really knew if, for example, a ````Visibility```` attached to a target ````Entity```` is also attached to other ````Entities```` as well, and that updating it will inadvertently show or hide those ````Entities````. 
 
-## Better glTF Loading
+## Upgraded to glTF 2 
 
 I finally rewrote the glTF parser to load glTF 2. It loads just what xeogl needs for visualizing static models:
 
