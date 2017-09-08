@@ -27,7 +27,7 @@ I finally rewrote the glTF parser to load glTF 2. It loads just what xeogl needs
 * [KHR_materials_pbrSpecularGlossiness](https://github.com/KhronosGroup/glTF/tree/master/extensions/Khronos/KHR_materials_pbrSpecularGlossiness)
 * [KHR_materials_common](https://github.com/KhronosGroup/glTF/tree/master/extensions/Khronos/KHR_materials_common)
 
-Try a [demo](http://xeogl.org/examples/#importing_gltf_DamagedHelmet) (give those textures a bit of time to load though, I still need to make a proper load progress indicator).
+Try a [demo](http://xeogl.org/examples/#importing_gltf_DamagedHelmet)!.
 
 ## Better Materials Transparency
 
