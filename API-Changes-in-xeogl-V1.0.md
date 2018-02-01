@@ -6,6 +6,8 @@ From this point on, the xeogl API will be geared specifically for applications i
 
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
 
+[WIP]
+
 ## New features
 
 #### Ghost and Highlight Effects
