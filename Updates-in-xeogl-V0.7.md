@@ -1,4 +1,6 @@
-Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.6)! But good ones, if you're using xeogl with large models.
+![screenshot from 2018-02-01 02-02-50](https://user-images.githubusercontent.com/83100/35679137-4895c38a-0756-11e8-8a4b-c51b53ce7735.png)
+
+# Contents
 
 - [Overview](#overview)
 - [New Features](#new-features)
@@ -18,7 +20,7 @@ Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases
 
 # Overview
 
-![screenshot from 2018-02-01 02-02-50](https://user-images.githubusercontent.com/83100/35679137-4895c38a-0756-11e8-8a4b-c51b53ce7735.png)
+Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.6)! But good ones, if you're using xeogl with large models.
 
 A client recently required xeogl to interactively render glTF BIM models with more than 100K entities, so this is a partial rewrite, with some new features and optimizations, to make that possible. From this point on, the xeogl API will be geared specifically for applications in CAD and architectural/BIM visualization.
 
@@ -126,16 +128,6 @@ New xeogl.InputControl component
 TODO
 
 # API changes 
-
-## Removed Serialize-to-JSON 
-
-Previously we were able to dump the complete runtime state of any component (including a whole Scene) to a JSON object that could then be used to re-instantiate that component again, like this:
-
-````javascript
-var json = myScene.json;
-var myNewScene = new xeogl.Scene(json);
-````
-I had originally intended xeogl to form the basis for a graphical scene editor, and this feature was supposed to help the editor save and load your scenes. Since a GUI is no longer a focus of xeogl, I removed this feature because it became a maintenance bottleneck.
 
 ## Simplified Camera
 
@@ -257,6 +249,15 @@ myCameraFlight.jumpTo(myEntity);
 
 In previous releases, I made every single property update on a component fire a change event when updated. This was because I intended xeogl to form the basis for a graphical scene editor GUI, but I've since realized that I can't have that AND high performance at the same time, since those events incur a certain amount of execution and memory overhead. Therefore, I removed those change events, with the exception of Camera, Clip and Light components, so that we can potentially have 3D helper components that show the states of those types of components and change appearance based on those events (eg. showing camera and light positions etc).
 
+## Removed Serialize-to-JSON 
+
+Previously we were able to dump the complete runtime state of any component (including a whole Scene) to a JSON object that could then be used to re-instantiate that component again, like this:
+
+````javascript
+var json = myScene.json;
+var myNewScene = new xeogl.Scene(json);
+````
+I had originally intended xeogl to form the basis for a graphical scene editor, and this feature was supposed to help the editor save and load your scenes. Since a GUI is no longer a focus of xeogl, I removed this feature because it became a maintenance bottleneck.
 
 # Examples Cleanup
 
