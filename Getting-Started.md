@@ -62,7 +62,7 @@ material.on("diffuse", function(value) {
 // This is going to fire our change listener above
 material.diffuse = [0.9, 0.9, 0.6];
 ````
-Likewise, you can update properties on any of the Scene's default flyweight components, such as the 
+Likewise, you can update properties on any of the Scene's components, such as the 
 default [Camera](http://xeogl.org/docs/classes/Camera.html), which we'll orbit a little bit on each frame:
 ````javascript
 scene.on("tick", function () {
