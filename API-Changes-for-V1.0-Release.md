@@ -4,4 +4,23 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 
 ## Removed Components
 
-## Ghost and Highlight Effects
+## New features
+
+### Ghost and Highlight Effects
+
+### LambertMaterials
+
+## API Changes
+
+### Single Camera per Scene
+
+### Single Lights per Scene
+
+## Optimizations
+
+### Compressed Geometry
+
+### Vertex Buffer Combining
+
+
+
