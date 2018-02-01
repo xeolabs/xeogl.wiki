@@ -1,4 +1,4 @@
-Oh no, even more API changes! But good ones, if you're using xeogl with large models.
+Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.6)! But good ones, if you're using xeogl with large models.
 
 - [Overview](#overview)
 - [New Features](#new-features)
@@ -65,7 +65,7 @@ Geometries are now automatically quantized to reduce memory and GPU bus usage. U
 
 ### Disabling 
 
-Since each normal vector is oct-encoded into two 8-bit unsigned integers, this can lead to a loss of accuracy in normal vectors, which can affect any operation that relies on normal vectors being perfectly perpendicular to its surface. Until a more accurate compression is found for normals, you may need to disable compression for models that need such precision:
+Since each normal vector is oct-encoded into two 8-bit unsigned integers, this can cause them to lose precision, which may affect the accuracy of any operations that rely on them being perfectly perpendicular to their surfaces. In such cases, you may need to disable compression for your geometries and models: 
 
 ````javascript
 // Disable geometry compression when loading a Model
