@@ -14,7 +14,7 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 
 #### LambertMaterial
 
-## API changes
+## API changes 
 
 #### Single Camera per Scene
 
