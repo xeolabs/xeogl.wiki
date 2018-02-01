@@ -20,6 +20,10 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 
 #### Single Lights per Scene
 
+#### Simplified Camera
+
+#### Simplified Boundaries
+
 ## Optimizations
 
 #### Quantized Geometry
