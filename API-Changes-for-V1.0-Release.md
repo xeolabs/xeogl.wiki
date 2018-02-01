@@ -1,5 +1,7 @@
 Oh no, even more API changes! But good ones if you're using xeogl with large models.
 
+One of my BIM clients recently required xeogl to interactively viisualize glTF models with more than 100K entities, so this is a partial rewrite, with some new features and optimizations, to make that possible.
+
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
 
 ## New features
@@ -16,11 +18,11 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 
 ## Optimizations
 
-#### Compressed Geometry
+#### Quantized Geometry
 
 #### Vertex Buffer Combining
 
 #### Renderer rewite
-
+ 
 
 
