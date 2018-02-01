@@ -89,11 +89,11 @@ var model = new xeogl.GLTFModel({
 
 ## Geometry Batching
 
-Geometries are now automatically combined into the same vertex buffer objects (VBOs) so that we reduce the number of VBO binds that WebGL needs to do when rendering each frame. Since VBO binds are expensive in terms of performance, this can really speed things up when rendering many objects.
+Geometries are now automatically combined into the same vertex buffer objects (VBOs) so that we reduce the number of VBO binds done by WebGL on each frame. VBO binds are expensive, so this really makes a difference when we have large numbers of Entities that share similar Materials (as is often the case in CAD rendering).
 
 ### Disabling 
 
-Since combined VBOs need to be rebuilt whenever we destroy a Geometry, we can disable this optimization for individual Models and Geometries:
+Since combined VBOs need to be rebuilt whenever we destroy a Geometry, we can disable this optimization for individual Models and Geometries when we know that we'll be continually creating and destroying them.
 
 ````javascript
 // Disable VBO combination for a GLTFModel
