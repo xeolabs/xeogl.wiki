@@ -2,25 +2,25 @@ Oh no, even more API changes! But good ones if you're using xeogl with large mod
 
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
 
-## Removed Components
-
 ## New features
 
-### Ghost and Highlight Effects
+#### Ghost and Highlight Effects
 
-### LambertMaterials
+#### LambertMaterial
 
-## API Changes
+## API changes
 
-### Single Camera per Scene
+#### Single Camera per Scene
 
-### Single Lights per Scene
+#### Single Lights per Scene
 
 ## Optimizations
 
-### Compressed Geometry
+#### Compressed Geometry
 
-### Vertex Buffer Combining
+#### Vertex Buffer Combining
+
+#### Renderer rewite
 
 
 
