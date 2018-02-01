@@ -23,6 +23,8 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 #### Vertex Buffer Combining
 
 #### Renderer rewite
+
+## Examples cleanup
  
 
 
