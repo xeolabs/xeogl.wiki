@@ -66,9 +66,8 @@ Likewise, you can update properties on any of the Scene's default flyweight comp
 default [Camera](http://xeogl.org/docs/classes/Camera.html), which we'll orbit a little bit on each frame:
 ````javascript
 scene.on("tick", function () {
-    var view = scene.camera.view;
-    view.rotateEyeY(0.6);
-    view.rotateEyeX(0.3);
+    scene.camera.orbitYaw(0.6);
+    scene.camera.orbitPitch(0.3);
 });
 ````
 
