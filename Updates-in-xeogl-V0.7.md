@@ -144,7 +144,7 @@ var myCameraFlight = new xeogl.CameraFlightAnimation();
 myCameraFlight.flyTo(myEntity, function() { ... });
 ````
 
-The Camera component now manages the viewing transform matrix internally, and is therefore no longer attached to a Transform (eg. a Lookat). You can now access the viewing transform's ````eye````, ````look```` and ````up```` vectors directly on the Camera component:
+The Camera component now manages the viewing transform matrix internally and is therefore no longer attached to a Transform (ie. a Lookat). You can now access the viewing transform's ````eye````, ````look```` and ````up```` vectors directly on the Camera component:
 
 ````javascript
 camera.eye = [-10,0,0];
@@ -207,7 +207,7 @@ scene.on("rendering", function (e) {
 
 ## One Set of Lights per Scene
 
-We now have exectly one Lights component per Scene (as opposed to being able to attach different Lights to different Entities).
+We now have exactly one Lights component per Scene (as opposed to being able to attach different Lights to different Entities).
 
 ````javascript
 var lights = myScene.lights;
