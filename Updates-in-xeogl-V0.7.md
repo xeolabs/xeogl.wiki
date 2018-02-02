@@ -7,15 +7,18 @@
   * [Ghost and Highlight Effects](#ghost-and-highlight-effects)
   * [Lightweight CAD Materials](#lightweight-cad-materials)
   * [Geometry Compression](#geometry-compression)
+    + [Disabling](#disabling)
   * [Geometry Batching](#geometry-batching)
+    + [Disabling](#disabling-1)
   * [Improved camera control](#improved-camera-control)
 - [API changes](#api-changes)
-  * [Less Change Events](#less-change-events)
-  * [One Camera per Scene](#one-camera-per-scene)
+  * [Simplified Camera](#simplified-camera)
   * [One Viewport per Scene](#one-viewport-per-scene)
-  * [One Set of Lights per Scene](#one-set-of-lights-per-scene)
-  * [Simpler Camera](#simpler-camera)
-  * [Simpler Bounding Boxes](#simpler-bounding-boxes)
+  * [One Lights per Scene](#one-lights-per-scene)
+  * [Simplified Bounding Boxes](#simplified-bounding-boxes)
+  * [Removed Canvas Overlay](#removed-canvas-overlay)
+  * [Less Change Events](#less-change-events)
+  * [Removed Serialize-to-JSON](#removed-serialize-to-json)
 - [Examples Cleanup](#examples-cleanup)
 
 # Overview
@@ -205,7 +208,7 @@ scene.on("rendering", function (e) {
 
 * See Viewport 
 
-## One Set of Lights per Scene
+## One Lights per Scene
 
 We now have exactly one Lights component per Scene (as opposed to being able to attach different Lights to different Entities).
 
