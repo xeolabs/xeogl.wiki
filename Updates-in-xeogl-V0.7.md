@@ -178,6 +178,9 @@ camera.projection = "perspective"; // Switch to perspective
 camera.projection = "frustum"; // Switch to frustum
 camera.projection = "ortho"; // Switch to ortho
 ````
+### Configurable World-space "up"
+
+TODO
 
 * See Camera for more info.
 
