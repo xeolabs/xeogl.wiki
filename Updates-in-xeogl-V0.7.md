@@ -25,7 +25,7 @@
 
 Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.6)! 
 
-But good ones, if you're using xeogl with large models. This release is a partial rewrite, with new features and optimizations that allow xeogl to interactively visualize large models, as required for some recent BIM viewer apps I've been working on.
+But good ones, if you're using xeogl with large models. This release is a partial rewrite, with new features and optimizations that allow xeogl to interactively visualize large models, as required for some BIM viewer apps I've been working on recently.
 
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
 
