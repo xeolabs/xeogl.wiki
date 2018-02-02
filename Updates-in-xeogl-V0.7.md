@@ -154,6 +154,13 @@ The Camera component now manages the viewing transform matrix internally and is 
 ````javascript
 camera.eye = [-10,0,0];
 camera.look = [-10,0,0];
+
+// Get the view matrix
+var viewMatrix = camera.matrix;
+var viewNormalMatrix = camera.normalMatrix;
+
+// Listen for view matrix updates
+camera.on("matrix", function(matrix) { ... });
 ````
 
 ### Navigation methods
@@ -182,6 +189,12 @@ camera.frustum.far = 1000.0;
 camera.projection = "perspective"; // Switch to perspective
 camera.projection = "frustum"; // Switch to frustum
 camera.projection = "ortho"; // Switch to ortho
+
+// Get the projection matrix
+var projMatrix = camera.projMatrix;
+
+// Listen for projection matrix updates
+camera.on("projMatrix", function(matrix) { ... });
 ````
 
 ### Configurable World-space "up"
