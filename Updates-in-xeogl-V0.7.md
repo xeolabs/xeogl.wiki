@@ -29,7 +29,7 @@ But good ones, if you're using xeogl with large models. This release is a partia
 
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
 
-This release introduces API changes that break backward-compatibility, but hopefully the info in these release notes can help you migrate your apps. 
+This release introduces API changes that break backward-compatibility. Hopefully, these release notes can help you migrate your apps. 
 
 # New Features
 
