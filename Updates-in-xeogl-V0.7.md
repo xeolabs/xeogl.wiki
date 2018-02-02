@@ -130,7 +130,7 @@ TODO
 
 ## Simplified Camera
 
-Now we just have one Camera per Scene, which you can get off your Scene object:
+Now we have exactly one Camera per Scene, which we get off the Scene component:
 
 ````javascript
 var camera = myScene.camera;
@@ -147,7 +147,6 @@ myCameraFlight.flyTo(myEntity, function() { ... });
 The Camera component now manages the viewing transform matrix internally, and is therefore no longer attached to a Transform (eg. a Lookat). You can now access the viewing transform's ````eye````, ````look```` and ````up```` vectors directly on the Camera component:
 
 ````javascript
-var camera = myScene.camera;
 camera.eye = [-10,0,0];
 camera.look = [-10,0,0];
 ````
@@ -155,7 +154,6 @@ camera.look = [-10,0,0];
 You can also navigate the camera using methods on the Camera component:
 
 ````javascript
-var camera = myScene.camera;
 camera.orbitYawY(0.5);
 camera.pan([2, 0, 0]);
 camera.zoom(-6);
@@ -183,7 +181,7 @@ camera.projection = "ortho"; // Switch to ortho
 
 ## One Viewport per Scene
 
-We have just one Viewport component per Scene now (as opposed to being able to attach different Viewports to different Entities).
+We now have exactly one Viewport per Scene (as opposed to being able to attach different Viewports to different Entities).
 
 ````javascript
 var viewport = myScene.viewport;
@@ -196,10 +194,10 @@ scene.passes = 2;
 scene.on("rendering", function (e) {
     switch (e.pass) {
         case 0:
-            scene.viewport.boundary = [0, 0, halfCanvasWidth, canvasHeight];
+            scene.viewport.boundary = [0, 0, 200, 200]; 
             break;
         case 1:
-            scene.viewport.boundary = [halfCanvasWidth, 0, halfCanvasWidth, canvasHeight];
+            scene.viewport.boundary = [200, 0, 200, 200];
             break;
      }
 });
@@ -209,7 +207,7 @@ scene.on("rendering", function (e) {
 
 ## One Set of Lights per Scene
 
-We also now have just one Lights component per Scene (as opposed to being able to attach different Lights to different Entities).
+We now have exectly one Lights component per Scene (as opposed to being able to attach different Lights to different Entities).
 
 ````javascript
 var lights = myScene.lights;
