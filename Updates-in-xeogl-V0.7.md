@@ -22,9 +22,8 @@
 
 Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.6)! But good ones, if you're using xeogl with large models.
 
-A client recently required xeogl to interactively render glTF BIM models with more than 100K entities, so this is a partial rewrite, with some new features and optimizations, to make that possible. From this point on, the xeogl API will be geared specifically for applications in CAD and architectural/BIM visualization.
-
-Having used xeogl to build a couple of 3D viewers since the last release, I've also identified areas of flexibility in xeogl's API that were overkill for those types of app, so I simplified those areas to make it easier to use.
+This release is a partial rewrite, with new features and optimizations that allow xeogl to interactively 
+visualize large models, as required for BIM viewing applications.
 
 In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
 
