@@ -130,7 +130,9 @@ TODO
 
 # API changes 
 
-## Simplified Camera
+## Camera changes
+
+### One Camera per Scene
 
 Now we have exactly one Camera per Scene, which we get off the Scene component:
 
@@ -145,6 +147,7 @@ Camera control components will now always use the Scene's singleton Camera (and 
 var myCameraFlight = new xeogl.CameraFlightAnimation();
 myCameraFlight.flyTo(myEntity, function() { ... });
 ````
+### Incorporated lookat transform
 
 The Camera component now manages the viewing transform matrix internally and is therefore no longer attached to a Transform (ie. a Lookat). You can now access the viewing transform's ````eye````, ````look```` and ````up```` vectors directly on the Camera component:
 
@@ -152,6 +155,8 @@ The Camera component now manages the viewing transform matrix internally and is 
 camera.eye = [-10,0,0];
 camera.look = [-10,0,0];
 ````
+
+### Navigation methods
 
 You can also navigate the camera using methods on the Camera component:
 
@@ -178,9 +183,28 @@ camera.projection = "perspective"; // Switch to perspective
 camera.projection = "frustum"; // Switch to frustum
 camera.projection = "ortho"; // Switch to ortho
 ````
+
 ### Configurable World-space "up"
 
-TODO
+We can now easily switch the Camera between different directions for World-space "up". For example, to set the +Y axis as the direction considered "up" in the viewer's World space coordinate system (default):
+
+````javascript
+camera.worldAxis = [
+   1, 0, 0,    // Right
+   0, 1, 0,    // Up
+   0, 0,-1     // Forward
+];
+````
+
+To set the +Z axis as "up":
+
+````javascript
+camera.worldAxis = [
+   1, 0, 0, // Right
+   0, 0, 1, // Up
+   0,-1, 0  // Forward
+];
+````
 
 * See Camera for more info.
 
