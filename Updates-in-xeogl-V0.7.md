@@ -4,6 +4,7 @@
 
 - [Overview](#overview)
 - [New Features](#new-features)
+  * [Shadows](#shadows)
   * [Ghost and Highlight Effects](#ghost-and-highlight-effects)
   * [Lightweight CAD Materials](#lightweight-cad-materials)
   * [Geometry Compression](#geometry-compression)
@@ -32,6 +33,10 @@ In case you need the previous version of xeogl, I've tagged a pre-release here: 
 This release introduces API changes that break backward-compatibility. Hopefully, these release notes can help you migrate your apps. 
 
 # New Features
+
+## Shadows
+
+TODO
 
 ## Ghost and Highlight Effects
 
