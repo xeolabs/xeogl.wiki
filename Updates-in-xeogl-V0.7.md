@@ -46,7 +46,7 @@ TODO
 
 We can now dynamically apply ghost and highlight effects to entities and models, to reveal and emphasize objects of interest. We can also configure these effects differently for individual entities.
 
-Emphasis for BIM | Emphasis for CAD |  Emphasis for CAD
+Emphasis for ArchViz | Emphasis for CAD |  Emphasis for CAD
 ------------ | ------------- | -------------
 ![house](https://user-images.githubusercontent.com/83100/35677482-06153cf8-0750-11e8-9192-d44a4c5449a4.png) | ![gearbox](https://user-images.githubusercontent.com/83100/35677716-030131d8-0751-11e8-9d6d-6b42983cfc92.png) | ![adam](https://user-images.githubusercontent.com/83100/35677732-100ee6c2-0751-11e8-8ca3-9be904b2a210.png)
 
@@ -54,7 +54,7 @@ Emphasis for BIM | Emphasis for CAD |  Emphasis for CAD
 
 ## Lightweight CAD Materials 
 
-We now have a simple flat-shaded LambertMaterial, which renders more efficiently than the Phong and PBR materials. These are preferable for CAD/BIM models with large numbers of objects. 
+We now have a simple flat-shaded LambertMaterial, which renders more efficiently than the Phong and PBR materials. These are preferable for CAD/ArchViz models with large numbers of objects. 
 
 ![screenshot from 2018-01-31 00-31-11](https://user-images.githubusercontent.com/83100/35677505-2667d9de-0750-11e8-9f9e-861079d82299.png)
 
