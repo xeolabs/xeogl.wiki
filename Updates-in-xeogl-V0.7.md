@@ -34,6 +34,10 @@ This release introduces API changes that break backward-compatibility. Hopefully
 
 # New Features
 
+## Gamma correction
+ 
+TODO
+
 ## Shadows
 
 TODO
