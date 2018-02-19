@@ -12,6 +12,7 @@
   * [Geometry Batching](#geometry-batching)
     + [Disabling](#disabling-1)
   * [Improved camera control](#improved-camera-control)
+  * [Pick masking](#pick-masking)
 - [API changes](#api-changes)
   * [Simplified Camera](#simplified-camera)
   * [One Viewport per Scene](#one-viewport-per-scene)
@@ -135,7 +136,44 @@ var model = new xeogl.GLTFModel({
 
 New xeogl.InputControl component
 
-TODO
+## Pick masking
+
+We can use the {{#crossLink "Scene/pick:method"}}pick(){{/crossLink}} method's ````include```` and ````exclude```` options to mask which Entities we attempt to pick.
+
+This is useful for picking <em>through</em> things, to pick only the Entities of interest.
+
+### Including entities
+
+To pick only Entities ````"gearbox#77.0"```` and ````"gearbox#79.0"````, picking through any other Entities that are
+ in the way, as if they weren't there:
+
+ ````javascript
+ var hit = scene.pick({
+     canvasPos: [23, 131],
+     include: ["gearbox#77.0", "gearbox#79.0"]
+ });
+
+ if (hit) {
+      // Entity will always be either "gearbox#77.0" or "gearbox#79.0"
+      var entity = hit.entity;
+ }
+ ````
+#### Excluding entities
+
+To pick any pickable Entity, except for ````"gearbox#77.0"```` and ````"gearbox#79.0"````, picking through those
+ Entities if they happen to be in the way:
+
+````javascript
+var hit = scene.pick({
+    canvasPos: [23, 131],
+    exclude: ["gearbox#77.0", "gearbox#79.0"]
+});
+
+if (hit) {
+     // Entity will never be "gearbox#77.0" or "gearbox#79.0"
+     var entity = hit.entity;
+}
+````
 
 # API changes 
 
