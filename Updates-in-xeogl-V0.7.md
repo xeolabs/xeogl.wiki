@@ -138,7 +138,7 @@ New xeogl.InputControl component
 
 ## Pick masking
 
-We can use the {{#crossLink "Scene/pick:method"}}pick(){{/crossLink}} method's ````include```` and ````exclude```` options to mask which Entities we attempt to pick.
+We can use the Scene ````pick()```` method's ````include```` and ````exclude```` options to mask which Entities we attempt to pick.
 
 This is useful for picking <em>through</em> things, to pick only the Entities of interest.
 
