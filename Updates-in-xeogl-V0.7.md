@@ -130,11 +130,11 @@ var model = new xeogl.GLTFModel({
 
 ## Improved camera control 
 
+I replaced InputControl with CameraControl, which has various improvements, including:
+
 * Touch handling
 * Easing, inertia etc
 * Better zooming
-
-New xeogl.InputControl component
 
 ## Pick masking
 
