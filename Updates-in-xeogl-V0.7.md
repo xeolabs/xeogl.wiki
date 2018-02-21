@@ -51,7 +51,7 @@ Emphasis for ArchViz | Emphasis for CAD |  Emphasis for CAD
 ------------ | ------------- | -------------
 ![house](https://user-images.githubusercontent.com/83100/35677482-06153cf8-0750-11e8-9192-d44a4c5449a4.png) | ![gearbox](https://user-images.githubusercontent.com/83100/35677716-030131d8-0751-11e8-9d6d-6b42983cfc92.png) | ![adam](https://user-images.githubusercontent.com/83100/35677732-100ee6c2-0751-11e8-8ca3-9be904b2a210.png)
 
-* See [GhostMaterial](http://xeogl.org/docs/GhostMaterial.html), [Entity](http://xeogl.org/docs/Entity.html) and GLTFModel
+* See [GhostMaterial](http://xeogl.org/docs/GhostMaterial.html), [Entity](http://xeogl.org/docs/Entity.html) and [GLTFModel](http://xeogl.org/docs/GLTFModel.html)
 
 ## Lightweight CAD Materials
 
