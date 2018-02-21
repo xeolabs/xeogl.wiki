@@ -317,7 +317,32 @@ We now have exactly one [Lights](http://xeogl.org/docs/classes/Lights.html) comp
 var lights = myScene.lights;
 lights.lights[0].color = [1,0,0];
 ````
-* See Lights for more info.
+* See [Lights](http://xeogl.org/docs/classes/Lights.html) for more info.
+
+## One Clips per Scene
+
+We now have exactly one [Clips](http://xeogl.org/docs/classes/Clips.html) (set of user defined cross section planes) per [Scene](http://xeogl.org/docs/classes/Scene.html) (as opposed to being able to attach different Clips to different Entities).
+
+````javascript
+var clips = myScene.clips;
+
+clips.clips = [
+    new xeogl.Clip({
+        id: "clip0",
+        pos: [0.8, 0.8, 0.8],
+        dir: [-1, -1, -1],
+        active: true
+    }),
+    new xeogl.Clip({
+        id: "clip1",
+        pos: [0.8, 0.8, -0.8],
+        dir: [-1, -1, 1],
+        active: true
+    }),
+];
+````
+* See [Clips](http://xeogl.org/docs/classes/Clips.html) for more info.
+
 
 
 ## Simplified Bounding Boxes
