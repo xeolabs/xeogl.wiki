@@ -32,6 +32,8 @@ In case you need the previous version of xeogl, I've branched that here: https:/
 
 This release introduces API changes that break backward-compatibility. Hopefully, these release notes can help you migrate your apps.
 
+I'm still updating the [examples](http://xeogl.org/examples] and [API docs](http://xeogl.org/docs], so if you see anything I've missed, or any breakages, please let me know through the [issue tracker](https://github.com/xeolabs/xeogl/issues).
+
 # New Features
 
 ## Gamma correction
