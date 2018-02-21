@@ -1,4 +1,6 @@
-![screenshot from 2018-02-01 02-02-50](https://user-images.githubusercontent.com/83100/35679137-4895c38a-0756-11e8-8a4b-c51b53ce7735.png)
+[![screenshot from 2018-02-01 02-02-50](http://xeogl.org/assets/images/screenshots/officePlan.png)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
+
+[[Run demo](http://xeogl.org/examples/#importing_gltf_OfficePlan)]
 
 # Contents
 
