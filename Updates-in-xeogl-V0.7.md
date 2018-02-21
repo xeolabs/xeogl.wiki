@@ -79,7 +79,7 @@ Emphasis for ArchViz | Emphasis for CAD |  Emphasis for CAD
 
 ## Lightweight CAD Materials
 
-We now have a simple flat-shaded [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html), which renders more efficiently than the Phong and PBR materials. These are preferable for CAD/ArchViz models with large numbers of objects.
+We now have a simple flat-shaded [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html), which renders more efficiently than the Phong and PBR materials. These are preferable for models with large numbers of objects.
 
 [![screenshot from 2018-01-31 00-31-11](https://user-images.githubusercontent.com/83100/35677505-2667d9de-0750-11e8-9f9e-861079d82299.png)](http://xeogl.org/examples/#effects_demo_gearbox)
 
