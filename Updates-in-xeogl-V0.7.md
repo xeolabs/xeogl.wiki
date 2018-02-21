@@ -4,7 +4,6 @@
 
 - [Overview](#overview)
 - [New Features](#new-features)
-  * [Shadows](#shadows)
   * [Ghost and Highlight Effects](#ghost-and-highlight-effects)
   * [Lightweight CAD Materials](#lightweight-cad-materials)
   * [Quantized Geometry](#quantized-geometry)
@@ -29,7 +28,7 @@ Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases
 
 But good ones, especially if you're using xeogl with large models. This release is a partial rewrite, with new features and optimizations that allow xeogl to interactively visualize large models, as required for some BIM viewer apps I've been working on recently.
 
-In case you need the previous version of xeogl, I've tagged a pre-release here: https://github.com/xeolabs/xeogl/releases/tag/v0.6
+In case you need the previous version of xeogl, I've branched that here: https://github.com/xeolabs/xeogl/tree/v0.6
 
 This release introduces API changes that break backward-compatibility. Hopefully, these release notes can help you migrate your apps.
 
@@ -56,10 +55,6 @@ scene.gammaOutput = true;
 ````
 
 * See [Scene](http://xeogl.org/docs/classes/Scene.html) and [Texture](http://xeogl.org/docs/classes/Texture.html).
-
-## Shadows
-
-WIP
 
 ## Ghost and Highlight Effects
 
