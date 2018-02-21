@@ -51,11 +51,11 @@ Emphasis for ArchViz | Emphasis for CAD |  Emphasis for CAD
 ------------ | ------------- | -------------
 ![house](https://user-images.githubusercontent.com/83100/35677482-06153cf8-0750-11e8-9192-d44a4c5449a4.png) | ![gearbox](https://user-images.githubusercontent.com/83100/35677716-030131d8-0751-11e8-9d6d-6b42983cfc92.png) | ![adam](https://user-images.githubusercontent.com/83100/35677732-100ee6c2-0751-11e8-8ca3-9be904b2a210.png)
 
-* See [GhostMaterial](http://xeogl.org/docs/GhostMaterial.html), [Entity](http://xeogl.org/docs/Entity.html) and [GLTFModel](http://xeogl.org/docs/GLTFModel.html)
+* See [GhostMaterial](http://xeogl.org/docs/classes/GhostMaterial.html), [Entity](http://xeogl.org/docs/classes/Entity.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
 ## Lightweight CAD Materials
 
-We now have a simple flat-shaded [LambertMaterial](http://xeogl.org/docs/LambertMaterial.html), which renders more efficiently than the Phong and PBR materials. These are preferable for CAD/ArchViz models with large numbers of objects.
+We now have a simple flat-shaded [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html), which renders more efficiently than the Phong and PBR materials. These are preferable for CAD/ArchViz models with large numbers of objects.
 
 ![screenshot from 2018-01-31 00-31-11](https://user-images.githubusercontent.com/83100/35677505-2667d9de-0750-11e8-9f9e-861079d82299.png)
 
@@ -70,7 +70,7 @@ var model = new xeogl.GLTFModel({
 
 Since LambertMaterials don't use textures, that's going to load faster because the GLTFModel will not bother loading any textures. Note that this only derives the LambertMaterials from the glTF material base colors, so it won't work properly wherever base color is provided as a texture.
 
-* See [LambertMaterial](http://xeogl.org/docs/LambertMaterial.html) and [GLTFModel](http://xeogl.org/docs/GLTFModel.html)
+* See [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
 ## Geometry Compression
 
@@ -98,7 +98,7 @@ var model = new xeogl.GLTFModel({
  });
  ````
 
-* See [Geometry](http://xeogl.org/docs/Geometry.html) and [GLTFModel](http://xeogl.org/docs/GLTFModel.html)
+* See [Geometry](http://xeogl.org/docs/classes/Geometry.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
 ## Geometry Batching
 
@@ -126,11 +126,11 @@ var model = new xeogl.GLTFModel({
  });
  ````
 
-* See [Geometry](http://xeogl.org/docs/Geometry.html) and [GLTFModel](http://xeogl.org/docs/GLTFModel.html)
+* See [Geometry](http://xeogl.org/docs/classes/Geometry.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
 ## Improved camera control
 
-I replaced InputControl with [CameraControl](http://xeogl.org/docs/CameraControl.html), which has various improvements, including:
+I replaced InputControl with [CameraControl](http://xeogl.org/docs/classes/CameraControl.html), which has various improvements, including:
 
 * Touch handling
 * Easing, inertia etc
@@ -138,9 +138,9 @@ I replaced InputControl with [CameraControl](http://xeogl.org/docs/CameraControl
 
 ## Pick masking
 
-We can now use the [Scene](http://xeogl.org/docs/Scene.html) ````pick()```` method's ````include```` and ````exclude```` options to mask which Entities we attempt to pick.
+We can now use the [Scene](http://xeogl.org/docs/classes/Scene.html) ````pick()```` method's ````include```` and ````exclude```` options to mask which Entities we attempt to pick.
 
-This is useful for picking <em>through</em> things, to pick only the [Entities](http://xeogl.org/docs/Entity.html) of interest.
+This is useful for picking <em>through</em> things, to pick only the [Entities](http://xeogl.org/docs/classes/Entity.html) of interest.
 
 ### Including entities
 
@@ -181,7 +181,7 @@ if (hit) {
 
 ### One Camera per Scene
 
-Now we have exactly one [Camera](http://xeogl.org/docs/Camera.html) per [Scene](http://xeogl.org/docs/Scene.html), which we get off the Scene component:
+Now we have exactly one [Camera](http://xeogl.org/docs/classes/Camera.html) per [Scene](http://xeogl.org/docs/classes/Scene.html), which we get off the Scene component:
 
 ````javascript
 var camera = myScene.camera;
@@ -270,7 +270,7 @@ camera.worldAxis = [
 
 ## One Viewport per Scene
 
-We now have exactly one [Viewport](http://xeogl.org/docs/Viewport.html) per [Scene](http://xeogl.org/docs/Scene.html) (as opposed to being able to attach different Viewports to different Entities).
+We now have exactly one [Viewport](http://xeogl.org/docs/classes/Viewport.html) per [Scene](http://xeogl.org/docs/classes/Scene.html) (as opposed to being able to attach different Viewports to different Entities).
 
 ````javascript
 var viewport = myScene.viewport;
@@ -296,7 +296,7 @@ scene.on("rendering", function (e) {
 
 ## One Lights per Scene
 
-We now have exactly one [Lights](http://xeogl.org/docs/Lights.html) component per [Scene](http://xeogl.org/docs/Scene.html) (as opposed to being able to attach different Lights to different Entities).
+We now have exactly one [Lights](http://xeogl.org/docs/classes/Lights.html) component per [Scene](http://xeogl.org/docs/classes/Scene.html) (as opposed to being able to attach different Lights to different Entities).
 
 ````javascript
 var lights = myScene.lights;
@@ -307,7 +307,7 @@ lights.lights[0].color = [1,0,0];
 
 ## Simplified Bounding Boxes
 
-We now get axis-aligned and object-aligned boundaries directly from the [Scene](http://xeogl.org/docs/Scene.html), [Model](http://xeogl.org/docs/Model.html), [Entity](http://xeogl.org/docs/Entity.html) and [Geometry](http://xeogl.org/docs/Geometry.html) components:
+We now get axis-aligned and object-aligned boundaries directly from the [Scene](http://xeogl.org/docs/classes/Scene.html), [Model](http://xeogl.org/docs/classes/Model.html), [Entity](http://xeogl.org/docs/classes/Entity.html) and [Geometry](http://xeogl.org/docs/classes/Geometry.html) components:
 
 ````javascript
 var aabb = myScene.aabb; // World-space
@@ -318,7 +318,7 @@ var localAABB = myEntity.geometry.aabb; // Local-space
 var localOBB = myEntity.geometry.obb; // Local-space
 ````
 
-Fly the camera to a Scene, Model or [Entity](http://xeogl.org/docs/Entity.html) by just providing the component as a target to ````CameraFlightAnimation.flyTo()````:
+Fly the camera to a Scene, Model or [Entity](http://xeogl.org/docs/classes/Entity.html) by just providing the component as a target to ````CameraFlightAnimation.flyTo()````:
 
 ```` javascript
 var myCameraFlight = new xeogl.CameraFlightAnimation();
