@@ -7,7 +7,7 @@
   * [Shadows](#shadows)
   * [Ghost and Highlight Effects](#ghost-and-highlight-effects)
   * [Lightweight CAD Materials](#lightweight-cad-materials)
-  * [Geometry Compression](#geometry-compression)
+  * [Quantized Geometry](#quantized-geometry)
     + [Disabling](#disabling)
   * [Geometry Batching](#geometry-batching)
     + [Disabling](#disabling-1)
@@ -54,7 +54,7 @@ You would still need to gamma-correct the output, though, if it's going straight
 ````javascript
 scene.gammaOutput = true;
 ````
- 
+
 * See [Scene](http://xeogl.org/docs/classes/Scene.html) and [Texture](http://xeogl.org/docs/classes/Texture.html).
 
 ## Shadows
@@ -90,22 +90,22 @@ Since LambertMaterials don't use textures, that's going to load faster because t
 
 * See [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
-## Quantized Geometry 
+## Quantized Geometry
 
 Geometries are now automatically quantized to reduce memory and GPU bus usage. Usually, geometry attributes such as positions and normals are stored as 32-bit floating-point numbers. Quantization compresses those attributes to 16-bit integers represented on a scale between the minimum and maximum values. Decompression is then done on the GPU, via a simple matrix multiplication in the vertex shader.
 
 ### Disabling
 
-Since each normal vector is oct-encoded into two 8-bit unsigned integers, this can cause them to lose precision, which may affect the accuracy of any operations that rely on them being perfectly perpendicular to their surfaces. In such cases, you may need to disable compression for your geometries and models:
+Since each normal vector is oct-encoded into two 8-bit unsigned integers, this can cause them to lose precision, which may affect the accuracy of any operations that rely on them being perfectly perpendicular to their surfaces. In such cases, you may need to disable quantization for your geometries and models:
 
 ````javascript
-// Disable geometry compression when loading a Model
+// Disable geometry quantization when loading a Model
 var model = new xeogl.GLTFModel({
     src: "models/gltf/modern_office/scene.gltf",
     quantizeGeometry: false // Default is true
 });
 
-// Disable compression when creating a Geometry
+// Disable quantization when creating a Geometry
  var entity = new xeogl.Entity({
     geometry: new xeogl.TeapotGeometry({
         quantized: false // Default is true
