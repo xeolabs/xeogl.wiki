@@ -37,7 +37,7 @@ But good ones, especially if you're using xeogl with large models. This release 
 
 In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.6
 
-This (pre) release introduces API changes that break backward-compatibility. Hopefully, these notes can help migrate your apps.
+This (pre) release introduces API changes that break backward compatibility. Hopefully, these notes can help migrate your apps.
 
 I'm still updating the [examples](http://xeogl.org/examples) and [API docs](http://xeogl.org/docs), so if you see anything I've missed, or any breakages, please let me know through the [issue tracker](https://github.com/xeolabs/xeogl/issues).
 
