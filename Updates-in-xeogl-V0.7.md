@@ -90,7 +90,7 @@ Since LambertMaterials don't use textures, that's going to load faster because t
 
 * See [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
-## Geometry Compression
+## Quantized Geometry 
 
 Geometries are now automatically quantized to reduce memory and GPU bus usage. Usually, geometry attributes such as positions and normals are stored as 32-bit floating-point numbers. Quantization compresses those attributes to 16-bit integers represented on a scale between the minimum and maximum values. Decompression is then done on the GPU, via a simple matrix multiplication in the vertex shader.
 
@@ -102,13 +102,13 @@ Since each normal vector is oct-encoded into two 8-bit unsigned integers, this c
 // Disable geometry compression when loading a Model
 var model = new xeogl.GLTFModel({
     src: "models/gltf/modern_office/scene.gltf",
-    compressGeometry: false // Default is true
+    quantizeGeometry: false // Default is true
 });
 
 // Disable compression when creating a Geometry
  var entity = new xeogl.Entity({
     geometry: new xeogl.TeapotGeometry({
-        compressed: false // Default is true
+        quantized: false // Default is true
     }),
     material: new xeogl.PhongMaterial({
         diffuse: [0.2, 0.2, 1.0]
