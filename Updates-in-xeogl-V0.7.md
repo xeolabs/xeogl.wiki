@@ -67,7 +67,7 @@ We can now dynamically apply ghost and highlight effects to entities and models,
 
 Emphasis for ArchViz | Emphasis for CAD |  Emphasis for CAD
 ------------ | ------------- | -------------
-![house](https://user-images.githubusercontent.com/83100/35677482-06153cf8-0750-11e8-9192-d44a4c5449a4.png) | ![gearbox](https://user-images.githubusercontent.com/83100/35677716-030131d8-0751-11e8-9d6d-6b42983cfc92.png) | ![adam](https://user-images.githubusercontent.com/83100/35677732-100ee6c2-0751-11e8-8ca3-9be904b2a210.png)
+[![house](https://user-images.githubusercontent.com/83100/35677482-06153cf8-0750-11e8-9192-d44a4c5449a4.png)](http://xeogl.org/examples/#effects_demo_housePlan) | [![gearbox](https://user-images.githubusercontent.com/83100/35677716-030131d8-0751-11e8-9d6d-6b42983cfc92.png)](http://xeogl.org/examples/#effects_demo_gearbox) | [![adam](https://user-images.githubusercontent.com/83100/35677732-100ee6c2-0751-11e8-8ca3-9be904b2a210.png)](http://xeogl.org/examples/#effects_demo_adam)
 
 * See [GhostMaterial](http://xeogl.org/docs/classes/GhostMaterial.html), [Entity](http://xeogl.org/docs/classes/Entity.html) and [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html)
 
@@ -75,7 +75,7 @@ Emphasis for ArchViz | Emphasis for CAD |  Emphasis for CAD
 
 We now have a simple flat-shaded [LambertMaterial](http://xeogl.org/docs/classes/LambertMaterial.html), which renders more efficiently than the Phong and PBR materials. These are preferable for CAD/ArchViz models with large numbers of objects.
 
-![screenshot from 2018-01-31 00-31-11](https://user-images.githubusercontent.com/83100/35677505-2667d9de-0750-11e8-9f9e-861079d82299.png)
+[![screenshot from 2018-01-31 00-31-11](https://user-images.githubusercontent.com/83100/35677505-2667d9de-0750-11e8-9f9e-861079d82299.png)](http://xeogl.org/examples/#effects_demo_gearbox)
 
 You can also load a GLTFModel with the option to convert the materials in the glTF to LambertMaterial as they are loaded:
 
