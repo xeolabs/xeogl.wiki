@@ -14,7 +14,7 @@
   * [Improved camera control](#improved-camera-control)
   * [Pick masking](#pick-masking)
     + [Including entities](#including-entities)
-      - [Excluding entities](#excluding-entities)
+    + [Excluding entities](#excluding-entities)
 - [API changes](#api-changes)
   * [Camera changes](#camera-changes)
     + [One Camera per Scene](#one-camera-per-scene)
@@ -180,7 +180,8 @@ To pick only Entities ````"gearbox#77.0"```` and ````"gearbox#79.0"````, picking
       var entity = hit.entity;
  }
  ````
-#### Excluding entities
+
+### Excluding entities
 
 To pick any pickable Entity, except for ````"gearbox#77.0"```` and ````"gearbox#79.0"````, picking through those
  Entities if they happen to be in the way:
