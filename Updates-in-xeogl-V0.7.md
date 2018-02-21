@@ -55,7 +55,7 @@ You would still need to gamma-correct the output, though, if it's going straight
 scene.gammaOutput = true;
 ````
  
-* See [Scene](http://xeogl.org/docs/classes/Scene.html) and [Scene](http://xeogl.org/docs/classes/Texture.html).
+* See [Scene](http://xeogl.org/docs/classes/Scene.html) and [Texture](http://xeogl.org/docs/classes/Texture.html).
 
 ## Shadows
 
