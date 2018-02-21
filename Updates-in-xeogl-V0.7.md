@@ -270,7 +270,7 @@ camera.worldAxis = [
 
 ## One Viewport per Scene
 
-We now have exactly one [Scene](http://xeogl.org/docs/Viewport.html) per [Scene](http://xeogl.org/docs/Scene.html) (as opposed to being able to attach different Viewports to different Entities).
+We now have exactly one [Viewport](http://xeogl.org/docs/Viewport.html) per [Scene](http://xeogl.org/docs/Scene.html) (as opposed to being able to attach different Viewports to different Entities).
 
 ````javascript
 var viewport = myScene.viewport;
@@ -296,7 +296,7 @@ scene.on("rendering", function (e) {
 
 ## One Lights per Scene
 
-We now have exactly one [Scene](http://xeogl.org/docs/Lights.html) component per [Scene](http://xeogl.org/docs/Scene.html) (as opposed to being able to attach different Lights to different Entities).
+We now have exactly one [Lights](http://xeogl.org/docs/Lights.html) component per [Scene](http://xeogl.org/docs/Scene.html) (as opposed to being able to attach different Lights to different Entities).
 
 ````javascript
 var lights = myScene.lights;
@@ -307,7 +307,7 @@ lights.lights[0].color = [1,0,0];
 
 ## Simplified Bounding Boxes
 
-We now get axis-aligned and object-aligned boundaries directly from the [Scene](http://xeogl.org/docs/Scene.html), [Scene](http://xeogl.org/docs/Model.html), [Entity](http://xeogl.org/docs/Entity.html) and [Scene](http://xeogl.org/docs/Geometry.html) components:
+We now get axis-aligned and object-aligned boundaries directly from the [Scene](http://xeogl.org/docs/Scene.html), [Model](http://xeogl.org/docs/Model.html), [Entity](http://xeogl.org/docs/Entity.html) and [Geometry](http://xeogl.org/docs/Geometry.html) components:
 
 ````javascript
 var aabb = myScene.aabb; // World-space
