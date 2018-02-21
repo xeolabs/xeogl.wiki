@@ -33,11 +33,11 @@
 
 Oh no, even more API changes in [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7)!
 
-But good ones, especially if you're using xeogl with large models. This release is a partial rewrite, with new features and optimizations that allow xeogl to interactively visualize large models, as required for some BIM viewer apps I've been working on recently.
+But good ones, especially if you're using xeogl with large models. This release is a partial rewrite, with new features and optimizations that allow xeogl to work with larger models.
 
-In case you need the previous version of xeogl, I've branched that here: https://github.com/xeolabs/xeogl/tree/v0.6
+In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.6
 
-This release introduces API changes that break backward-compatibility. Hopefully, these release notes can help you migrate your apps.
+This (pre) release introduces API changes that break backward-compatibility. Hopefully, these notes can help migrate your apps.
 
 I'm still updating the [examples](http://xeogl.org/examples) and [API docs](http://xeogl.org/docs), so if you see anything I've missed, or any breakages, please let me know through the [issue tracker](https://github.com/xeolabs/xeogl/issues).
 
