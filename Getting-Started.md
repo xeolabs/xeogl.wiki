@@ -1,6 +1,6 @@
 [xeogl](http://xeogl.org) is a WebGL-based engine for quick and easy 3D visualization on the Web. In this first tutorial we'll create the spinning torus shown in the screenshot below. To show how scenes are dynamically editable, we'll create it incrementally: first we'll create the basic torus entity, then set it spinning, and then add texture.
         
-<a href="http://xeogl.org/examples/#materials_fresnel_specular"><img src="http://xeogl.org/assets/images/torus.png" width="500px"></a>
+<a href="http://xeogl.org/examples/#geometry_primitives_torus"><img src="http://xeogl.org/assets/images/torus.png" width="500px"></a>
       
 Contents
 ========
