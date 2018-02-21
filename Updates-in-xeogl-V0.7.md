@@ -37,11 +37,29 @@ This release introduces API changes that break backward-compatibility. Hopefully
 
 ## Gamma correction
 
-TODO
+Within its shaders, xeogl now performs shading calculations in linear space.
+
+By default, a [Scene](http://xeogl.org/docs/classes/Scene.html) expects color [Textures](http://xeogl.org/docs/classes/Texture.html) to be in pre-multiplied gamma space, so will convert those to linear space before they are used in shaders. Other textures are always expected to be in linear space.
+
+By default, the Scene will also gamma-correct its rendered output.
+
+You can configure the Scene to expect all those color textures to be linear space, so that it does not gamma-correct them:
+
+````javascript
+scene.gammaInput = false;
+````
+
+You would still need to gamma-correct the output, though, if it's going straight to the canvas, so normally we would leave that enabled:
+
+````javascript
+scene.gammaOutput = true;
+````
+ 
+* See [Scene](http://xeogl.org/docs/classes/Scene.html) and [Scene](http://xeogl.org/docs/classes/Texture.html).
 
 ## Shadows
 
-TODO
+WIP
 
 ## Ghost and Highlight Effects
 
