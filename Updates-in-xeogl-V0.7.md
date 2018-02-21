@@ -288,7 +288,7 @@ camera.worldAxis = [
 ];
 ````
 
-* See Camera for more info.
+* See [Camera](http://xeogl.org/docs/classes/Camera.html) for more info.
 
 ## One Viewport per Scene
 
@@ -314,7 +314,7 @@ scene.on("rendering", function (e) {
 });
 ````
 
-* See Viewport
+* See [Viewport](http://xeogl.org/docs/classes/Viewport.html) for more info.
 
 ## One Lights per Scene
 
@@ -349,8 +349,6 @@ clips.clips = [
 ];
 ````
 * See [Clips](http://xeogl.org/docs/classes/Clips.html) for more info.
-
-
 
 ## Simplified Bounding Boxes
 
