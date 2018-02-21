@@ -51,16 +51,12 @@ the other components it needs (eg. [Camera](http://xeogl.org/docs/classes/Camera
 
 ## Animating
 
-Animate [Scenes]() by updating properties on their components. Almost everything in xeogl
-fires change events that you can subscribe to, which is quite handy for scripting.
+Animate [Scenes]() by updating properties on their components.
 
 ````javascript
 material.on("diffuse", function(value) {
     console.log("Material diffuse is now: " + value);
 });
-
-// This is going to fire our change listener above
-material.diffuse = [0.9, 0.9, 0.6];
 ````
 Likewise, you can update properties on any of the Scene's components, such as the 
 default [Camera](http://xeogl.org/docs/classes/Camera.html), which we'll orbit a little bit on each frame:
@@ -73,10 +69,7 @@ scene.on("tick", function () {
 
 ## Editing
 
-You can edit everything within your [Scene]() dynamically, at runtime. Create and destroy components, link or unlink
-them to each other, update their properties, and so on. Let's add a diffuse 
-[Texture](http://xeogl.org/docs/classes/Texture.html) map to our [PhongMaterial](http://xeogl.org/docs/classes/PhongMaterial.html),
-which will immediately appear on our torus:
+You can edit almost everything within your [Scene]() dynamically, at runtime. Create and destroy components, link or unlink them to each other, update their properties, and so on. Let's add a diffuse [Texture](http://xeogl.org/docs/classes/Texture.html) map to our [PhongMaterial](http://xeogl.org/docs/classes/PhongMaterial.html), which will immediately appear on our torus:
 
 ````javascript
 material.diffuseMap = new xeogl.Texture(scene, {
