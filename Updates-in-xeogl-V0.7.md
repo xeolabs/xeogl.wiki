@@ -4,6 +4,7 @@
 
 - [Overview](#overview)
 - [New Features](#new-features)
+  * [Gamma correction](#gamma-correction)
   * [Ghost and Highlight Effects](#ghost-and-highlight-effects)
   * [Lightweight CAD Materials](#lightweight-cad-materials)
   * [Quantized Geometry](#quantized-geometry)
@@ -12,15 +13,21 @@
     + [Disabling](#disabling-1)
   * [Improved camera control](#improved-camera-control)
   * [Pick masking](#pick-masking)
+    + [Including entities](#including-entities)
+      - [Excluding entities](#excluding-entities)
 - [API changes](#api-changes)
-  * [Simplified Camera](#simplified-camera)
+  * [Camera changes](#camera-changes)
+    + [One Camera per Scene](#one-camera-per-scene)
+    + [Incorporated lookat transform](#incorporated-lookat-transform)
+    + [Navigation methods](#navigation-methods)
+    + [Configurable World-space "up"](#configurable-world-space--up-)
   * [One Viewport per Scene](#one-viewport-per-scene)
   * [One Lights per Scene](#one-lights-per-scene)
+  * [One Clips per Scene](#one-clips-per-scene)
   * [Simplified Bounding Boxes](#simplified-bounding-boxes)
   * [Removed Canvas Overlay](#removed-canvas-overlay)
   * [Less Change Events](#less-change-events)
   * [Removed Serialize-to-JSON](#removed-serialize-to-json)
-- [Examples Cleanup](#examples-cleanup)
 
 # Overview
 
