@@ -1,5 +1,4 @@
 * [xeogl.org](http://xeogl.org)
 * [Examples](http://xeogl.org/examples)
-* [Features](http://xeogl.org/#features)
 * [API Docs](http://xeogl.org/docs)
 * [Download](https://github.com/xeolabs/xeogl/archive/master.zip)
