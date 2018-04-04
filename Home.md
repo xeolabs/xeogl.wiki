@@ -5,7 +5,6 @@ Welcome to the xeogl wiki!
 * [Getting Started](https://github.com/xeolabs/xeogl/wiki/Getting-Started)
 * [Importing glTF Files](https://github.com/xeolabs/xeogl/wiki/Importing-glTF)
 * [Importing IFC Models](https://github.com/xeolabs/xeogl/wiki/Importing-IFC-Models)
-* [Implementation Notes](https://github.com/xeolabs/xeogl/wiki/Implementation-Notes) - Some notes on coding techniques used in the engine.
 
 ## Resources
 
