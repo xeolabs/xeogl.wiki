@@ -29,4 +29,4 @@ Optionally, we can do a bunch of optimizations to the glTF, such as compress geo
 ````
 node ./gltf-pipeline/bin/gltf-pipeline.js -i schependomlaan.gltf -o schependomlaan.optimized.gltf
 ````
-
+TODO: Code for example scene to load this model.
