@@ -29,4 +29,17 @@ Optionally, we can do a bunch of optimizations to the glTF, such as compress geo
 ````
 node ./gltf-pipeline/bin/gltf-pipeline.js -i schependomlaan.gltf -o schependomlaan.optimized.gltf
 ````
-TODO: Code for example scene to load this model.
+#### 5. Visualize the glTF
+
+````javascript
+var model = new xeogl.GLTFModel({
+    src: "path/to/model/schependomlaan.gltf"
+});
+
+var scene = model.scene;
+var camera = scene.camera;
+
+camera.eye = [-14.63, 22.88, 10.04];
+camera.look = [10.98, 5.82, -11.23];
+camera.up = [0.35, 0.88, -0.29];
+````
