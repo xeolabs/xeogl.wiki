@@ -1,4 +1,4 @@
-[![screenshot from 2018-02-01 02-02-50](https://res.cloudinary.com/practicaldev/image/fetch/s--8wHNfOeM--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_66%2Cw_880/https://thepracticaldev.s3.amazonaws.com/i/7jdv6pejha2lxtjr9rcc.gif)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
+[![screenshot from 2018-02-01 02-02-50](https://thepracticaldev.s3.amazonaws.com/i/7jdv6pejha2lxtjr9rcc.gif)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
 
 [[Run demo](http://xeogl.org/examples/#importing_gltf_OfficePlan)]
 
