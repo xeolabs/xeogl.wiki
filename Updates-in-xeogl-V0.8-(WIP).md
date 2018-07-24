@@ -16,5 +16,12 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 # New Features
 
+## Object hierarchies
+## Edge emphasis effect
+
 # API changes
+## Less scene mutability
+## Globally-defined custom clipping planes
+## Globally-defined light sources
+## GLTF enhancements
 
