@@ -25,6 +25,8 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 ## Object hierarchies
 
+[![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.png)]
+
 ```` javascript
 var table = new xeogl.Group({
     id: "table",
@@ -111,6 +113,8 @@ scene.on("tick", function () {
 });
 ````
 ## Models within object hierarchies
+
+[![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.png)]
 
 ```` javascript
 var models = new xeogl.Group({
