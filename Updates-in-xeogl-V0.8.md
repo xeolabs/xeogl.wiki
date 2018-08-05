@@ -1,4 +1,4 @@
-![SolidComponents CAD Viewer](http://xeolabs.com/images/wiki/solidComponents.gif)
+[![BIMData](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
 
 # Contents
 
@@ -34,7 +34,7 @@ BIMData.io uses xeogl v0.8 in their Web-based 3D BIM viewer. It loads IFC models
 
 [More info >>](http://xeolabs.com/portfolio/bimdata)
 
-[![object hierarchies](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
+[![BIMData](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
 
 ### SolidComponents 
 
