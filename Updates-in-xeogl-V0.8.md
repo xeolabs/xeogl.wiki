@@ -1,5 +1,9 @@
-[![BIMData](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
-I used xeogl v0.8 to build the Web-based **BIMData.io** 3D IFC model viewer. It loads IFC models from glTF and has lots of gadgets, including rulers, annotations, cross-sections and a ViewCube navigation gizmo. *[Read more >>](http://xeolabs.com/portfolio/bimdata)*
+![](http://xeolabs.com/images/bimdata/bimdata.png) | ![](http://xeolabs.com/images/solidcomponents/solidcomponents-mac.png)
+----|----
+This year I built the **BIMData.io** 3D IFC model viewer on xeogl v0.8. This viewer loads IFC models from glTF and has lots of gadgets, including rulers, annotations, cross-sections and a ViewCube navigation gizmo. *[Read more >>](http://xeolabs.com/portfolio/bimdata)* | I also built a 3D CAD viewer on xeogl v0.8 for **SolidComponents**, to provide customers with an interactive 3D preview of each product within their online components catalog. [Read more >>](http://xeolabs.com/portfolio/solidcomponents-viewer)
+
+
+
 
 
 # Contents
