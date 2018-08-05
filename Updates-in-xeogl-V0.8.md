@@ -14,17 +14,17 @@
   * [Globally-defined light sources](#globally-defined-light-sources)
   * [GLTF enhancements](#gltf-enhancements)
 
-# New Applications
-
-[![](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata) | [![](http://xeolabs.com/images/solidcomponents/solidcomponents-mac.png)](http://xeolabs.com/portfolio/solidcomponents-viewer)
-----|----
-This year I built a 3D BIM viewer for **BIMData.io** on xeogl v0.8. This viewer loads IFC models from glTF and has lots of gadgets, including rulers, annotations, cross-sections and a ViewCube navigation gizmo. *[Read more >>](http://xeolabs.com/portfolio/bimdata)* | I also built a 3D CAD viewer for **SolidComponents** on xeogl v0.8. This viewer provides SolidComponents customers with an interactive 3D preview of each product within their online product catalog. *[Read more >>](http://xeolabs.com/portfolio/solidcomponents-viewer)*
-
 # Overview
 
 More API changes in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8)!
 
 In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.7
+
+# New Applications
+
+[![](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata) | [![](http://xeolabs.com/images/solidcomponents/solidcomponents-mac.png)](http://xeolabs.com/portfolio/solidcomponents-viewer)
+----|----
+This year I built a 3D BIM viewer for **BIMData.io** on xeogl v0.8. This viewer loads IFC models from glTF and has lots of gadgets, including rulers, annotations, cross-sections and a ViewCube navigation gizmo. *[Read more >>](http://xeolabs.com/portfolio/bimdata)* | I also built a 3D CAD viewer for **SolidComponents** on xeogl v0.8. This viewer provides SolidComponents customers with an interactive 3D preview of each product within their online product catalog. *[Read more >>](http://xeolabs.com/portfolio/solidcomponents-viewer)*
  
 # New Features
 
