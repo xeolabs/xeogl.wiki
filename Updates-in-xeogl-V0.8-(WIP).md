@@ -167,6 +167,113 @@ scene.on("tick", function () {
 });
 ````
 
+### Semantic data models
+
+xeogl allows us to organize our Objects using a generic conceptual data model that describes the semantics of our application domain. We do this by assigning "entity classes" to those Objects that we consider to be entities within our domain, and then we're able to reference those Objects according to their entity classes.
+
+```` Javascript
+var boxGeometry = new xeogl.BoxGeometry(); // We'll reuse the same geometry for all our Meshes
+
+var table = new xeogl.Group({
+    id: "table",
+    rotation: [0, 50, 0],
+    position: [0, 0, 0],
+    scale: [1, 1, 1],
+
+    children: [
+        new xeogl.Mesh({ // Red table leg
+            id: "redLeg",
+            entityType: "supporting",  // <<------------ Entity class
+            position: [-4, -6, -4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            geometry: boxGeometry,
+            material: new xeogl.PhongMaterial({
+                diffuse: [1, 0.3, 0.3]
+            })
+        }),
+
+        new xeogl.Mesh({ // Green table leg
+            id: "greenLeg",
+            entityType: "supporting",  // <<------------ Entity class
+            position: [4, -6, -4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            geometry: boxGeometry,
+            material: new xeogl.PhongMaterial({
+                diffuse: [0.3, 1.0, 0.3]
+            })
+        }),
+
+        new xeogl.Mesh({// Blue table leg
+            id: "blueLeg",
+            entityType: "supporting",  // <<------------ Entity class
+            position: [4, -6, 4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            geometry: boxGeometry,
+            material: new xeogl.PhongMaterial({
+                diffuse: [0.3, 0.3, 1.0]
+            })
+        }),
+
+        new xeogl.Mesh({  // Yellow table leg
+            id: "yellowLeg",
+            entityType: "supporting",  // <<------------ Entity class
+            position: [-4, -6, 4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            geometry: boxGeometry,
+            material: new xeogl.PhongMaterial({
+                diffuse: [1.0, 1.0, 0.0]
+            })
+        })
+
+        new xeogl.Mesh({ // Purple table top
+            id: "tableTop",
+            entityType: "surface",     // <<------------ Entity class
+            position: [0, -3, 0],
+            scale: [6, 0.5, 6],
+            rotation: [0, 0, 0],
+            geometry: boxGeometry,
+            material: new xeogl.PhongMaterial({
+                diffuse: [1.0, 0.3, 1.0]
+            })
+        })
+    ]
+});
+````
+
+We can find our entities in a dedicated map, that contains only the Objects that have the "entityType" property set:
+
+````JavaScript
+var yellowLegMesh = scene.entities["yellowLeg"];
+````
+
+We can get a map of all Objects of a given entity class:
+
+````JavaScript
+var supportingEntities = scene.entityTypes["supporting"];
+var yellowLegMesh = supportingEntities["yellowLeg"];
+````
+
+We can do state updates on entity Objects by their entity class, in a batch:
+
+````JavaScript
+scene.setVisible(["supporting"], false);               // Hide the legs
+scene.setVisible(["supporting"], true);                // Show the legs again
+scene.setHighlighted(["supporting", "surface"], true); // Highlight the legs and the table top
+````
+
+The Scene also has convenience maps dedicated to tracking the visibility, ghosted, highlighted and selected states of entity Objects:
+
+````JavaScript
+var yellowLegMesh = scene.visibleEntities["yellowLeg"];
+var isYellowLegVisible = yellowLegMesh !== undefined;
+yellowLegMesh.highlighted = false;
+var isYellowLegHighlighted = scene.highlightedEntities["yellowLeg"];
+````
+
 ## Edge emphasis effect
 
 No edges | Medium edges |  Strong edges
