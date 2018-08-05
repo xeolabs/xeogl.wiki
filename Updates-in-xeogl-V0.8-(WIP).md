@@ -103,6 +103,49 @@ scene.on("tick", function () {
     table.rotateX(0.3);
 });
 ````
+## Models within object hierarchies
+
+```` javascript
+var models = new xeogl.Group({
+    rotation: [0, 0, 0],
+    position: [0, 0, 0],
+    scale: [1, 1, 1],
+
+    children: [
+        new xeogl.GLTFModel({
+            id: "engine",
+            src: "models/gltf/2CylinderEngine/glTF/2CylinderEngine.gltf",
+            scale: [.2, .2, .2],
+            position: [-110, 0, 0],
+            rotation: [0, 90, 0]
+        }),
+
+        new xeogl.GLTFModel({
+            id: "hoverBike",
+            src: "models/gltf/hover_bike/scene.gltf",
+            scale: [.5, .5, .5],
+            position: [0, -40, 0]
+        }),
+
+        new xeogl.STLModel({
+            id: "f1Car",
+            src: "models/stl/binary/F1Concept.stl",
+            smoothNormals: true,
+            scale: [3, 3, 3],
+            position: [110, -20, 60],
+            rotation: [0, 90, 0]
+         })
+    ]
+});
+
+var scene = models.scene;
+var engine = scene.models["engine"];
+
+scene.on("tick", function () {
+    models.rotateY(.3); // Spin the whole group
+    engine.rotateZ(.3); // Spin one of the models
+});
+````
 
 ## Edge emphasis effect
 
