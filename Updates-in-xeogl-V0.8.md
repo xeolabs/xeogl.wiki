@@ -36,7 +36,7 @@ BIMData.io uses xeogl v0.8 in their Web-based 3D BIM viewer. It loads IFC models
 
 ### SolidComponents 
 
-SolidComponents uses xeogl v0.8 to provide an interactive 3D preview of each product within their online components catalog. Their viewer loads a 3DXML CAD model of each product that was authored in SolidWorks, providing an accurate preview rendered with physically-based materials.
+SolidComponents uses xeogl v0.8 to provide an interactive 3D preview of each product within their online components catalog. Their viewer loads 3DXML CAD models exported from SolidWorks, providing accurate 3D previews rendered with physically-based materials.
 
 [More info >>](http://xeolabs.com/portfolio/solidcomponents-viewer)
 
