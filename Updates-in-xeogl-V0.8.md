@@ -28,17 +28,17 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 ### BIMData.io
 
-BIMData.io uses xeogl in their Web-based 3D BIM viewer. The viewer has lots of gizmos built on xeogl, including rulers, annotations, editable cross-sections planes, and an AutoDesk-inspired ViewCube camera navigation control.
+BIMData.io uses xeogl in their Web-based 3D BIM viewer. 
 
-[More info](http://xeolabs.com/portfolio/bimdata)
+[More info >>](http://xeolabs.com/portfolio/bimdata)
 
 [![object hierarchies](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
 
 ### SolidComponents 
 
-SolidComponents uses xeogl to provide an interactive 3D preview of each product within their online components catalog. For each component, the 3D viewer loads a 3DXML model that was exported from SolidWorks.
+SolidComponents uses xeogl to provide an interactive 3D preview of each product within their online components catalog. 
 
-[More info](http://xeolabs.com/portfolio/solidcomponents-viewer)
+[More info >>](http://xeolabs.com/portfolio/solidcomponents-viewer)
 
 [![object hierarchies](http://xeolabs.com/images/solidcomponents/solidcomponents-mac.png)](http://xeolabs.com/portfolio/solidcomponents-viewer)
  
