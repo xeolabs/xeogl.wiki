@@ -25,7 +25,7 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 ## Object hierarchies
 
-[![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy)
+[![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.gif)](http://xeogl.org/examples/#objects_hierarchy)
 
 ```` javascript
 var table = new xeogl.Group({
