@@ -120,33 +120,26 @@ scene.on("tick", function () {
 
 ```` javascript
 var models = new xeogl.Group({
-    rotation: [0, 0, 0],
-    position: [0, 0, 0],
-    scale: [1, 1, 1],
+    rotation: [0,0,0], position: [0,0,0], scale: [1,1,1],
 
     children: [
         new xeogl.GLTFModel({
             id: "engine",
             src: "models/gltf/2CylinderEngine/glTF/2CylinderEngine.gltf",
-            scale: [.2, .2, .2],
-            position: [-110, 0, 0],
-            rotation: [0, 90, 0]
+            scale: [.2,.2,.2], position: [-110,0,0], rotation: [0,90,0]
         }),
 
         new xeogl.GLTFModel({
             id: "hoverBike",
             src: "models/gltf/hover_bike/scene.gltf",
-            scale: [.5, .5, .5],
-            position: [0, -40, 0]
+            scale: [.5,.5,.5], position: [0,-40,0]
         }),
 
         new xeogl.STLModel({
             id: "f1Car",
             src: "models/stl/binary/F1Concept.stl",
             smoothNormals: true,
-            scale: [3, 3, 3],
-            position: [110, -20, 60],
-            rotation: [0, 90, 0]
+            scale: [3,3,3], position: [110,-20,60], rotation: [0,90,0]
          })
     ]
 });
@@ -169,17 +162,13 @@ var boxGeometry = new xeogl.BoxGeometry();
 
 var table = new xeogl.Group({
     id: "table",
-    rotation: [0, 50, 0],
-    position: [0, 0, 0],
-    scale: [1, 1, 1],
+    rotation: [0,50,0], position: [0,0,0], scale: [1,1,1],
 
     children: [
         new xeogl.Mesh({ // Red table leg
             id: "redLeg",
-            entityType: "supporting",  // <<------------ Entity class
-            position: [-4, -6, -4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            entityType: "supporting", // <<------------ Entity class
+            position: [-4,-6,-4], scale:[1,3,1], rotation: [0,0,0],
             geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [1, 0.3, 0.3]
@@ -188,10 +177,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({ // Green table leg
             id: "greenLeg",
-            entityType: "supporting",  // <<------------ Entity class
-            position: [4, -6, -4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            entityType: "supporting", // <<------------ Entity class
+            position: [4,-6,-4], scale: [1,3,1], rotation: [0,0,0],
             geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [0.3, 1.0, 0.3]
@@ -200,10 +187,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({// Blue table leg
             id: "blueLeg",
-            entityType: "supporting",  // <<------------ Entity class
-            position: [4, -6, 4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            entityType: "supporting", // <<------------ Entity class
+            position: [4,-6,4], scale: [1,3,1], rotation: [0,0,0],
             geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [0.3, 0.3, 1.0]
@@ -212,10 +197,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({  // Yellow table leg
             id: "yellowLeg",
-            entityType: "supporting",  // <<------------ Entity class
-            position: [-4, -6, 4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            entityType: "supporting", // <<------------ Entity class
+            position: [-4,-6,4], scale: [1,3,1], rotation: [0,0,0],
             geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [1.0, 1.0, 0.0]
@@ -224,10 +207,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({ // Purple table top
             id: "tableTop",
-            entityType: "surface",     // <<------------ Entity class
-            position: [0, -3, 0],
-            scale: [6, 0.5, 6],
-            rotation: [0, 0, 0],
+            entityType: "surface", // <<------------ Entity class
+            position: [0,-3,0], scale: [6,0.5,6], rotation: [0,0,0],
             geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [1.0, 0.3, 1.0]
