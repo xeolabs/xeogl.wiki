@@ -26,7 +26,7 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 # New Applications
 
-This year I built two new applications on xeogl for clients. 
+This year I built two new applications on xeogl v0.8 for clients. 
 
 ### BIMData.io
 
@@ -278,8 +278,67 @@ No edges | Medium edges |  Strong edges
 [![edges](http://xeolabs.com/images/wiki/edges_none.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_medium.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_strong.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
 
 # API changes
+## Simplified boundary management
 ## Less scene mutability
 ## Globally-defined custom clipping planes
+
 ## Globally-defined light sources
+
+````Javascript
+xeogl.scene.clearLights();
+
+new xeogl.PointLight({
+    id: "keyLight",
+    pos: [-80, 60, 80],
+    color: [1.0, 0.3, 0.3],
+    intensity: 1.0,
+    space: "view"
+});
+
+new xeogl.PointLight({
+    id: "fillLight",
+    pos: [80, 40, 40],
+    color: [0.3, 1.0, 0.3],
+    intensity: 1.0,
+    space: "view"
+});
+
+new xeogl.PointLight({
+    id: "rimLight",
+    pos: [-20, 80, -80],
+    color: [0.6, 0.6, 0.6],
+    intensity: 1.0,
+    space: "view"
+});
+````
+
+````JavaScript
+new xeogl.ReflectionMap({
+    src: [
+        "textures/Uffizi_Gallery_Radiance_PX.png",
+        "textures/Uffizi_Gallery_Radiance_NX.png",
+        "textures/Uffizi_Gallery_Radiance_PY.png",
+        "textures/Uffizi_Gallery_Radiance_NY.png",
+        "textures/Uffizi_Gallery_Radiance_PZ.png",
+        "textures/Uffizi_Gallery_Radiance_NZ.png"
+    ],
+    encoding: "sRGB"
+});
+````
+
+```` JavaScript
+new xeogl.LightMap({
+    src: [
+        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_PX.png",
+        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_NX.png",
+        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_PY.png",
+        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_NY.png",
+        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_PZ.png",
+        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_NZ.png"
+    ],
+    encoding: "linear"
+});
+````
+
 ## GLTF enhancements
 
