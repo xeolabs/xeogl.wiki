@@ -1,7 +1,7 @@
 # Contents
 
 - [Overview](#overview)
-- [New Applications](#new-applications)
+- [New Apps](#new-applications)
 - [New Features](#new-features)
   * [Scene graphs](#scene-graphs)
     + [Object hierarchy](#object-hierarchy)
