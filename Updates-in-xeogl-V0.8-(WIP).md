@@ -5,6 +5,7 @@
 # Contents
 
 - [Overview](#overview)
+- [New applications](#new-applications)
 - [New Features](#new-features)
 - [API changes](#api-changes)
 
@@ -13,6 +14,12 @@
 More API changes in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8)!
 
 In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.7
+
+# New Applications
+
+## BIMData.io
+
+## SolidComponents 
 
 # New Features
 
