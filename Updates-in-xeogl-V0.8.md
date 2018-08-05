@@ -26,6 +26,8 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 # New Applications
 
+This year I built two new applications on xeogl for clients. 
+
 ### BIMData.io
 
 BIMData.io uses xeogl v0.8 in their Web-based 3D BIM viewer. It loads IFC models from glTF and has lots of cool gadgets, including rulers, annotations, cross-sections and a ViewCube camera control gizmo.
