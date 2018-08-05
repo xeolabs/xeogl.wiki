@@ -141,6 +141,8 @@ scene.on("tick", function () {
 ````
 ### Models within object hierarchies
 
+As mentioned earlier, [Models](xeogl.org/docs/classes/Model.html) are [Objects](xeogl.org/docs/classes/Object.html), which allows them to be included within scene graph hierarchies, to be shown, hidden, transformed, highlighted etc. as part of the hierarchy.
+
 [![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy_models)
 
 ```` javascript
