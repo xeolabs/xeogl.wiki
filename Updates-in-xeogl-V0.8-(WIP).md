@@ -19,7 +19,7 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 ## Object hierarchies
 ## Edge emphasis effect
 
-None | Medium |  Strong
+No edges | Medium edges |  Strong edges
 ------------ | ------------- | -------------
 [![edges](http://xeolabs.com/images/wiki/edges_none.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_medium.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_strong.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
 
