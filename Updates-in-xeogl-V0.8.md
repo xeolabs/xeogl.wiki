@@ -329,12 +329,12 @@ new xeogl.ReflectionMap({
 ```` JavaScript
 new xeogl.LightMap({
     src: [
-        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_PX.png",
-        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_NX.png",
-        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_PY.png",
-        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_NY.png",
-        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_PZ.png",
-        "textures/light/Uffizi_Gallery/Uffizi_Gallery_Irradiance_NZ.png"
+        "textures/Uffizi_Gallery_Irradiance_PX.png",
+        "textures/Uffizi_Gallery_Irradiance_NX.png",
+        "textures/Uffizi_Gallery_Irradiance_PY.png",
+        "textures/Uffizi_Gallery_Irradiance_NY.png",
+        "textures/Uffizi_Gallery_Irradiance_PZ.png",
+        "textures/Uffizi_Gallery_Irradiance_NZ.png"
     ],
     encoding: "linear"
 });
