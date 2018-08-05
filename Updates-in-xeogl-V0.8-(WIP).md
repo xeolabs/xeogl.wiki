@@ -1,6 +1,4 @@
-[![screenshot from 2018-02-01 02-02-50](https://thepracticaldev.s3.amazonaws.com/i/7jdv6pejha2lxtjr9rcc.gif)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
-
-[[Run demo](http://xeogl.org/examples/#importing_gltf_OfficePlan)]
+![SolidComponents CAD Viewer](http://xeolabs.com/images/gear.gif)
 
 # Contents
 
@@ -28,9 +26,11 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 # New Applications
 
-## BIMData.io
+### BIMData.io
 
-## SolidComponents 
+http://xeolabs.com/portfolio/solidcomponents-viewer
+
+### SolidComponents 
 
 # New Features
 
