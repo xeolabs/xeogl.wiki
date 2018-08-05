@@ -23,15 +23,17 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 
 # New Features
 
-## Object hierarchies
+## Scene graphs
 
-[Object](xeogl.org/docs/classes/Object.html) is an abstract base class that's subclassed by:
+V0.8 introduces scene graphs. The main component for these is [Object](xeogl.org/docs/classes/Object.html), which is subclassed by:
 
 * [Mesh](xeogl.org/docs/classes/Mesh.html), which represents a drawable 3D primitive. In V0.7, this component was called "Entity".
 * [Group](xeogl.org/docs/classes/Group.html), which is a composite Object that represents a group of child Objects.
-* [Model](xeogl.org/docs/classes/Model.html), which is a Group and is subclassed by [GLTFModel](xeogl.org/docs/classes/GLTFModel.html), [STLModel](xeogl.org/docs/classes/STLModel.html), [OBJModel](xeogl.org/docs/classes/OBJModel.html) etc. A Model can contain child Groups and Meshes that represent its component parts.
+* [Model](xeogl.org/docs/classes/Model.html), which is a Group and is subclassed by [GLTFModel](xeogl.org/docs/classes/GLTFModel.html), [STLModel](xeogl.org/docs/classes/STLModel.html), [OBJModel](xeogl.org/docs/classes/OBJModel.html) etc. A Model can contain child Groups and Meshes that represent its parts.
 
 As shown in the examples below, these component types can be connected into flexible scene hierarchies that contain content loaded from multiple sources and file formats. Since a Group implements the Composite pattern, property updates on a Group will apply recursively to all the Objects within it.
+
+### Object hierarchy 
 
 [![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy)
 
@@ -120,7 +122,7 @@ scene.on("tick", function () {
     table.rotateX(0.3);
 });
 ````
-## Models within object hierarchies
+### Models within object hierarchies
 
 [![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy_models)
 
