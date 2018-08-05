@@ -1,5 +1,5 @@
 [![BIMData](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
-**BIMData.io** uses xeogl v0.8 in their Web-based 3D BIM viewer. It loads IFC models from glTF and has lots of cool gadgets, including rulers, annotations, cross-sections and a ViewCube camera control gizmo. *[More info >>](http://xeolabs.com/portfolio/bimdata)*
+In 2018 I built the Web-based **BIMData.io** 3D BIM viewer on xeogl v0.8. It loads IFC models from glTF and has lots of gadgets, including rulers, annotations, cross-sections and a ViewCube camera control gizmo. *[More info >>](http://xeolabs.com/portfolio/bimdata)*
 
 
 # Contents
