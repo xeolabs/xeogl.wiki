@@ -282,6 +282,31 @@ No edges | Medium edges |  Strong edges
 ## Less scene mutability
 ## Globally-defined custom clipping planes
 
+````JavaScript
+xeogl.scene.clearClips();
+
+new xeogl.Clip({
+    id: "clip0",
+    pos: [0.8, 0.8, 0.8],
+    dir: [-1, -1, -1],
+    active: true
+});
+
+new xeogl.Clip({
+    id: "clip1",
+    pos: [0.8, 0.8, -0.8],
+    dir: [-1, -1, 1],
+    active: true
+});
+
+new xeogl.Clip({
+    id: "clip2",
+    pos: [0.8, -0.8, -0.8],
+    dir: [-1, 1, 1],
+    active: true
+});
+````
+
 ## Globally-defined light sources
 
 ````Javascript
