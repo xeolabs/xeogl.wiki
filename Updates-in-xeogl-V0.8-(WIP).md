@@ -17,6 +17,93 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 # New Features
 
 ## Object hierarchies
+
+```` javascript
+var table = new xeogl.Group({
+    id: "table",
+    rotation: [0, 50, 0],
+    position: [0, 0, 0],
+    scale: [1, 1, 1],
+
+    children: [
+
+        new xeogl.Mesh({ // Red table leg
+            id: "redLeg",
+            position: [-4, -6, -4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            material: new xeogl.PhongMaterial({
+                diffuse: [1, 0.3, 0.3]
+            })
+        }),
+
+        new xeogl.Mesh({ // Green table leg
+            id: "greenLeg",
+            position: [4, -6, -4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            material: new xeogl.PhongMaterial({
+                diffuse: [0.3, 1.0, 0.3]
+            })
+        }),
+
+        new xeogl.Mesh({// Blue table leg
+            id: "blueLeg",
+            position: [4, -6, 4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            material: new xeogl.PhongMaterial({
+                diffuse: [0.3, 0.3, 1.0]
+            })
+        }),
+
+        new xeogl.Mesh({  // Yellow table leg
+            id: "yellowLeg",
+            position: [-4, -6, 4],
+            scale: [1, 3, 1],
+            rotation: [0, 0, 0],
+            material: new xeogl.PhongMaterial({
+                diffuse: [1.0, 1.0, 0.0]
+            })
+        }),
+
+        new xeogl.Mesh({ // Purple table top
+            id: "tableTop",
+            position: [0, -3, 0],
+            scale: [6, 0.5, 6],
+            rotation: [0, 0, 0],
+            material: new xeogl.PhongMaterial({
+                diffuse: [1.0, 0.3, 1.0]
+            })
+        })
+    ]
+});
+
+var scene = table.scene;
+
+// Find Mesh by global ID on Scene
+var redLeg = scene.components["redLeg"];
+
+// Find mesh by global ID on parent Group
+var greenLeg = table.childMap["greenLeg"];
+
+// Find mesh by index in Group's child list
+var blueLeg = table.children[2];
+
+// Periodically update transforms
+scene.on("tick", function () {
+
+    // Rotate legs
+    redLeg.rotateY(0.5);
+    greenLeg.rotateY(0.5);
+    blueLeg.rotateY(0.5);
+
+    // Rotate table
+    table.rotateY(0.5);
+    table.rotateX(0.3);
+});
+````
+
 ## Edge emphasis effect
 
 No edges | Medium edges |  Strong edges
