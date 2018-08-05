@@ -5,9 +5,20 @@
 # Contents
 
 - [Overview](#overview)
-- [New applications](#new-applications)
+- [New Applications](#new-applications)
+  * [BIMData.io](#bimdataio)
+  * [SolidComponents](#solidcomponents)
 - [New Features](#new-features)
+  * [Scene graphs](#scene-graphs)
+    + [Object hierarchy](#object-hierarchy)
+    + [Models within object hierarchies](#models-within-object-hierarchies)
+    + [Semantic data models](#semantic-data-models)
+  * [Edge emphasis effect](#edge-emphasis-effect)
 - [API changes](#api-changes)
+  * [Less scene mutability](#less-scene-mutability)
+  * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
+  * [Globally-defined light sources](#globally-defined-light-sources)
+  * [GLTF enhancements](#gltf-enhancements)
 
 # Overview
 
@@ -236,7 +247,7 @@ We can do state updates on entity Objects by their entity class, in a batch:
 ````JavaScript
 scene.setVisible(["supporting"], false);               // Hide the legs
 scene.setVisible(["supporting"], true);                // Show the legs again
-scene.setHighlighted(["supporting", "surface"], true); // Highlight the legs and the table top
+scene.setHighlighted(["supporting", "surface"], true); // Highlight legs & table top
 ````
 
 The Scene also has convenience maps dedicated to tracking the visibility, ghosted, highlighted and selected states of entity Objects:
