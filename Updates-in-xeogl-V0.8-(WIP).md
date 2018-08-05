@@ -1,4 +1,4 @@
-![SolidComponents CAD Viewer](http://xeolabs.com/images/gear.gif)
+![SolidComponents CAD Viewer](http://xeolabs.com/images/gear-static.gif)
 
 # Contents
 
