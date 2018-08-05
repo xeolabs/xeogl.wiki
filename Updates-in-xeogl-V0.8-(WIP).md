@@ -37,19 +37,16 @@ As shown in the examples below, these component types can be connected into flex
 [![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy)
 
 ```` javascript
+var boxGeometry = new xeogl.BoxGeometry();
+
 var table = new xeogl.Group({
     id: "table",
-    rotation: [0, 50, 0],
-    position: [0, 0, 0],
-    scale: [1, 1, 1],
-
+    rotation: [0, 50, 0], position: [0, 0, 0], scale: [1, 1, 1],
     children: [
-
         new xeogl.Mesh({ // Red table leg
             id: "redLeg",
-            position: [-4, -6, -4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            position: [-4, -6, -4], scale: [1, 3, 1], rotation: [0, 0, 0],
+            geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [1, 0.3, 0.3]
             })
@@ -57,9 +54,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({ // Green table leg
             id: "greenLeg",
-            position: [4, -6, -4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            position: [4, -6, -4], scale: [1, 3, 1], rotation: [0, 0, 0],
+            geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [0.3, 1.0, 0.3]
             })
@@ -67,9 +63,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({// Blue table leg
             id: "blueLeg",
-            position: [4, -6, 4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            position: [4, -6, 4], scale: [1, 3, 1], rotation: [0, 0, 0],
+            geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [0.3, 0.3, 1.0]
             })
@@ -77,9 +72,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({  // Yellow table leg
             id: "yellowLeg",
-            position: [-4, -6, 4],
-            scale: [1, 3, 1],
-            rotation: [0, 0, 0],
+            position: [-4, -6, 4], scale: [1, 3, 1], rotation: [0, 0, 0],
+            geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [1.0, 1.0, 0.0]
             })
@@ -87,9 +81,8 @@ var table = new xeogl.Group({
 
         new xeogl.Mesh({ // Purple table top
             id: "tableTop",
-            position: [0, -3, 0],
-            scale: [6, 0.5, 6],
-            rotation: [0, 0, 0],
+            position: [0, -3, 0], scale: [6, 0.5, 6], rotation: [0, 0, 0],
+            geometry: boxGeometry,
             material: new xeogl.PhongMaterial({
                 diffuse: [1.0, 0.3, 1.0]
             })
@@ -172,7 +165,7 @@ scene.on("tick", function () {
 xeogl allows us to organize our Objects using a generic conceptual data model that describes the semantics of our application domain. We do this by assigning "entity classes" to those Objects that we consider to be entities within our domain, and then we're able to reference those Objects according to their entity classes.
 
 ```` Javascript
-var boxGeometry = new xeogl.BoxGeometry(); // We'll reuse the same geometry for all our Meshes
+var boxGeometry = new xeogl.BoxGeometry();
 
 var table = new xeogl.Group({
     id: "table",
