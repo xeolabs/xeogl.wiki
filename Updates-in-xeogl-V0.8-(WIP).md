@@ -114,7 +114,7 @@ scene.on("tick", function () {
 ````
 ## Models within object hierarchies
 
-[![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy_models)
+[![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.gif)](http://xeogl.org/examples/#objects_hierarchy_models)
 
 ```` javascript
 var models = new xeogl.Group({
