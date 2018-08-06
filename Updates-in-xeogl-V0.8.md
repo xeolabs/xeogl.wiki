@@ -173,6 +173,8 @@ scene.on("tick", function () {
 
 ### Semantic data models
 
+[![object entities](http://xeolabs.com/images/wiki/entities.png)](http://xeogl.org/examples/#objects_entities)
+
 In V0.8 we can organize our Objects using a generic conceptual data model that describes the semantics of our application domain. We do this by assigning "entity classes" to those Objects that we consider to be entities within our domain, and then we're able to reference those Objects according to their entity classes.
 
 ```` Javascript
