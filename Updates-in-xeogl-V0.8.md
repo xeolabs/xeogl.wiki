@@ -281,7 +281,7 @@ No edges | Medium edges |  Strong edges
 
 ## Transform hierarchies 
 
-Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor of a more conventional scene graph [Object](xeogl.org/docs/classes/Object.html) tree, in which each Object defines its local modeling transform. See [Scene Graphs](#scene-graphs)
+Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor of a more conventional scene graph [Object](xeogl.org/docs/classes/Object.html) tree, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
 
 
 ## Simplified boundary management
