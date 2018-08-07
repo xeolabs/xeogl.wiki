@@ -16,9 +16,13 @@
 
 # Overview
 
-More API changes in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8)!
-
 In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.7
+
+A quick summary of [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
+
+* A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
+* Translate, Rotate and Scale components have been removed in favor of the scene graph.
+* Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene.
  
 # New Apps
 
