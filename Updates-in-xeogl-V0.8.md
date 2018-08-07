@@ -275,8 +275,18 @@ No edges | Medium edges |  Strong edges
 [![edges](http://xeolabs.com/images/wiki/edges_none.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_medium.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_strong.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
 
 # API changes
+
 ## Simplified boundary management
+
+* OBBs removed
+* Local-space and World-space AABBs only
+
 ## Less scene mutability
+
+* Entities 
+* Materials
+* Faster scene loading
+
 ## Globally-defined custom clipping planes
 
 ````JavaScript
