@@ -48,6 +48,9 @@ V0.8 introduces scene graphs. The main component for these is [Object](xeogl.org
 * [Model](xeogl.org/docs/classes/Model.html), which is a Group and is subclassed by [GLTFModel](xeogl.org/docs/classes/GLTFModel.html), [STLModel](xeogl.org/docs/classes/STLModel.html), [OBJModel](xeogl.org/docs/classes/OBJModel.html) etc. A Model can contain child Groups and Meshes that represent its parts.
 
 As shown in the examples below, these component types can be connected into flexible scene hierarchies that contain content loaded from multiple sources and file formats.
+
+An Object defines its local modeling transform, which is relative to its parent Object. This was formerly done by Translate, Rotate, Scale components, which have been removed in xeogl v0.8.
+
 ### Object hierarchy 
 
 [![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy)
@@ -275,6 +278,11 @@ No edges | Medium edges |  Strong edges
 [![edges](http://xeolabs.com/images/wiki/edges_none.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_medium.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_strong.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
 
 # API changes
+
+## Transform hierarchies 
+
+Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor of a more conventional scene graph [Object](xeogl.org/docs/classes/Object.html) tree, in which each Object defines its local modeling transform. See [Scene Graphs](#scene-graphs)
+
 
 ## Simplified boundary management
 
