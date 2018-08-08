@@ -1,4 +1,4 @@
-[ WORK IN PROGRESS - preparing for v0.8 release ]
+**WORK IN PROGRESS** while preparing for v0.8 release, so there are many broken links in this document. 
 
 # Contents
 
