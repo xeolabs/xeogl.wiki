@@ -25,7 +25,7 @@ In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl
 A quick summary of [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
 
 * A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
-* Renamed ````xeogl.Entity```` to [xeogl.Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
+* Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
 * Translate, Rotate and Scale components have been removed in favor of the scene graph.
 * Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene.
 * Removed View and Canvas space boundary tracking.
