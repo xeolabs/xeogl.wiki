@@ -5,7 +5,7 @@
 # Contents
 
 - [Overview](#overview)
-- [New Apps](#new-applications)
+- [Featured Apps](#featured-apps)
 - [New Features](#new-features)
   * [Scene graphs](#scene-graphs)
     + [Object hierarchy](#object-hierarchy)
@@ -33,7 +33,7 @@ Main updates in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
 * Removed OBBs - boundaries are now only AABBs.
 * Boundaries are now only available as AABB around a Geometry and World-space AABB around each Mesh.
  
-# New Apps
+# Featured Apps
 
 ## BIMData.io
 
