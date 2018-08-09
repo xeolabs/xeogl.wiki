@@ -304,9 +304,46 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 ## Less scene mutability
 
-* Entities 
-* Materials
-* Faster scene loading
+Components like Materials and Meshes (formerly called entities) cannot be plugged together dynamically; now they can only be composed once at instantiation, and you can no longer add or remove components to them dynamically.
+
+No longer supported:
+
+````JavaScript
+var mesh = new xeogl.Mesh({
+    geometry: new xeogl.TorusGeometry({
+        radius: 1.0,
+        tube: 0.3,
+        radialSegments: 120,
+        tubeSegments: 60
+    })
+});
+
+mesh.material = new xeogl.MetallicMaterial();
+
+mesh.material.baseColorMap: new xeogl.Texture({
+    src: "textures/diffuse/uvGrid2.jpg"
+})
+````
+
+Do this instead:
+
+````JavaScript
+var mesh = new xeogl.Mesh({
+    geometry: new xeogl.TorusGeometry({
+        radius: 1.0,
+        tube: 0.3,
+        radialSegments: 120,
+        tubeSegments: 60
+    }),
+    material: new xeogl.MetallicMaterial({
+        baseColorMap: new xeogl.Texture({
+            src: "textures/diffuse/uvGrid2.jpg"
+        })
+    })
+});
+````
+
+Components were originally editable like this because I wanted xeogl to form the basis for graphical scene editor. However that use case never eventuated, and the mutability was complicating the code. Removing this editability reduces the scene's memory footprint and allows them to be constructed faster.
 
 ## Globally-defined custom clipping planes
 
