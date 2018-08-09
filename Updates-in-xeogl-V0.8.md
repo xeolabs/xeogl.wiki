@@ -16,7 +16,7 @@
   * [Less scene mutability](#less-scene-mutability)
   * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
   * [Globally-defined light sources](#globally-defined-light-sources)
-  * [GLTF enhancements](#gltf-enhancements)
+  * [GLTFModel enhancements](#gltfModel-enhancements)
 
 # Overview
 
@@ -31,7 +31,7 @@ A quick summary of [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
 * Removed View and Canvas space boundary tracking.
 * Removed OBBs - boundaries are now only AABBs.
 * Boundaries are now only available as AABB around a Geometry and World-space AABB around each Mesh.
-* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent the glTF ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements.
+* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel enhancements](#gltfModel-enhancements).
  
 # New Apps
 
