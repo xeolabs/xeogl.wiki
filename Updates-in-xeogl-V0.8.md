@@ -23,8 +23,8 @@
 In case you need [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged that release and archived its API docs and examples online: 
 
 * Release: [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7)
-* API docs: https://xeolabs.com/xeogl-v0.7/docs
-* Examples: https://xeolabs.com/xeogl-v0.7/examples
+* API docs: http://xeolabs.com/xeogl-v0.7/docs
+* Examples: http://xeolabs.com/xeogl-v0.7/examples
 
 The main updates in in this v0.8 release are:
 
