@@ -2,16 +2,22 @@
 
 # Contents
 
-- [V0.8 Overview](#overview)
+- [V0.8 Overview](#v08-overview)
 - [Featured Apps](#featured-apps)
+  * [BIMData.io](#bimdataio)
+  * [SolidComponents](#solidcomponents)
 - [New Features](#new-features)
   * [Scene graphs](#scene-graphs)
     + [Object hierarchy](#object-hierarchy)
     + [Models within object hierarchies](#models-within-object-hierarchies)
     + [Semantic data models](#semantic-data-models)
   * [GLTFModel enhancements](#gltfmodel-enhancements)
+  * [handleNode callback](#handlenode-callback)
+    + [Generating IDs for Objects](#generating-ids-for-objects)
   * [Edge emphasis effect](#edge-emphasis-effect)
 - [API changes](#api-changes)
+  * [Transform hierarchies](#transform-hierarchies)
+  * [Simplified boundary management](#simplified-boundary-management)
   * [Less scene mutability](#less-scene-mutability)
   * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
   * [Globally-defined light sources](#globally-defined-light-sources)
