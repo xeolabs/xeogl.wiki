@@ -22,16 +22,16 @@
 
 In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.7
 
-A quick summary of [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
+Main updates in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
 
 * A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
 * Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
 * Translate, Rotate and Scale components have been removed in favor of the scene graph.
+* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel Enhancements](#gltfmodel-enhancements).
 * Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene.
 * Removed View and Canvas space boundary tracking.
 * Removed OBBs - boundaries are now only AABBs.
 * Boundaries are now only available as AABB around a Geometry and World-space AABB around each Mesh.
-* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel Enhancements](#gltfmodel-enhancements).
  
 # New Apps
 
