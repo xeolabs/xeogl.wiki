@@ -2,6 +2,8 @@
 **WORK IN PROGRESS** while preparing for v0.8 release, so there are many broken links in this document. 
 ***
 
+![](http://xeolabs.com/images/wiki/gear-static.gif)
+
 # Contents
 
 - [V0.8 Overview](#overview)
