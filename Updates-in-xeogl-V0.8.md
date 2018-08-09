@@ -31,7 +31,7 @@ A quick summary of [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
 * Removed View and Canvas space boundary tracking.
 * Removed OBBs - boundaries are now only AABBs.
 * Boundaries are now only available as AABB around a Geometry and World-space AABB around each Mesh.
-* glTF enhancements - [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, and contain child [Objects](xeogl.org/docs/classes/Objects.html) hierarchies representing the glTF ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements.
+* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, and contain child [Objects](xeogl.org/docs/classes/Objects.html) hierarchies representing the glTF ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements.
  
 # New Apps
 
