@@ -318,7 +318,7 @@ For each Object to create, the callback can specify initial properties for it by
 In the example below, we're loading a GLTF model of a building. We use the callback create Objects only for ````node```` elements who name is not "dontLoadMe". For those Objects, we set them highlighted if their ````node``` element's name happens to be "wall".
  
 ````Javascript
-var model = new xeogl.GLTFModel({
+var houseModel = new xeogl.GLTFModel({
     src: "models/myBuilding.gltf",
    
     // Callback to intercept creation of objects while parsing glTF scene nodes
@@ -349,6 +349,57 @@ var model = new xeogl.GLTFModel({
 
         return true; // Continue descending this glTF node subtree
     }
+});
+````
+
+### Generating IDs for Objects
+
+You can use the ````handleNodeNode```` callback to generate a unique and deterministic ID for each Object:
+
+````javascript
+var model = new xeogl.GLTFModel({
+    id: "gearbox",
+    src: "models/gltf/gearbox_conical/scene.gltf",
+    handleNode: (function() {
+        var objectCount = 0;
+        return function (nodeInfo, actions) {
+            if (nodeInfo.mesh !== undefined) { // Node has a mesh
+                actions.createObject = {
+                    id: "gearbox." + objectCount++
+                };
+            }
+            return true;
+        };
+    })()
+});
+
+// Highlight a couple of Objects by ID
+model.on("loaded", function () {
+    model.objects["gearbox.83"].highlighted = true;
+    model.objects["gearbox.81"].highlighted = true;
+});
+````
+
+If the ````node```` elements have ````name```` attributes, then we can use those names with the ````handleNodeNode```` callback to generate a (hopefully) unique ID for each Object:
+
+````javascript
+var adamModel = new xeogl.GLTFModel({
+    id: "adam",
+    src: "models/gltf/adamHead/adamHead.gltf",
+    handleNode: function (nodeInfo, actions) {
+        if (nodeInfo.name && nodeInfo.mesh !== undefined) { // Node has a name and a mesh
+            actions.createObject = {
+                id: "adam." + nodeInfo.name
+            };
+        }
+        return true;
+    }
+});
+
+// Highlight a couple of Objects by ID
+model.on("loaded", function () {
+    model.objects["adam.node_mesh_Adam_mask_-4108.0"].highlighted = true;
+    model.objects["adam.node_Object001_-4112.5"].highlighted = true;
 });
 ````
 
