@@ -18,13 +18,7 @@
 
 # V0.8 Overview
 
-This release contains a few breaking changes. Therefore, in case you need [v0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged that release and archived its API docs and examples online: 
-
-* v0.7 release: https://github.com/xeolabs/xeogl/releases/tag/v0.7
-* v0.7 API docs: http://xeolabs.com/xeogl-v0.7/docs
-* v0.7 examples: http://xeolabs.com/xeogl-v0.7/examples
-
-The main updates in in this v0.8 release are:
+The main updates are:
 
 * A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
 * Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
@@ -35,6 +29,12 @@ The main updates in in this v0.8 release are:
 * Removed OBBs - boundaries are now only AABBs.
 * Boundaries are now only available as AABB around a Geometry and World-space AABB around each Mesh.
  
+This release contains a few breaking changes. Therefore, in case you need [v0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged that releaase and archived its API docs and examples online: 
+
+* v0.7 release: https://github.com/xeolabs/xeogl/releases/tag/v0.7
+* v0.7 API docs: http://xeolabs.com/xeogl-v0.7/docs
+* v0.7 examples: http://xeolabs.com/xeogl-v0.7/examples
+
 # Featured Apps
 
 There are two commercial apps in production using xeogl v0.8.
