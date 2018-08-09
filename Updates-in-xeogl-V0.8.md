@@ -36,7 +36,7 @@ The main changes are:
 * Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene.
 * Removed View and Canvas space boundary tracking.
 * Removed OBBs - boundaries are now only AABBs.
-* Boundaries are now only available as AABB around a Geometry and World-space AABB around each Mesh.
+* Boundaries are now only available as AABB around a Geometry and World-space AABB around each Scene, Model and Mesh.
  
 In case you need [v0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged v0.7 and archived its API docs and examples online: 
 
