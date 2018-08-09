@@ -201,6 +201,8 @@ scene.on("tick", function () {
 
 [![object entities](http://xeolabs.com/images/wiki/entities.png)](http://xeogl.org/examples/#objects_entities)
 
+[[Run demo](http://xeogl.org/examples/#objects_entities)]
+
 In V0.8 we can organize our Objects using a generic conceptual data model that describes the semantics of our application domain. We do this by assigning "entity classes" to those Objects that we consider to be entities within our domain, and then we're able to reference those Objects according to their entity classes. Click the screenshot above to try a demo.
 
 ```` Javascript
@@ -364,8 +366,10 @@ You can use the ````handleNodeNode```` callback to generate a unique and determi
 
 ````javascript
 var model = new xeogl.GLTFModel({
+
     id: "gearbox",
     src: "models/gltf/gearbox_conical/scene.gltf",
+
     handleNode: (function() {
         var objectCount = 0;
         return function (nodeInfo, actions) {
@@ -386,12 +390,16 @@ model.on("loaded", function () {
 });
 ````
 
+[[Run demo](http://xeogl.org/examples/#effects_demo_gearbox)]
+
 If the ````node```` elements have ````name```` attributes, then we can use those names with the ````handleNodeNode```` callback to generate a (hopefully) unique ID for each Object:
 
 ````javascript
 var adamModel = new xeogl.GLTFModel({
+
     id: "adam",
     src: "models/gltf/adamHead/adamHead.gltf",
+
     handleNode: function (nodeInfo, actions) {
         if (nodeInfo.name && nodeInfo.mesh !== undefined) { // Node has a name and a mesh
             actions.createObject = {
@@ -408,6 +416,7 @@ model.on("loaded", function () {
     model.objects["adam.node_Object001_-4112.5"].highlighted = true;
 });
 ````
+[[Run demo](http://xeogl.org/examples/#effects_demo_adam)]
 
 ## Edge emphasis effect
 
