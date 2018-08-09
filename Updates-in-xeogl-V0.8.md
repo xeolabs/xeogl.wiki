@@ -18,7 +18,7 @@
 
 # V0.8 Overview
 
-In case you need [v0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged that release and archived its API docs and examples online: 
+This release contains a few breaking changes. Therefore, in case you need [v0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged v0.7 and archived its API docs and examples online: 
 
 * v0.7 release: https://github.com/xeolabs/xeogl/releases/tag/v0.7
 * v0.7 API docs: http://xeolabs.com/xeogl-v0.7/docs
