@@ -463,6 +463,7 @@ var model = new xeogl.GLTFModel({
     // Callback to intercept creation of objects while parsing
 
     handleNode: function (nodeInfo, actions) {
+
         var name = nodeInfo.name;
 
         // Don't parse glTF scene nodes that have no "name" attribute, 
@@ -477,23 +478,13 @@ var model = new xeogl.GLTFModel({
             return false; // Stop descending this node subtree
         }    
        
-        // Create a xeogl.Object for each glTF scene node. If the node name indicates that it 
-        // represents a wall, then make that Object initially highlighted.
+        // Create an Object for each glTF scene node. 
 
-        // Internally, GLTFModel creates Group components for group nodes and 
-        // Mesh components for leaves. Recall that Mesh and Group are subclasses of Object.
+        // Highlight the Object if the name is "wall"
 
-        switch (name) {
-            case "wall":
-                actions.createObject = {
-                    highlighted: true
-                };
-                break;
-
-            default:
-                actions.createObject = {
-                };
-        }
+        actions.createObject = {
+            highlighted: name === "wall"
+        };
 
         return true; // Continue descending this glTF node subtree
     }
