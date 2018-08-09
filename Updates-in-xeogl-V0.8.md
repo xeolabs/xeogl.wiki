@@ -18,6 +18,7 @@
 - [API changes](#api-changes)
   * [Transform hierarchies](#transform-hierarchies)
   * [Simplified boundary management](#simplified-boundary-management)
+  * [Removed OBJGeometry and Nintendo3DSGeometry](#removed_objgeometry_and_nintendo3dsgeometry)
   * [Less scene mutability](#less-scene-mutability)
   * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
   * [Globally-defined light sources](#globally-defined-light-sources)
@@ -441,6 +442,41 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 * OBBs removed
 * Local-space and World-space AABBs only
+
+## Removed OBJGeometry and Nintendo3DSGeometry
+
+````javascript
+xeogl.loadOBJGeometry(xeogl.scene, "models/obj/raptor/raptor.obj", function (geometry) {
+
+    var mesh = new xeogl.Mesh({
+        geometry: geometry,
+        material: new xeogl.PhongMaterial({
+            pointSize: 5,
+            diffuseMap: new xeogl.Texture({
+                src: "models/obj/raptor/raptor.jpg"
+            })
+        }),
+        rotation: [0, 120, 0],
+        position: [10, 3, 10]
+    });
+});
+````
+
+````javascript
+xeogl.load3DSGeometry(xeogl.scene, "models/3ds/lexus.3ds", function (lexusGeometry) {
+
+    var mesh = new xeogl.Mesh({
+         geometry: lexusGeometry,
+         material: new xeogl.PhongMaterial({
+            emissive: [1, 1, 1],
+            emissiveMap: new xeogl.Texture({  // .3DS has no normals so relies on emissive illumination
+                src: "models/3ds/lexus.jpg"
+            })
+        }),
+        rotation: [-90, 0, 0]
+    });
+});
+````
 
 ## Less scene mutability
 
