@@ -434,7 +434,7 @@ new xeogl.LightMap({
 
 [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements (see [Scene Graphs](#scene-graphs)). 
 
-[GLTFModels](xeogl.org/docs/classes/GLTFModel.html) can also be configured with a ````handleNode```` callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel Enhancements](#gltfmodel-enhancements).
+[GLTFModels](xeogl.org/docs/classes/GLTFModel.html) can also be configured with a ````handleNode```` callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. 
 
 ## handleNode callback
 
@@ -451,7 +451,7 @@ The callback accepts two arguments:
 * ````nodeInfo```` - the glTF node element.
 * ````actions```` - an object on to which the callback may attach optional configs for each Object to create.
 
-When the callback returns nothing or ```false````, then GLTFModel skips the given ````node```` and its children. 
+When the callback returns nothing or ````false````, then GLTFModel skips the given ````node```` and its children. 
 
 When the callback returns ````true````, then the GLTFModel may process the ````node````. 
 
