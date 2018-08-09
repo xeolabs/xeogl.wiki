@@ -20,13 +20,13 @@
 
 # Overview
 
-In case you need v0.7, I've tagged that version and archived its API docs and examples online: 
+In case you need [V0.7](https://github.com/xeolabs/xeogl/releases/tag/v0.7), I've tagged that release and archived its API docs and examples online: 
 
 * Tag: https://github.com/xeolabs/xeogl/tree/v0.7
 * API docs: https://xeolabs.com/xeogl-v0.7/docs
 * Examples: https://xeolabs.com/xeogl-v0.7/examples
 
-The main updates in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8) are:
+The main updates in in this v0.8 release are:
 
 * A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
 * Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
