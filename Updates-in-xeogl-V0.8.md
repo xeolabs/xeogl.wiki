@@ -4,7 +4,7 @@
 
 # Contents
 
-- [Overview](#overview)
+- [V0.8 Overview](#overview)
 - [Featured Apps](#featured-apps)
 - [New Features](#new-features)
   * [Scene graphs](#scene-graphs)
@@ -18,7 +18,7 @@
   * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
   * [Globally-defined light sources](#globally-defined-light-sources)
 
-# Overview
+# V0.8 Overview
 
 In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.7
 
