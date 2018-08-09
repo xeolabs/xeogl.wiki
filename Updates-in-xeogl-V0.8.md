@@ -432,6 +432,8 @@ new xeogl.LightMap({
 
 ## GLTF enhancements
 
+GLTFModel subclasses Model and creates Objects within itself as it parses the ````scene```` graph with a glTF file. We can configure a GLTFModel with a ````handleNode```` callback that decides what to do with each ````node```` that it parses within the glTF ````scene```` graph. The callback is called for each ````node```` and  is passed the JSON data for that node, along with an ````actions```` object. When the callback returns ````false```` the GLTFModel will skip the ````node````, otherwise if it returns ````true```` the GLTFModel will parse the ````node````. If the callback attaches a ````createObject```` object to the ````actions````, then the GLTFModel will create an Object for the ````node````, with properties taken from the ````createObject```` object. If the ````node```` is a branch, then the Object will be a Group. Otherwise, if the ````node```` is a leaf and has a glTF mesh, then the Object will be a Mesh, with geometry taken from the glTF ````mesh````.
+
 ````Javascript
 var model = new xeogl.GLTFModel({
     src: "models/myModel.gltf",
@@ -441,39 +443,43 @@ var model = new xeogl.GLTFModel({
 
     handleNode: function (nodeInfo, actions) {
         var name = nodeInfo.name;
+
+        // Don't parse glTF scene nodes that have no "name" attribute
         if (!name) {
             return true; // Continue descending this node subtree
         }
+
+        // Don't parse glTF scene nodes named "foo"
         if (name === "foo") {
             return false; // Stop descending this node subtree
         }    
-        actions.createObject = { // Indicate to GLTFModel that we'll create an IFC object for this glTF node
-            id: "myModel#" + name,
-            meta: { // This gets attached to xeogl.Group and child xeogl.Meshes
-                objectId: name
-            },
-            entityType: "bar"
-        };
-        switch (type) { // Configure initial state of object depending on its type
-            case "window":
-                actions.createObject.pickable = false;
-                actions.createObject.opacity = 0.2;
+       
+        // Create a xeogl.Object for each glTF scene node, with properties depending 
+        // on its name. Internally, when the node is a branch, the GLTFModel creates 
+        // a xeogl.Group, otherwise the GLTFModel creates a xeogl.Mesh.
+        // Recall that xeogl.Object is the base class for xeogl.Group and xeogl.Mesh.
+
+        switch (name) {
+            case "bar":
+                actions.createObject = {
+                    pickable: false,
+                    opacity: 0.2,
+                    colorize : [1, 0, 0]
+                };
                 break;
 
-            case "space":
-                actions.createObject.pickable = false;
-                actions.createObject.visible = false;
-                actions.createObject.colorize = [0.86, 0.16, 0.16];
-                actions.createObject.opacity = 0.2;
-                break;
-
-            case "opening_element":
-                actions.createObject.pickable = false;
-                actions.createObject.visible = false;
+            case "baz":
+                actions.createObject = {
+                    pickable: false,
+                    opacity: 0.2,
+                    colorize : [0, 0, 1]
+                };
                 break;
 
             default:
-                actions.createObject.pickable = true;
+                actions.createObject = {
+                    pickable: true
+                };
         }
         return true; // Continue descending this glTF node subtree
     }
