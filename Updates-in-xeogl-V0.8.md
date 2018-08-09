@@ -18,7 +18,7 @@
 - [API changes](#api-changes)
   * [Transform hierarchies](#transform-hierarchies)
   * [Simplified boundary management](#simplified-boundary-management)
-  * [Removed OBJGeometry and Nintendo3DSGeometry](#removed_objgeometry_and_nintendo3dsgeometry)
+  * [Removed OBJGeometry and Nintendo3DSGeometry](#removed-objgeometry-and-nintendo3dsgeometry)
   * [Less scene mutability](#less-scene-mutability)
   * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
   * [Globally-defined light sources](#globally-defined-light-sources)
