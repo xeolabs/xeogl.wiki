@@ -432,3 +432,50 @@ new xeogl.LightMap({
 
 ## GLTF enhancements
 
+````Javascript
+var model = new xeogl.GLTFModel({
+    src: "models/myModel.gltf",
+    id: "myModel",
+   
+    // Callback to intercept creation of objects while parsing
+
+    handleNode: function (nodeInfo, actions) {
+        var name = nodeInfo.name;
+        if (!name) {
+            return true; // Continue descending this node subtree
+        }
+        if (name === "foo") {
+            return false; // Stop descending this node subtree
+        }    
+        actions.createObject = { // Indicate to GLTFModel that we'll create an IFC object for this glTF node
+            id: "myModel#" + name,
+            meta: { // This gets attached to xeogl.Group and child xeogl.Meshes
+                objectId: name
+            },
+            entityType: "bar"
+        };
+        switch (type) { // Configure initial state of object depending on its type
+            case "window":
+                actions.createObject.pickable = false;
+                actions.createObject.opacity = 0.2;
+                break;
+
+            case "space":
+                actions.createObject.pickable = false;
+                actions.createObject.visible = false;
+                actions.createObject.colorize = [0.86, 0.16, 0.16];
+                actions.createObject.opacity = 0.2;
+                break;
+
+            case "opening_element":
+                actions.createObject.pickable = false;
+                actions.createObject.visible = false;
+                break;
+
+            default:
+                actions.createObject.pickable = true;
+        }
+        return true; // Continue descending this glTF node subtree
+    }
+});
+````
