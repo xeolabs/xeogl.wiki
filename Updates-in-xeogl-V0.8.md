@@ -432,9 +432,9 @@ new xeogl.LightMap({
 
 ## GLTFModel enhancements
 
-## Scene graph integration
+[GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements (see [Scene Graphs](#scene-graphs)). 
 
-[GLTFModel](xeogl.org/docs/classes/GLTFModel.html) now subclasses [Model](xeogl.org/docs/classes/Model.html), which is an [Object](xeogl.org/docs/classes/Object.html) (see [Scene Graphs](#scene-graphs)). This allows whole GLTFModels to be objects within your xeogl scene graph.
+[GLTFModels](xeogl.org/docs/classes/GLTFModel.html) can also be configured with a ````handleNode```` callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel Enhancements](#gltfmodel-enhancements).
 
 ## handleNode callback
 
