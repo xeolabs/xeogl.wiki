@@ -39,6 +39,8 @@ The main updates in in this v0.8 release are:
  
 # Featured Apps
 
+There are two commercial apps in production using xeogl v0.8.
+
 ## BIMData.io
 
 [![](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
