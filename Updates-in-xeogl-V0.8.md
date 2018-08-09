@@ -78,6 +78,8 @@ An Object defines its local modeling transform, which is relative to its parent 
 
 [![object hierarchies](http://xeolabs.com/images/wiki/objectHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy)
 
+[[Run demo](http://xeogl.org/examples/#objects_hierarchy)]
+
 ```` javascript
 var boxGeometry = new xeogl.BoxGeometry();
 
@@ -161,6 +163,8 @@ scene.on("tick", function () {
 As mentioned above, [Models](xeogl.org/docs/classes/Model.html) are [Objects](xeogl.org/docs/classes/Object.html), which allows them to be included within scene graph hierarchies, to be shown, hidden, transformed, highlighted etc. as part of the hierarchy. The example below shows three different types of Model plugged into the same hierarchy, showing how to load content from multiple formats into your scene.
 
 [![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy_models)
+
+[[Run demo](http://xeogl.org/examples/#objects_hierarchy_models)]
 
 ```` javascript
 var models = new xeogl.Group({
