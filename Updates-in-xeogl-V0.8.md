@@ -432,11 +432,32 @@ new xeogl.LightMap({
 
 ## GLTF enhancements
 
-GLTFModel subclasses Model and creates Objects within itself as it parses the ````scene```` graph with a glTF file. We can configure a GLTFModel with a ````handleNode```` callback that decides what to do with each ````node```` that it parses within the glTF ````scene```` graph. The callback is called for each ````node```` and  is passed the JSON data for that node, along with an ````actions```` object. When the callback returns ````false```` the GLTFModel will skip the ````node````, otherwise if it returns ````true```` the GLTFModel will parse the ````node````. If the callback attaches a ````createObject```` object to the ````actions````, then the GLTFModel will create an Object for the ````node````, with properties taken from the ````createObject```` object. If the ````node```` is a branch, then the Object will be a Group. Otherwise, if the ````node```` is a leaf and has a glTF mesh, then the Object will be a Mesh, with geometry taken from the glTF ````mesh````.
+[GLTFModel](xeogl.org/docs/classes/GLTFModel.html) now subclasses [Model](xeogl.org/docs/classes/Model.html), which is an [Object](xeogl.org/docs/classes/Object.html) (see [Scene Graphs](#scene-graphs)). 
 
+As a GLTFModel parses glTF, it creates child Objects from ````node```` elements within the glTF ````scene````. 
+
+## handleNode callback
+
+GLTFModel traverses the ````node```` elements in depth-first order. We can configure a GLTFModel with a ````handleNode```` callback for it to call as it visits each ````node````, to indicate what the GLTFModel should do with it.
+
+Typically, we would use the callback to selectively create Objects from the glTF ````scene````, while setting initial state on those Objects, depending on the ````node```` elements that they represent. 
+
+For example, we might want to load a building model and set all its wall objects initially highlighted. If the ````node```` elements have metadata or IDs that indicate that they are walls, then for those the callback can indicate that the GLTFMOdel should create Objects with highlighted states.
+
+The callback accepts two arguments:
+
+* ````nodeInfo```` - the glTF JSON representation of the ````node````
+* ````actions```` - an object on to which the callback may attach 
+
+When the callback returns nothing or ```false````, then GLTFModel skips the given ````node```` and its children. 
+
+When the callback returns ````true````, then the GLTFMOdel may process that ````node````. If the callback also attaches a ````createObject```` to its ````actions```` argument, then that will involve creating an Object that represents the ````node````, giving the Object any initial property values specified in ````createObject````.
+
+In the example below, we're loading a GLTF model of a building. We use the callback create Objects only for ````node```` elements who name is not "dontLoadMe". For those Objects, we set them highlighted if their ````node``` element's name happens to be "wall".
+ 
 ````Javascript
 var model = new xeogl.GLTFModel({
-    src: "models/myModel.gltf",
+    src: "models/myBuilding.gltf",
     id: "myModel",
    
     // Callback to intercept creation of objects while parsing
@@ -444,43 +465,36 @@ var model = new xeogl.GLTFModel({
     handleNode: function (nodeInfo, actions) {
         var name = nodeInfo.name;
 
-        // Don't parse glTF scene nodes that have no "name" attribute
+        // Don't parse glTF scene nodes that have no "name" attribute, 
+        // but do continue down to parse their children.
         if (!name) {
             return true; // Continue descending this node subtree
         }
 
-        // Don't parse glTF scene nodes named "foo"
-        if (name === "foo") {
+        // Don't parse glTF scene nodes named "dontLoadMe",
+        // and skip their children as well.
+        if (name === "dontLoadMe") {
             return false; // Stop descending this node subtree
         }    
        
-        // Create a xeogl.Object for each glTF scene node, with properties depending 
-        // on its name. Internally, when the node is a branch, the GLTFModel creates 
-        // a xeogl.Group, otherwise the GLTFModel creates a xeogl.Mesh.
-        // Recall that xeogl.Object is the base class for xeogl.Group and xeogl.Mesh.
+        // Create a xeogl.Object for each glTF scene node. If the node name indicates that it 
+        // represents a wall, then make that Object initially highlighted.
+
+        // Internally, GLTFModel creates Group components for group nodes and 
+        // Mesh components for leaves. Recall that Mesh and Group are subclasses of Object.
 
         switch (name) {
-            case "bar":
+            case "wall":
                 actions.createObject = {
-                    pickable: false,
-                    opacity: 0.2,
-                    colorize : [1, 0, 0]
-                };
-                break;
-
-            case "baz":
-                actions.createObject = {
-                    pickable: false,
-                    opacity: 0.2,
-                    colorize : [0, 0, 1]
+                    highlighted: true
                 };
                 break;
 
             default:
                 actions.createObject = {
-                    pickable: true
                 };
         }
+
         return true; // Continue descending this glTF node subtree
     }
 });
