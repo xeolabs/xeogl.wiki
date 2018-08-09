@@ -4,7 +4,7 @@
 
 # Contents
 
-- [V0.8 Overview](#overview)
+- [Overview](#overview)
 - [Featured Apps](#featured-apps)
 - [New Features](#new-features)
   * [Scene graphs](#scene-graphs)
@@ -18,11 +18,15 @@
   * [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes)
   * [Globally-defined light sources](#globally-defined-light-sources)
 
-# V0.8 Overview
+# Overview
 
-In case you need the previous version of xeogl: https://github.com/xeolabs/xeogl/tree/v0.7
+In case you need v0.7, I've tagged that version and archived its API docs and examples online: 
 
-Main updates in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8):
+* Tag: https://github.com/xeolabs/xeogl/tree/v0.7
+* API docs: https://xeolabs.com/xeogl-v0.7/docs
+* Examples: https://xeolabs.com/xeogl-v0.7/examples
+
+The main updates in [V0.8](https://github.com/xeolabs/xeogl/releases/tag/v0.8) are:
 
 * A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
 * Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
