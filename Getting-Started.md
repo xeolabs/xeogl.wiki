@@ -1,4 +1,4 @@
-[xeogl](http://xeogl.org) is a WebGL-based engine for quick and easy 3D visualization on the Web. In this first tutorial we'll create the spinning torus shown in the screenshot below. To show how scenes are dynamically editable, we'll create it incrementally: first we'll create the basic torus entity, then set it spinning, and then add texture.
+[xeogl](http://xeogl.org) is a WebGL-based engine for quick and easy 3D visualization on the Web. In this first tutorial we'll create the spinning torus shown in the screenshot below. 
         
 <a href="http://xeogl.org/examples/#geometry_primitives_torus"><img src="http://xeogl.org/assets/images/torus.png" width="500px"></a>
       
@@ -8,7 +8,6 @@ Contents
  * [Creating a 3D Scene](#creating-a-3d-scene)
  * [Defaults](#defaults)
  * [Animating](#animating)
- * [Editing](#editing)
  * [Learn More](#learn-more)
 
 
@@ -33,7 +32,7 @@ var material = new xeogl.PhongMaterial(scene, {
 
 var geometry = new xeogl.TorusGeometry(scene);
 
-var entity = new xeogl.Entity(scene, {
+var mesh = new xeogl.Mesh(scene, {
     material: material,
     geometry: geometry
 });
@@ -42,12 +41,9 @@ var entity = new xeogl.Entity(scene, {
 
 ## Defaults
 
-xeogl provides defaults for pretty much everything, which means that we only need to create things wherever we need
-to override those defaults. For our [Entity](http://xeogl.org/docs/classes/Entity.html), we provided our
+xeogl provides defaults for pretty much everything, which means that we only need to create things wherever we need to override those defaults. For our [Mesh](http://xeogl.org/docs/classes/Mesh.html), we provided our
 own [PhongMaterial](http://xeogl.org/docs/classes/PhongMaterial.html) and [Geometry](http://xeogl.org/docs/classes/Geometry.html) components, leaving
-the Entity to fall back on the [Scene](http://xeogl.org/docs/classes/Scene.html)'s default flyweight instances for all
-the other components it needs (eg. [Camera](http://xeogl.org/docs/classes/Camera.html),
-[Lights](http://xeogl.org/docs/classes/Lights.html) etc).
+the Mesh to fall back on the [Scene](http://xeogl.org/docs/classes/Scene.html)'s default flyweight instances for all the other components it needs.
 
 ## Animating
 
@@ -64,16 +60,6 @@ default [Camera](http://xeogl.org/docs/classes/Camera.html), which we'll orbit a
 scene.on("tick", function () {
     scene.camera.orbitYaw(0.6);
     scene.camera.orbitPitch(0.3);
-});
-````
-
-## Editing
-
-You can edit almost everything within your [Scene]() dynamically, at runtime. Create and destroy components, link or unlink them to each other, update their properties, and so on. Let's add a diffuse [Texture](http://xeogl.org/docs/classes/Texture.html) map to our [PhongMaterial](http://xeogl.org/docs/classes/PhongMaterial.html), which will immediately appear on our torus:
-
-````javascript
-material.diffuseMap = new xeogl.Texture(scene, {
-    src: "textures/uvGrid2.jpg"
 });
 ````
 
