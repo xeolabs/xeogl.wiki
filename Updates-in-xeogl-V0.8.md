@@ -12,7 +12,7 @@
     + [Models within object hierarchies](#models-within-object-hierarchies)
     + [Semantic data models](#semantic-data-models)
   * [GLTFModel enhancements](#gltfmodel-enhancements)
-  * [handleNode callback](#handlenode-callback)
+    + [handleNode callback](#handlenode-callback)
     + [Generating IDs for Objects](#generating-ids-for-objects)
   * [Edge emphasis effect](#edge-emphasis-effect)
 - [API changes](#api-changes)
@@ -307,7 +307,7 @@ var isYellowLegHighlighted = scene.highlightedEntities["yellowLeg"];
 
 [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) can also be configured with a ````handleNode```` callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. 
 
-## handleNode callback
+### handleNode callback
 
 As a GLTFModel parses glTF, it creates child Objects from the ````node```` elements in the glTF ````scene````. 
 
