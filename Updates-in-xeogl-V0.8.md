@@ -1,4 +1,4 @@
-![](http://xeolabs.com/images/wiki/gear-static.gif)
+[![](http://xeolabs.com/images/wiki/gear-static.gif)](http://xeolabs.com/portfolio/solidcomponents-viewer)
 
 # Contents
 
