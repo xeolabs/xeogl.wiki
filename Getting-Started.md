@@ -21,7 +21,7 @@ First, include [xeogl.min.js](https://github.com/xeolabs/xeogl/tree/master/build
 Next, using the JavaScript API, create the 3D scene as an entity-component graph, as shown in the diagram below. Note how a
 [Scene](http://xeogl.org/docs/classes/Scene.html) is basically a container
 of [Components](http://xeogl.org/docs/classes/Component.html) that are tied together
-by [Entities](http://xeogl.org/docs/classes/Entity.html).
+by [Meshes](http://xeogl.org/docs/classes/Mesh.html).
 
 ````javascript
 var scene = new xeogl.Scene();
