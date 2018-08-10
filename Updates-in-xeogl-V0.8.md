@@ -1,4 +1,4 @@
-[![](http://xeolabs.com/images/wiki/gear-static.gif)](http://xeolabs.com/portfolio/solidcomponents-viewer)
+[![](http://xeolabs.com/images/wiki/schependomlaan.png)](http://xeogl.org/examples/#importing_gltf_Schependomlaan)
 
 # Contents
 
