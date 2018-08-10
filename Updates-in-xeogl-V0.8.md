@@ -443,6 +443,8 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 ## Removed OBJGeometry and Nintendo3DSGeometry
 
+The OBJGeometry and Nintendo3DSGeometry components were Geometry subclasses that loaded themselves from OBJ and 3DS models. These are removed in v0.8 and replaced with loader functions, which are used as shown below.
+
 ````javascript
 xeogl.loadOBJGeometry(xeogl.scene, "models/obj/raptor/raptor.obj", function (geometry) {
 
@@ -460,6 +462,8 @@ xeogl.loadOBJGeometry(xeogl.scene, "models/obj/raptor/raptor.obj", function (geo
 });
 ````
 
+[[Run demo](http://xeogl.org/examples/#importing_obj_raptor)]
+
 ````javascript
 xeogl.load3DSGeometry(xeogl.scene, "models/3ds/lexus.3ds", function (lexusGeometry) {
 
@@ -475,10 +479,11 @@ xeogl.load3DSGeometry(xeogl.scene, "models/3ds/lexus.3ds", function (lexusGeomet
     });
 });
 ````
+[[Run demo](http://xeogl.org/examples/#importing_3ds_lexus)]
 
 ## Less scene mutability
 
-Components like Materials and Meshes (formerly called entities) cannot be plugged together dynamically; now they can only be composed once at instantiation, and you can no longer add or remove components to them dynamically.
+Components like Materials and Meshes (formerly called Entity) cannot be plugged together dynamically; now they can only be composed once at instantiation, and you can no longer add or remove components to them dynamically.
 
 No longer supported:
 
@@ -517,9 +522,11 @@ var mesh = new xeogl.Mesh({
 });
 ````
 
-Components were originally editable like this because I wanted xeogl to form the basis for graphical scene editor. However that use case never eventuated, and the mutability was complicating the code. Removing this editability reduces the scene's memory footprint and allows them to be constructed faster.
+Components were originally editable like this because I wanted xeogl to form the basis for a graphical node-based scene editor. However, that use case never really materialized, and the mutability was complicating the code. Removing this editability reduces the scene's memory footprint and allows components to be constructed much faster. 
 
 ## Globally-defined custom clipping planes
+
+Clipping planes are now created by simply instantiating [Clip](xeogl.org/docs/classes/Clip.html) components, without attaching them to anything. The Clip components will then apply globally to all Meshes in the Scene.
 
 ````JavaScript
 xeogl.scene.clearClips();
@@ -547,6 +554,8 @@ new xeogl.Clip({
 ````
 
 ## Globally-defined light sources
+
+Light sources are also now created by simply instantiating their components, without attaching them to anything. The light sources will then apply globally to all Meshes in the Scene.
 
 ````Javascript
 xeogl.scene.clearLights();
@@ -576,6 +585,8 @@ new xeogl.PointLight({
 });
 ````
 
+Same thing for [ReflectionMap](xeogl.org/docs/classes/ReflectionMap.html) components:
+
 ````JavaScript
 new xeogl.ReflectionMap({
     src: [
@@ -589,6 +600,8 @@ new xeogl.ReflectionMap({
     encoding: "sRGB"
 });
 ````
+
+And ditto for [LightMap](xeogl.org/docs/classes/LightMap.html) components:
 
 ```` JavaScript
 new xeogl.LightMap({
