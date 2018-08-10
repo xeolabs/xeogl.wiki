@@ -526,6 +526,10 @@ Components were originally editable like this because I wanted xeogl to form the
 
 ## Globally-defined custom clipping planes
 
+[![clipping](http://xeolabs.com/images/wiki/clipping.png)](http://xeogl.org/examples/#effects_clipping)
+
+[[Run demo](http://xeogl.org/examples/#effects_clipping)]
+
 Clipping planes are now created by simply instantiating [Clip](xeogl.org/docs/classes/Clip.html) components, without attaching them to anything. The Clip components will then apply globally to all Meshes in the Scene.
 
 ````JavaScript
@@ -554,6 +558,10 @@ new xeogl.Clip({
 ````
 
 ## Globally-defined light sources
+
+[![lights](http://xeolabs.com/images/wiki/lights.png)](http://xeogl.org/examples/#lights_point_view_threePoint)
+
+[[Run demo](http://xeogl.org/examples/#lights_point_view_threePoint)]
 
 Light sources are also now created by simply instantiating their components, without attaching them to anything. The light sources will then apply globally to all Meshes in the Scene.
 
