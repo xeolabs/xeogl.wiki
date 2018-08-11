@@ -27,7 +27,7 @@ Schependomlaan IFC model converted to glTF and viewed with xeogl - [[run demo](h
 
 # V0.8 Overview
 
-**This release contains several breaking changes.**  
+This release reduces xeogl's memory requirements and complexity, to allow you to load larger models, and to load them more quickly. **This release contains several breaking changes** but hopefully this document should help you to update your apps.
 
 The main changes are:
 
