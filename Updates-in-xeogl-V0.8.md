@@ -476,7 +476,7 @@ var aabb4 = myMesh.geometry.aabb; // Boundary of a xeogl.Geometry
 
 We can subscribe to boundary updates as shown below. Note that the updated boundaries are not passed to our callbacks. Instead, our callbacks need to get them from the target components. This allows xeogl to defer calculation of the boundaries, to lazy-calculate them at the point that we actually get them. 
 
-The reason is that boundaries could be continuously updating, so this saves xeogl from calculating boundaries that are never used, or use only periodically (eg. every Nth frame). 
+Boundaries could be continuously updating, so this saves xeogl from wastefully re-calculating boundaries that we never use, or use only periodically (eg. every Nth frame). 
 
 ````javascript
 myScene.on("boundary", function() {
