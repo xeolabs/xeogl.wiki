@@ -427,6 +427,22 @@ model.on("loaded", function () {
 
 ## Edge emphasis effect
 
+[![](http://xeolabs.com/images/wiki/schependomlaan.png)](http://xeogl.org/examples/#importing_gltf_Schependomlaan)
+
+[[Run demo](http://xeogl.org/examples/#importing_gltf_Schependomlaan)] 
+
+The [Object](xeogl.org/docs/classes/Object.html) component has a flag that emphasizes its edges, which is is inherited by its [Mesh](xeogl.org/docs/classes/Mesh.html) and [Model](xeogl.org/docs/classes/Model.html) subclasses. In this example we'll show edges on the Schependomlaan IFC model, which has been converted to glTF so that we can load it into xeogl. 
+
+````javascript
+var model = new xeogl.GLTFModel({
+    src: "models/schependomlaan.gltf"
+});
+
+model.on("loaded", function() {
+    model.edges = true;
+});
+````
+
 No edges | Medium edges |  Strong edges
 ------------ | ------------- | -------------
 [![edges](http://xeolabs.com/images/wiki/edges_none.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_medium.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan) | [![edges](http://xeolabs.com/images//wiki/edges_strong.jpg)](http://xeogl.org/examples/#importing_gltf_OfficePlan)
