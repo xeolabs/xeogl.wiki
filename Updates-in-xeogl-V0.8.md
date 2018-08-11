@@ -42,9 +42,9 @@ The main changes are:
  
 ### V0.7.2 archived
 
-In case you still need [v0.7.2](https://github.com/xeolabs/xeogl/releases/tag/v0.7.2), I've tagged it and archived its API docs and examples online: 
+In case you still need [v0.7.2](https://github.com/xeolabs/xeogl/releases/tag/v0.7.2), I've tagged it and archived its API docs and examples online for reference: 
 
-* v0.7.2 release: https://github.com/xeolabs/xeogl/releases/tag/v0.7.2
+* Release: https://github.com/xeolabs/xeogl/releases/tag/v0.7.2
 * Docs: http://xeolabs.com/xeogl-v0.7/docs
 * Examples: http://xeolabs.com/xeogl-v0.7/examples
 
