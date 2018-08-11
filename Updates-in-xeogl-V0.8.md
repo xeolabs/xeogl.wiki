@@ -54,13 +54,14 @@ There are two commercial apps in production using xeogl v0.8.
 
 ## BIMData.io
 
-[![](http://xeolabs.com/images/bimdata/bimdata.png)](http://xeolabs.com/portfolio/bimdata)
+[![](http://xeolabs.com/images/bimdata/bimdata.png)](http://www.bimdata.io/en/bim-data-en/)
 
-The **BIMData.io** 3D BIM viewer is built on  xeogl v0.8. The viewer loads IFC models from glTF and has various gadgets such as rulers, annotations, cross-sections and a ViewCube navigation gizmo. 
+The **BIMData.io** 3D BIM viewer is built on  xeogl v0.8. The viewer loads IFC models from glTF and has many cool gadgets to help navigate your BIM (some still in development). 
 
-[[Read more >>](http://xeolabs.com/portfolio/bimdata)]
+[[Visit BIMData.io >>](http://www.bimdata.io/en/bim-data-en/)]
 
 ## SolidComponents
+
 [![](http://xeolabs.com/images/solidcomponents/solidcomponents-mac.png)](http://xeolabs.com/portfolio/solidcomponents-viewer)
 
 The **SolidComponents** online 3D CAD viewer is also built on xeogl v0.8. This viewer provides SolidComponents customers with an interactive 3D preview of each product within their online product catalog. 
