@@ -66,7 +66,7 @@ The **BIMData.io** 3D BIM viewer is built on  xeogl v0.8. The viewer loads IFC m
 
 The **SolidComponents** online 3D CAD viewer is also built on xeogl v0.8. This viewer provides SolidComponents customers with an interactive 3D preview of each product within their online product catalog. 
 
-[[Read more >>](http://xeolabs.com/portfolio/solidcomponents-viewer)]
+[[Read more >>](https://www.solidcomponents.com/)]
 
 # New Features
 
