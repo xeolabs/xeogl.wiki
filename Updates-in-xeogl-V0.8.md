@@ -465,7 +465,7 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 ## Simplified boundary management
 
-Bounding box management in xeogl v0.8 has been simplified to track just the World-space AABB of each [Scene](xeogl.org/docs/classes/Scene.html), [Model](xeogl.org/docs/classes/Model.html), [Object](xeogl.org/docs/classes/Object.html) and [Geometry](xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
+xeogl v0.8 provides only the World-space AABB of each [Scene](xeogl.org/docs/classes/Scene.html), [Model](xeogl.org/docs/classes/Model.html), [Object](xeogl.org/docs/classes/Object.html) and [Geometry](xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
 
 ````javascript
 var aabb1 = myScene.aabb;         // Boundary of a xeogl.Scene
@@ -474,7 +474,9 @@ var aabb3 = myObject.aabb;        // Boundary of a xeogl.Object
 var aabb4 = myMesh.geometry.aabb; // Boundary of a xeogl.Geometry
 ````
 
-We can subscribe to boundary updates as shown below. Note that the updated boundaries are not passed to our callbacks. Instead, our callbacks need to get them from the target components. This allows xeogl to defer calculation of the boundaries, to lazy-calculate them at the point that we actually get them. Boundaries could be continuously updating, and we may only be occasionally interested in using them (eg. perhaps every Nth frame), so this potentially saves wasted boundary recalculations. 
+We can subscribe to boundary updates as shown below. Note that the updated boundaries are not passed to our callbacks. Instead, our callbacks need to get them from the target components. This allows xeogl to defer calculation of the boundaries, to lazy-calculate them at the point that we actually get them. 
+
+The reason is that boundaries could be continuously updating, so this saves xeogl from calculating boundaries that are never used, or use only periodically (eg. every Nth frame). 
 
 ````javascript
 myScene.on("boundary", function() {
