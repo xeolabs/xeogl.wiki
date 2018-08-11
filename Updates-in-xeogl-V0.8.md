@@ -33,12 +33,12 @@ This release simplifies xeogl and reduces its memory footprint, allowing us to l
 
 The main changes are:
 
-* A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - *see [Scene Graphs](#scene-graphs)*.
+* A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - *(see [Scene Graphs](#scene-graphs))*.
 * Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
 * Translate, Rotate and Scale components have been removed in favor of the scene graph.
-* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements - *see [GLTFModel Enhancements](#gltfmodel-enhancements)*.
-* Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene - *see [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes) and [Globally-defined light sources](#globally-defined-light-sources)*.
-* Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model, Mesh and Geometry. Object-aligned bounding boxes (OBB) have been removed.
+* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements - *(see [GLTFModel Enhancements](#gltfmodel-enhancements))*.
+* Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene - *(see [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes) and [Globally-defined light sources](#globally-defined-light-sources))*.
+* Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model, Object and Geometry. Object-aligned bounding boxes (OBB) have been removed *(see [Simplified boundary management](#simplified-boundary-management)).*
  
 In case you need [v0.7.2](https://github.com/xeolabs/xeogl/releases/tag/v0.7.2), I've tagged v0.7.2 and archived its API docs and examples online: 
 
@@ -465,13 +465,33 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 ## Simplified boundary management
 
-Bounding box management in xeogl v0.8 has been simplified to track just the World-space AABB of each [Scene](xeogl.org/docs/classes/Scene.html), [Model](xeogl.org/docs/classes/Model.html), [Mesh](xeogl.org/docs/classes/Mesh.html) and [Geometry](xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
+Bounding box management in xeogl v0.8 has been simplified to track just the World-space AABB of each [Scene](xeogl.org/docs/classes/Scene.html), [Model](xeogl.org/docs/classes/Model.html), [Object](xeogl.org/docs/classes/Object.html) and [Geometry](xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
 
 ````javascript
 var aabb1 = myScene.aabb;         // Boundary of a xeogl.Scene
 var aabb2 = myModel.aabb;         // Boundary of a xeogl.Model
-var aabb3 = myMesh.aabb;          // Boundary of a xeogl.Mesh
+var aabb3 = myObject.aabb;        // Boundary of a xeogl.Object
 var aabb4 = myMesh.geometry.aabb; // Boundary of a xeogl.Geometry
+````
+
+We can subscribe to boundary updates as shown below. Note that the updated boundaries are not passed to our callbacks. Instead, our callbacks need to get them from the target components. This allows xeogl to defer calculation of the boundaries, to lazy-calculate them at the point that we actually get them. Boundaries could be continuously updating, and we may only be occasionally interested in using them (eg. perhaps every Nth frame), so this potentially saves wasted boundary recalculations. 
+
+````javascript
+myScene.on("boundary", function() {
+    var aabb = myScene.aabb; // <<--- Boundary is lazy-updated at this point
+});
+
+myModel.on("boundary", function() {
+    var aabb = myModel.aabb;
+});
+
+myObject.on("boundary", function() {
+    var aabb = myObject.aabb;
+});
+
+myGeometry.on("boundary", function() {
+    var aabb = myGeometry.aabb;
+});
 ````
 
 ## Removed OBJGeometry and Nintendo3DSGeometry
