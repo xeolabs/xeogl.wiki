@@ -1,5 +1,7 @@
 [![](http://xeolabs.com/images/wiki/schependomlaan.png)](http://xeogl.org/examples/#importing_gltf_Schependomlaan)
 
+Schependomlaan IFC model converted to glTF and viewed with xeogl using edge enhancement - [[run demo](http://xeogl.org/examples/#importing_gltf_Schependomlaan)] 
+
 # Contents
 
 - [V0.8 Overview](#v08-overview)
