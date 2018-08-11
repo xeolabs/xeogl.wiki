@@ -40,6 +40,8 @@ The main changes are:
 * Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene - *(see [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes) and [Globally-defined light sources](#globally-defined-light-sources))*.
 * Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model, Object and Geometry. Object-aligned bounding boxes (OBB) have been removed *(see [Simplified boundary management](#simplified-boundary-management)).*
  
+### V0.7.2 archived
+
 In case you still need [v0.7.2](https://github.com/xeolabs/xeogl/releases/tag/v0.7.2), I've tagged it and archived its API docs and examples online: 
 
 * v0.7.2 release: https://github.com/xeolabs/xeogl/releases/tag/v0.7.2
