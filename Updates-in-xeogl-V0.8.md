@@ -467,8 +467,6 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 Bounding box management in xeogl has been simplified to track just the World-space AABB of each Scene, Model and Mesh.
 
-* Object-aligned bounding boxes (OBBs) have been removed
-* Local-space and World-space AABBs only
 ````javascript
 var aabb1 = myScene.aabb;         // Boundary of a xeogl.Scene
 var aabb2 = myModel.aabb;         // Boundary of a xeogl.Model
