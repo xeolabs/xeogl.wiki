@@ -1,6 +1,6 @@
 [![](http://xeolabs.com/images/wiki/schependomlaan.png)](http://xeogl.org/examples/#importing_gltf_Schependomlaan)
 
-Schependomlaan IFC model converted to glTF and viewed with xeogl - [[run demo](http://xeogl.org/examples/#importing_gltf_Schependomlaan)] 
+Schependomlaan IFC model converted to glTF and viewed with xeogl - [[Run demo](http://xeogl.org/examples/#importing_gltf_Schependomlaan)] 
 
 # Contents
 
