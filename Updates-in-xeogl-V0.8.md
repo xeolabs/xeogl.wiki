@@ -448,7 +448,7 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 The OBJGeometry and Nintendo3DSGeometry components were Geometry subclasses that loaded themselves from OBJ and 3DS models. These are removed in v0.8 and replaced with loader functions, which are used as shown below.
 
 ````javascript
-xeogl.loadOBJGeometry(xeogl.scene, "models/obj/raptor/raptor.obj", function (geometry) {
+xeogl.loadOBJGeometry(xeogl.scene, "raptor.obj", function (geometry) {
 
     var mesh = new xeogl.Mesh({
         geometry: geometry,
@@ -467,10 +467,10 @@ xeogl.loadOBJGeometry(xeogl.scene, "models/obj/raptor/raptor.obj", function (geo
 [[Run demo](http://xeogl.org/examples/#importing_obj_raptor)]
 
 ````javascript
-xeogl.load3DSGeometry(xeogl.scene, "models/3ds/lexus.3ds", function (lexusGeometry) {
+xeogl.load3DSGeometry(xeogl.scene, "lexus.3ds", function (geometry) {
 
     var mesh = new xeogl.Mesh({
-         geometry: lexusGeometry,
+         geometry: geometry,
          material: new xeogl.PhongMaterial({
             emissive: [1, 1, 1],
             emissiveMap: new xeogl.Texture({  // .3DS has no normals so relies on emissive illumination
