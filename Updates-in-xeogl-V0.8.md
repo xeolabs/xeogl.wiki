@@ -27,7 +27,9 @@ Schependomlaan IFC model converted to glTF and viewed with xeogl - [[run demo](h
 
 # V0.8 Overview
 
-This release reduces xeogl's memory requirements and complexity, to allow you to load larger models, and to load them more quickly. **This release contains several breaking changes** but hopefully this document should help you to update your apps.
+This release simplifies xeogl and reduces its memory footprint, allowing us to load larger models, and to load them a bit more quickly.
+
+**This release contains several breaking changes** but hopefully this document should help you to update your apps.
 
 The main changes are:
 
@@ -161,6 +163,13 @@ scene.on("tick", function () {
     table.rotateX(0.3);
 });
 ````
+
+We can find our Objects by ID in a dedicated map on their Scene:
+
+````JavaScript
+var redLeg = scene.objects["yellowLeg"];
+````
+
 ### Models within object hierarchies
 
 As mentioned above, [Models](xeogl.org/docs/classes/Model.html) are [Objects](xeogl.org/docs/classes/Object.html), which allows them to be included within scene graph hierarchies, to be shown, hidden, transformed, highlighted etc. as part of the hierarchy. The example below shows three different types of Model plugged into the same hierarchy, showing how to load content from multiple formats into your scene.
@@ -170,7 +179,7 @@ As mentioned above, [Models](xeogl.org/docs/classes/Model.html) are [Objects](xe
 [[Run demo](http://xeogl.org/examples/#objects_hierarchy_models)]
 
 ```` javascript
-var models = new xeogl.Group({
+var modelsGroup = new xeogl.Group({
     rotation: [0,0,0], position: [0,0,0], scale: [1,1,1],
 
     children: [
@@ -195,8 +204,8 @@ var models = new xeogl.Group({
     ]
 });
 
-var scene = models.scene;
-var engine = scene.models["engine"];
+var scene = modelsGroup.scene;
+var engine = scene.models["engine"]; // Find model by ID
 
 scene.on("tick", function () {
     models.rotateY(.3); // Spin the whole group
