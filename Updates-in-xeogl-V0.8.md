@@ -38,7 +38,7 @@ The main changes are:
 * Translate, Rotate and Scale components have been removed in favor of the scene graph.
 * [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel Enhancements](#gltfmodel-enhancements).
 * Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene.
-* Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model and Mesh.
+* Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model, Mesh and Geometry. Object-aligned bounding boxes (OBB) have been removed.
  
 In case you need [v0.7.2](https://github.com/xeolabs/xeogl/releases/tag/v0.7.2), I've tagged v0.7.2 and archived its API docs and examples online: 
 
@@ -465,7 +465,7 @@ Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor 
 
 ## Simplified boundary management
 
-Bounding box management in xeogl has been simplified to track just the World-space AABB of each Scene, Model and Mesh.
+Bounding box management in xeogl v0.8 has been simplified to track just the World-space AABB of each [Scene](xeogl.org/docs/classes/Scene.html), [Model](xeogl.org/docs/classes/Model.html), [Mesh](xeogl.org/docs/classes/Mesh.html) and [Geometry](xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
 
 ````javascript
 var aabb1 = myScene.aabb;         // Boundary of a xeogl.Scene
