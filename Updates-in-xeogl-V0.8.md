@@ -33,11 +33,11 @@ This release simplifies xeogl and reduces its memory footprint, allowing us to l
 
 The main changes are:
 
-* A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
+* A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - *see [Scene Graphs](#scene-graphs)*.
 * Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
 * Translate, Rotate and Scale components have been removed in favor of the scene graph.
-* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. See [GLTFModel Enhancements](#gltfmodel-enhancements).
-* Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene.
+* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements - *see [GLTFModel Enhancements](#gltfmodel-enhancements)*.
+* Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene - *see [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes) and [Globally-defined light sources](#globally-defined-light-sources)*.
 * Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model, Mesh and Geometry. Object-aligned bounding boxes (OBB) have been removed.
  
 In case you need [v0.7.2](https://github.com/xeolabs/xeogl/releases/tag/v0.7.2), I've tagged v0.7.2 and archived its API docs and examples online: 
