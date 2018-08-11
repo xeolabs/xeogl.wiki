@@ -473,7 +473,7 @@ xeogl.load3DSGeometry(xeogl.scene, "lexus.3ds", function (geometry) {
          geometry: geometry,
          material: new xeogl.PhongMaterial({
             emissive: [1, 1, 1],
-            emissiveMap: new xeogl.Texture({  // .3DS has no normals so relies on emissive illumination
+            emissiveMap: new xeogl.Texture({ 
                 src: "models/3ds/lexus.jpg"
             })
         }),
