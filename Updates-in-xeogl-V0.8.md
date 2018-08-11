@@ -33,10 +33,10 @@ This release simplifies xeogl and reduces its memory footprint, allowing us to l
 
 The main changes are:
 
-* A conventional scene graph [Object](xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - *(see [Scene Graphs](#scene-graphs))*.
-* Renamed ````Entity```` to [Mesh](xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
+* A conventional scene graph [Object](http://xeogl.org/docs/classes/Object.html) hierachy, in which each Object defines its local modeling transform - *(see [Scene Graphs](#scene-graphs))*.
+* Renamed ````Entity```` to [Mesh](http://xeogl.org/docs/classes/Mesh.html), which also subclasses [Object](http://xeogl.org/docs/classes/Object.html) in order to plug into the scene graph.
 * Translate, Rotate and Scale components have been removed in favor of the scene graph.
-* [GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements - *(see [GLTFModel Enhancements](#gltfmodel-enhancements))*.
+* [GLTFModels](http://xeogl.org/docs/classes/GLTFModel.html) are now [Objects](http://xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](http://xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements. They can also be configured with a callback to determine how their child [Object](http://xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements - *(see [GLTFModel Enhancements](#gltfmodel-enhancements))*.
 * Components for light sources and user clipping planes now apply globally. Just instantiate them to apply them to the scene - *(see [Globally-defined custom clipping planes](#globally-defined-custom-clipping-planes) and [Globally-defined light sources](#globally-defined-light-sources))*.
 * Simpler boundary tracking - reduced to the World-space AABB of each Scene, Model, Object and Geometry. Object-aligned bounding boxes (OBB) have been removed *(see [Simplified boundary management](#simplified-boundary-management)).*
  
@@ -72,11 +72,11 @@ The **SolidComponents** online 3D CAD viewer is also built on xeogl v0.8. This v
 
 ## Scene graphs
 
-V0.8 introduces scene graphs. The main component for these is [Object](xeogl.org/docs/classes/Object.html), which is subclassed by:
+V0.8 introduces scene graphs. The main component for these is [Object](http://xeogl.org/docs/classes/Object.html), which is subclassed by:
 
-* [Mesh](xeogl.org/docs/classes/Mesh.html), which represents a drawable 3D primitive. In V0.7, this component was called "Entity".
-* [Group](xeogl.org/docs/classes/Group.html), which is a composite Object that represents a group of child Objects.
-* [Model](xeogl.org/docs/classes/Model.html), which is a Group and is subclassed by [GLTFModel](xeogl.org/docs/classes/GLTFModel.html), [STLModel](xeogl.org/docs/classes/STLModel.html), [OBJModel](xeogl.org/docs/classes/OBJModel.html) etc. A Model can contain child Groups and Meshes that represent its parts.
+* [Mesh](http://xeogl.org/docs/classes/Mesh.html), which represents a drawable 3D primitive. In V0.7, this component was called "Entity".
+* [Group](http://xeogl.org/docs/classes/Group.html), which is a composite Object that represents a group of child Objects.
+* [Model](http://xeogl.org/docs/classes/Model.html), which is a Group and is subclassed by [GLTFModel](http://xeogl.org/docs/classes/GLTFModel.html), [STLModel](http://xeogl.org/docs/classes/STLModel.html), [OBJModel](http://xeogl.org/docs/classes/OBJModel.html) etc. A Model can contain child Groups and Meshes that represent its parts.
 
 As shown in the examples below, these component types can be connected into flexible scene hierarchies that contain content loaded from multiple sources and file formats.
 
@@ -175,7 +175,7 @@ var redLeg = scene.objects["yellowLeg"];
 
 ### Models within object hierarchies
 
-As mentioned above, [Models](xeogl.org/docs/classes/Model.html) are [Objects](xeogl.org/docs/classes/Object.html), which allows them to be included within scene graph hierarchies, to be shown, hidden, transformed, highlighted etc. as part of the hierarchy. The example below shows three different types of Model plugged into the same hierarchy, showing how to load content from multiple formats into your scene.
+As mentioned above, [Models](http://xeogl.org/docs/classes/Model.html) are [Objects](http://xeogl.org/docs/classes/Object.html), which allows them to be included within scene graph hierarchies, to be shown, hidden, transformed, highlighted etc. as part of the hierarchy. The example below shows three different types of Model plugged into the same hierarchy, showing how to load content from multiple formats into your scene.
 
 [![model hierarchies](http://xeolabs.com/images/wiki/modelHierarchy.png)](http://xeogl.org/examples/#objects_hierarchy_models)
 
@@ -222,7 +222,7 @@ scene.on("tick", function () {
 
 [[Run demo](http://xeogl.org/examples/#objects_entities)]
 
-In xeogl V0.8 we can organize our [Objects](xeogl.org/docs/classes/Object.html) using a generic conceptual data model that describes the semantics of our application domain. We do this by assigning "entity classes" to those Objects that we consider to be entities within our domain, and then we're able to reference those Objects according to their entity classes. Click the screenshot above to try a demo of what we can do with this mechanism.
+In xeogl V0.8 we can organize our [Objects](http://xeogl.org/docs/classes/Object.html) using a generic conceptual data model that describes the semantics of our application domain. We do this by assigning "entity classes" to those Objects that we consider to be entities within our domain, and then we're able to reference those Objects according to their entity classes. Click the screenshot above to try a demo of what we can do with this mechanism.
 
 ```` Javascript
 var boxGeometry = new xeogl.BoxGeometry();
@@ -317,9 +317,9 @@ var isYellowLegHighlighted = scene.highlightedEntities["yellowLeg"];
 
 ## GLTFModel enhancements
 
-[GLTFModels](xeogl.org/docs/classes/GLTFModel.html) are now [Objects](xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements (see [Scene Graphs](#scene-graphs)). 
+[GLTFModels](http://xeogl.org/docs/classes/GLTFModel.html) are now [Objects](http://xeogl.org/docs/classes/Object.html) that plug into the scene graph, containing child [Objects](http://xeogl.org/docs/classes/Objects.html) of their own, that represent their glTF model's ````scene```` ````node```` elements (see [Scene Graphs](#scene-graphs)). 
 
-[GLTFModels](xeogl.org/docs/classes/GLTFModel.html) can also be configured with a ````handleNode```` callback to determine how their child [Object](xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. 
+[GLTFModels](http://xeogl.org/docs/classes/GLTFModel.html) can also be configured with a ````handleNode```` callback to determine how their child [Object](http://xeogl.org/docs/classes/Object.html) hierarchies are created as they load the ````node```` elements. 
 
 ### handleNode callback
 
@@ -443,7 +443,7 @@ model.on("loaded", function () {
 
 [[Run demo](http://xeogl.org/examples/#importing_gltf_Schependomlaan)] 
 
-The [Object](xeogl.org/docs/classes/Object.html) component has a flag that emphasizes its edges, which is is inherited by its [Mesh](xeogl.org/docs/classes/Mesh.html) and [Model](xeogl.org/docs/classes/Model.html) subclasses. In this example we'll show edges on the Schependomlaan IFC model, which has been converted to glTF so that we can load it into xeogl. 
+The [Object](http://xeogl.org/docs/classes/Object.html) component has a flag that emphasizes its edges, which is is inherited by its [Mesh](http://xeogl.org/docs/classes/Mesh.html) and [Model](http://xeogl.org/docs/classes/Model.html) subclasses. In this example we'll show edges on the Schependomlaan IFC model, which has been converted to glTF so that we can load it into xeogl. 
 
 ````javascript
 var model = new xeogl.GLTFModel({
@@ -463,12 +463,12 @@ No edges | Medium edges |  Strong edges
 
 ## Transform hierarchies 
 
-Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor of a more conventional scene graph [Object](xeogl.org/docs/classes/Object.html) tree, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
+Translate, Rotate and Scale components have been removed in xeogl v0.8 in favor of a more conventional scene graph [Object](http://xeogl.org/docs/classes/Object.html) tree, in which each Object defines its local modeling transform - see [Scene Graphs](#scene-graphs).
 
 
 ## Simplified boundary management
 
-xeogl v0.8 provides only the World-space AABB of each [Scene](xeogl.org/docs/classes/Scene.html), [Model](xeogl.org/docs/classes/Model.html), [Object](xeogl.org/docs/classes/Object.html) and [Geometry](xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
+xeogl v0.8 provides only the World-space AABB of each [Scene](http://xeogl.org/docs/classes/Scene.html), [Model](http://xeogl.org/docs/classes/Model.html), [Object](http://xeogl.org/docs/classes/Object.html) and [Geometry](http://xeogl.org/docs/classes/Geometry.html). Object-aligned bounding boxes (OBB) have been removed.
 
 ````javascript
 var aabb1 = myScene.aabb;         // Boundary of a xeogl.Scene
@@ -504,7 +504,7 @@ myGeometry.on("boundary", function() {
 The OBJGeometry and Nintendo3DSGeometry components were Geometry subclasses that loaded themselves from OBJ and 3DS models. These are removed in v0.8 and replaced with loader functions, which are used as shown below.
 
 ````javascript
-xeogl.loadOBJGeometry(xeogl.scene, "raptor.obj", function (geometry) {
+xeogl.loadOBJGeometry(http://xeogl.scene, "raptor.obj", function (geometry) {
 
     var mesh = new xeogl.Mesh({
         geometry: geometry,
@@ -523,7 +523,7 @@ xeogl.loadOBJGeometry(xeogl.scene, "raptor.obj", function (geometry) {
 [[Run demo](http://xeogl.org/examples/#importing_obj_raptor)]
 
 ````javascript
-xeogl.load3DSGeometry(xeogl.scene, "lexus.3ds", function (geometry) {
+xeogl.load3DSGeometry(http://xeogl.scene, "lexus.3ds", function (geometry) {
 
     var mesh = new xeogl.Mesh({
          geometry: geometry,
@@ -588,7 +588,7 @@ Components were originally editable like this because I wanted xeogl to form the
 
 [[Run demo](http://xeogl.org/examples/#effects_clipping)]
 
-Clipping planes are now created by simply instantiating [Clip](xeogl.org/docs/classes/Clip.html) components, without attaching them to anything. The Clip components will then apply globally to all Meshes in the Scene.
+Clipping planes are now created by simply instantiating [Clip](http://xeogl.org/docs/classes/Clip.html) components, without attaching them to anything. The Clip components will then apply globally to all Meshes in the Scene.
 
 ````JavaScript
 xeogl.scene.clearClips();
@@ -651,7 +651,7 @@ new xeogl.PointLight({
 });
 ````
 
-Same thing for [ReflectionMap](xeogl.org/docs/classes/ReflectionMap.html) components:
+Same thing for [ReflectionMap](http://xeogl.org/docs/classes/ReflectionMap.html) components:
 
 ````JavaScript
 new xeogl.ReflectionMap({
@@ -667,7 +667,7 @@ new xeogl.ReflectionMap({
 });
 ````
 
-And ditto for [LightMap](xeogl.org/docs/classes/LightMap.html) components:
+And ditto for [LightMap](http://xeogl.org/docs/classes/LightMap.html) components:
 
 ```` JavaScript
 new xeogl.LightMap({
