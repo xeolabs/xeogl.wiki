@@ -208,11 +208,11 @@ var modelsGroup = new xeogl.Group({
 });
 
 var scene = modelsGroup.scene;
-var engine = scene.models["engine"]; // Find model by ID
+var engineModel = scene.models["engine"]; // Find model by ID
 
 scene.on("tick", function () {
-    models.rotateY(.3); // Spin the whole group
-    engine.rotateZ(.3); // Spin one of the models
+    modelsGroup.rotateY(.3); // Spin the whole group
+    engineModel.rotateZ(.3); // Spin one of the models
 });
 ````
 
