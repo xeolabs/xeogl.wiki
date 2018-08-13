@@ -208,7 +208,10 @@ var modelsGroup = new xeogl.Group({
 });
 
 var scene = modelsGroup.scene;
-var engineModel = scene.models["engine"]; // Find model by ID
+
+var engine = scene.models["engine"];        // Find Model by ID
+var hoverBike = scene.objects["hoverBike"]; // A Model is an Object subclass
+var f1Car = scene.components["f1Car"];      // A Model is also a Component subclass
 
 scene.on("tick", function () {
     modelsGroup.rotateY(.3); // Spin the whole group
