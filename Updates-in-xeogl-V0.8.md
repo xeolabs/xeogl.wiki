@@ -27,7 +27,7 @@ Schependomlaan IFC model converted to glTF and viewed with xeogl v0.8 - [[Run de
 
 # V0.8 Overview
 
-This release simplifies xeogl and reduces its memory footprint, allowing us to load larger models, and to load them a bit more quickly.
+This [v0.8 release](https://github.com/xeolabs/xeogl/releases/tag/v0.8) simplifies xeogl and reduces its memory footprint, allowing us to load larger models, and to load them a bit more quickly.
 
 **This release contains several breaking changes** but hopefully this document should help you to update your apps.
 
