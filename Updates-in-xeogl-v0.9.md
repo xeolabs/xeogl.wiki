@@ -1,4 +1,5 @@
 WIP
+## Getting and setting the default scene
 
 ## Anatomy of a component class definition
 
