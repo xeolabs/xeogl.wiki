@@ -12,6 +12,7 @@ Welcome to the xeogl wiki!
 
 ## Change logs
 
+* [v0.9](https://github.com/xeolabs/xeogl/wiki/Updates-in-xeogl-V0.9)
 * [v0.8](https://github.com/xeolabs/xeogl/wiki/Updates-in-xeogl-V0.8)
 * [v0.7](https://github.com/xeolabs/xeogl/wiki/Updates-in-xeogl-V0.7)
 * [v0.6](https://github.com/xeolabs/xeogl/wiki/API-Changes-7-Sep-2017)
