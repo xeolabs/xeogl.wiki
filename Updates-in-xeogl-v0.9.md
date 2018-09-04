@@ -14,6 +14,10 @@ xeogl.Skybox = class xeoglSkyBox extends xeogl.Component {
         this.active = cfg.active;
     }
 
+    get type() {
+        return "xeogl.Skybox";
+    }
+
     set size(value) {
         //...
     }
@@ -34,5 +38,17 @@ xeogl.Skybox = class xeoglSkyBox extends xeogl.Component {
         super.destroy();
     }
 };
+````
 
+````javascript
+var skybox = new xeogl.Skybox({
+    size: 2000
+});
+
+skybox.size = 3000;
+
+var scene = skybox.scene;
+skybox = scene.types["xeogl.Skybox"];
+
+skybox.destroy();
 ````
