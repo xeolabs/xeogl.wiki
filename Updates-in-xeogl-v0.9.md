@@ -45,7 +45,7 @@ var mesh = new xeogl.Mesh(someOtherScene,{
 });
 ````
  
-## Creating xeogl component classes
+## Subclassing xeogl component classes
 
 xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
 
