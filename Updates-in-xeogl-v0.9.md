@@ -1,55 +1,74 @@
-WIP
+
 ## Getting and setting the default scene
 
 ## Anatomy of a component class definition
 
 ```` javascript
-xeogl.Skybox = class xeoglSkyBox extends xeogl.Component {
+// Define the ColoredTorus component class
 
-    init(cfg) {
-        super.init(cfg);
+class ColoredTorus extends xeogl.Component {
 
-        //...
-
-        this.size = cfg.size; 
-        this.active = cfg.active;
-    }
+    // Optional
 
     get type() {
-        return "xeogl.Skybox";
+        return "xeogl.ColoredTorus";
     }
 
-    set size(value) {
-        //...
+    init(cfg) {
+
+        super.init(cfg);
+
+        // Note how each component is instantiated with a reference
+        // to this ColoredTorus, This means they will be automatically
+        // destroyed when this ColoredTorus is destroyed.
+
+        this._torus = new xeogl.Mesh(this, {
+            geometry: new xeogl.TorusGeometry(this, {radius: 2, tube: .6}),
+            material: new xeogl.MetallicMaterial(this, {
+                baseColor: [1.0, 0.5, 0.5],
+                roughness: 0.4,
+                metallic: 0.1
+            })
+        });
+
+        this.color = cfg.color;
     }
 
-    get size() {
-        //...
+    // The color of this ColoredTorus.
+
+    set color(color) {
+        this._torus.material.baseColor = color || [0.5, 0.5, 0.5];
+
+        // Fire change events for the color property
+        this.fire("color", this._torus.material.baseColor);
     }
 
-    set active(value) {
-        //...
-    }
-
-    get active() {
-        //...
+    get color() {
+        return this._torus.material.baseColor;
     }
 
     destroy() {
         super.destroy();
+        // Nothing to do here anymore!
+        // Don't even need this method here.
     }
-};
-````
+}
 
-````javascript
-var skybox = new xeogl.Skybox({
-    size: 2000
+// Instantiate a ColoredTorus (in the default xeogl.Scene)
+var coloredTorus = new ColoredTorus({
+    id: "myColoredTorus",
+    color: [0.3, 1.0, 0.3]
 });
 
-skybox.size = 3000;
+// Find all the ColoredTorus instances in the default scene
+var scene = xeogl.getDefaultScene();
+var coloredTorii = scene.types["xeogl.ColoredTorus"];
 
-var scene = skybox.scene;
-skybox = scene.types["xeogl.Skybox"];
+// Find our ColoredTorus
+coloredTorus = coloreTorii["myColoredTorus"];
 
-skybox.destroy();
+// Update the ColoredTorus color property
+coloredTorus.color = [0.3, 0.3, 1.0];
+
+coloredTorus.destroy();
 ````
