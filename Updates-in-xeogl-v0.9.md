@@ -34,7 +34,7 @@ class ColoredTorus extends xeogl.Component {
             })
         });
 
-        this.color = cfg.color;
+        this.color = cfg.color; // Calls the `color` setter defined below
     }
 
     // Properties are now defined as ES6 properties:
@@ -42,7 +42,7 @@ class ColoredTorus extends xeogl.Component {
     set color(color) {
         this._torus.material.baseColor = color || [0.5, 0.5, 0.5];
 
-        // Fire change events for the color property
+        // Fire change events for the color property, if useful.
         this.fire("color", this._torus.material.baseColor);
     }
 
