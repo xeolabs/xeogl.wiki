@@ -12,11 +12,13 @@ As mentioned, in previous versions we could get and set the default Scene via a 
 When you first read the property, behind the scenes it creates on-the-fly a default ````Scene```` and its canvas, before returning the ````Scene```` via the property:
 
 ```` javascript
+// (v0.8 and earlier)
 var myScene = xeogl.scene; // Scene and canvas created on-the-fly as we read this
 ````
 We can also explicitly set the property to a ````xeogl.Scene```` instance:
 
 ```` javascript
+// (v0.8 and earlier)
 xeogl.scene = new xeogl.Scene({ ... });
 ````
 
