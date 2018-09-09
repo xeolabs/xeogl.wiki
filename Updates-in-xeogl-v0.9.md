@@ -134,4 +134,4 @@ coloredTorus.destroy();
 * [Basic component with change events](http://xeogl.org/#examples/extending_component_change_events)
 * [Basic component with auto child component destruction](http://xeogl.org/examples/#extending_component_childCleanup)
 
-Click the VIEW SOURCE BUTTON on those examples to view their source code.
+Click the VIEW SOURCE button in those examples to view their source code.
