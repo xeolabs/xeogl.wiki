@@ -45,7 +45,9 @@ var mesh = new xeogl.Mesh(someOtherScene,{
 });
 ````
  
-## Anatomy of a component class definition
+## Creating xeogl component classes
+
+xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
 
 ```` javascript
 // Define the ColoredTorus component class
@@ -53,15 +55,17 @@ var mesh = new xeogl.Mesh(someOtherScene,{
 class ColoredTorus extends xeogl.Component {
 
     // Optional - only needed if we want to find all 
-    // ColoredTorus types in their Scene.
+    // ColoredTorus components by type in their Scene.
 
     get type() {
         return "xeogl.ColoredTorus";
     }
 
+    // The component "constructor", which initializes the component instance:
+
     init(cfg) {
 
-        super.init(cfg);
+        super.init(cfg); // Make sure you call the superclass constructor!
 
         // Note how each component is instantiated with a reference
         // to this ColoredTorus, This means they will be automatically
@@ -79,7 +83,7 @@ class ColoredTorus extends xeogl.Component {
         this.color = cfg.color;
     }
 
-    // The color of this ColoredTorus.
+    // Properties are now defined as ES6 properties:
 
     set color(color) {
         this._torus.material.baseColor = color || [0.5, 0.5, 0.5];
@@ -92,8 +96,13 @@ class ColoredTorus extends xeogl.Component {
         return this._torus.material.baseColor;
     }
 
-    // This destroy() isn't even needed since we can just use xeogl.Component.destroy(),
-    // but we'll define it to show how it's done. 
+    // The component "destructor", which releases any resources set up 
+    // by the init() method (the "constructor"). This overrides the 
+    // super class' init() method, and needs to invoke that. 
+
+    // If your subclass doesn't set up any resources, however, then you 
+    // don't need to define it, however, we'll define it here for 
+    // demonstration.
 
     destroy() {
         super.destroy();
