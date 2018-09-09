@@ -14,13 +14,6 @@ xeogl components are now ES6 classes. Therefore, if you extend those components,
 
 class ColoredTorus extends xeogl.Component {
 
-    // Optional - only needed if we want to find all 
-    // ColoredTorus components by type in their Scene.
-
-    get type() {
-        return "xeogl.ColoredTorus";
-    }
-
     // The component "constructor", which initializes the component instance:
 
     init(cfg) {
@@ -64,7 +57,7 @@ class ColoredTorus extends xeogl.Component {
     // don't need to define it, however, we'll define it here for 
     // demonstration.
 
-    destroy() {
+    destroy() { // Redundant really, since subclass ads nothing new here
         super.destroy();
     }
 }
@@ -74,13 +67,6 @@ var coloredTorus = new ColoredTorus({
     id: "myColoredTorus",
     color: [0.3, 1.0, 0.3]
 });
-
-// Find all the ColoredTorus instances in the default scene
-var scene = xeogl.getDefaultScene();
-var coloredTorii = scene.types["xeogl.ColoredTorus"];
-
-// Find our ColoredTorus
-coloredTorus = coloreTorii["myColoredTorus"];
 
 // Update the ColoredTorus color property
 coloredTorus.color = [0.3, 0.3, 1.0];
