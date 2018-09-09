@@ -18,7 +18,7 @@ class ColoredTorus extends xeogl.Component {
 
     init(cfg) {
 
-        super.init(cfg); // Make sure you call the superclass constructor!
+        super.init(cfg); // Make sure you call the super class constructor!
 
         // Note how each component is instantiated with a reference
         // to this ColoredTorus. This means they will inherit this 
@@ -52,14 +52,14 @@ class ColoredTorus extends xeogl.Component {
 
     // The component "destructor", which releases any resources set up 
     // by the init() method (the "constructor"). This overrides the 
-    // super class' init() method, and needs to invoke that. 
+    // super class' destroy() method, and needs to invoke that super method. 
 
     // If your subclass doesn't set up any resources, however, then you 
     // don't need to define it, however, we'll define it here for 
     // demonstration.
 
     destroy() { // Redundant really, since subclass ads nothing new here
-        super.destroy();
+        super.destroy(); // Make sure you call the super class destructor!
     }
 }
 
