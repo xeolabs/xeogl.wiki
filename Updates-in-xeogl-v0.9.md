@@ -1,51 +1,8 @@
+[WORK IN PROGRESS]
 
 ## Getting and setting the default scene
 
 In v0.8 we can set and get the current default ````xeogl.Scene```` via the static ````xeogl.scene```` property. In v0.9, I've just replaced that property with ````xeogl.getDefaultScene()```` and ````xeogl.setDefaultScene( myScene )````. 
-
-### Background
-
-Here's a little reminder of how this default ````xeogl.Scene```` mechanism works. 
-
-As mentioned, in previous versions we could get and set the default Scene via a writable property on the xeogl namespace.
-
-When you first read the property, behind the scenes it creates on-the-fly a default ````Scene```` and its canvas, before returning the ````Scene```` via the property:
-
-```` javascript
-// (v0.8 and earlier)
-var myScene = xeogl.scene; // Scene and canvas created on-the-fly as we read this
-````
-We can also explicitly set the property to a ````xeogl.Scene```` instance:
-
-```` javascript
-// (v0.8 and earlier)
-xeogl.scene = new xeogl.Scene({ ... });
-````
-
-Any components we create without specifying their ````Scene```` will be created within the default ````Scene````. When we create a component without having first read or set that ````xeogl.scene```` property, then the default ````xeogl.Scene```` will be created implicitly, on-the-fly, and ````xeogl.scene```` will be set to it.
-
-```` javascript
-// Since we already read that xeogl.scene property, and hence created the 
-// default xeogl.Scene, these particular components will be created within that xeogl.Scene.
-var mesh = new xeogl.Mesh({
-    geometry: new xeogl.TorusGeometry(),
-    material: new xeogl.MetallicMaterial({
-        baseColor: [1.0, 0.0, 0.0]
-    })
-});
-````
-BTW if we really want to specify which ````xeogl.Scene```` to add our components to, we can always supply that ````xeogl.Scene```` to their constructors:
-
-```` javascript
-// Since we already read that xeogl.scene property, and hence created the 
-// default xeogl.Scene, these particular components will be created within that xeogl.Scene.
-var mesh = new xeogl.Mesh(someOtherScene,{
-    geometry: new xeogl.TorusGeometry(someOtherScene,),
-    material: new xeogl.MetallicMaterial(someOtherScene,{
-        baseColor: [1.0, 0.0, 0.0]
-    })
-});
-````
  
 ## Subclassing xeogl component classes
 
