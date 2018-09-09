@@ -21,8 +21,9 @@ class ColoredTorus extends xeogl.Component {
         super.init(cfg); // Make sure you call the superclass constructor!
 
         // Note how each component is instantiated with a reference
-        // to this ColoredTorus. This means they will inherit this ColoredTorus' Scene,
-        // and will be automatically destroyed when this ColoredTorus is destroyed.
+        // to this ColoredTorus. This means they will inherit this 
+        // ColoredTorus' Scene, and will be automatically destroyed 
+        // when this ColoredTorus is destroyed.
 
         this._torus = new xeogl.Mesh(this, {
             geometry: new xeogl.TorusGeometry(this, {radius: 2, tube: .6}),
