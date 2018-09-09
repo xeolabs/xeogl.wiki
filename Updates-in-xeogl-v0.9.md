@@ -127,3 +127,9 @@ coloredTorus.color = [0.3, 0.3, 1.0];
 
 coloredTorus.destroy();
 ````
+
+### Examples
+
+* [Basic component subclass](http://xeogl.org/examples/extending_component_basic.html)
+* [Basic component with change events](http://xeogl.org/examples/extending_component_change_events.html)
+* [Basic component with auto child component destruction](http://xeogl.org/examples/extending_component_childCleanup.html)
