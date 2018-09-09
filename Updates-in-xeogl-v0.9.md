@@ -8,7 +8,8 @@
 
 class ColoredTorus extends xeogl.Component {
 
-    // Optional
+    // Optional - only needed if we want to find all 
+    // ColoredTorus types in their Scene.
 
     get type() {
         return "xeogl.ColoredTorus";
@@ -47,10 +48,11 @@ class ColoredTorus extends xeogl.Component {
         return this._torus.material.baseColor;
     }
 
+    // This destroy() isn't even needed since we can just use xeogl.Component.destroy(),
+    // but we'll define it to show how it's done. 
+
     destroy() {
         super.destroy();
-        // Nothing to do here anymore!
-        // Don't even need this method here.
     }
 }
 
