@@ -1,4 +1,5 @@
 [WORK IN PROGRESS]
+[TODO: Copy in some notes from the ES6 issue ticket: https://github.com/xeolabs/xeogl/issues/272]
 
 ## Getting and setting the default scene
 
