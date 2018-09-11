@@ -91,4 +91,12 @@ coloredTorus.color = [0.3, 0.3, 1.0];
 
 coloredTorus.destroy();
 ````
-* We don't need to provide a ````type```` property on our classes anymore, unless you really need that to check their class.
+* We don't need to provide a ````type```` property on our classes anymore, unless you really need that to check their class types. When you don't provide that, your subclasses will just inherit the ````type```` of their superclasses, which is fine for most purposes. 
+
+## Removed some example component subclasses
+
+To keep the maintenance overhead manageable, these classes were removed from the bundled examples:
+
+* HeighMapGeometry - a subclass of xeogl.Geometry which generated a heightmap from a texture.
+
+
