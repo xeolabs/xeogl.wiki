@@ -89,3 +89,5 @@ coloredTorus.color = [0.3, 0.3, 1.0];
 
 coloredTorus.destroy();
 ````
+* We don't need to provide a ````type```` property on our classes anymore, unless you really need that to check their class.
+* Like THREE.js, only the core components are ES6 modules. The non-core component subclasses bundled with examples are also of course ES6 classes, but are regular JS files instead of modules, so that we can just include them in pages using ````<script>```` tags. When you need to use those in your apps, you should make your own ES6 modules based on them. 
