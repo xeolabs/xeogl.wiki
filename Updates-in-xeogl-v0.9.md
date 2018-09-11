@@ -5,6 +5,8 @@
 
 In v0.9 all core components are now implemented as ES6 classes. Therefore, when you need to extend xeogl by subclassing those, your subclasses will also be ES6 classes (see below). This turned out to be a win in terms of clean code and modularity. 
 
+Like THREE.js, only the core components are ES6 modules. The non-core component subclasses bundled with examples are also of course ES6 classes, but are regular JS files instead of modules, so that we can just include them in pages using ````<script>```` tags. When you need to use those in your apps, you should make your own ES6 modules based on them. 
+
 We're still using YUIDoc to generate API docs, since that's got all the tags we need to support an object-oriented API. In future, we may switch to [ESDoc](https://esdoc.org/), however that's a pretty big job since many tags in the API comments will need to be converted. 
 
 ## Using Gulp to build
@@ -90,4 +92,3 @@ coloredTorus.color = [0.3, 0.3, 1.0];
 coloredTorus.destroy();
 ````
 * We don't need to provide a ````type```` property on our classes anymore, unless you really need that to check their class.
-* Like THREE.js, only the core components are ES6 modules. The non-core component subclasses bundled with examples are also of course ES6 classes, but are regular JS files instead of modules, so that we can just include them in pages using ````<script>```` tags. When you need to use those in your apps, you should make your own ES6 modules based on them. 
