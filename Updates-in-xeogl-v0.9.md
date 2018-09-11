@@ -2,7 +2,7 @@
 
 - [V0.9 Overview](#v09-overview)
 - [ES6 classes](#es6-classes)
-- [Gulp to build](#gulp-to-build)
+- [Gulp to build](#building-with-gulp)
 - [Getting and setting the default scene](#getting-and-setting-the-default-scene)
 - [Subclassing components](#subclassing-components)
 - [Removed example component subclasses](#removed-example-component-subclasses)
