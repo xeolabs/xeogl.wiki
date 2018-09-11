@@ -1,13 +1,28 @@
 [WORK IN PROGRESS]
 [TODO: Copy in some notes from the ES6 issue ticket: https://github.com/xeolabs/xeogl/issues/272]
 
+## Converted to ES6 classes
+
+In v0.9 all core components are now implemented as ES6 classes. Therefore, when you need to extend xeogl by subclassing those, your subclasses will also be ES6 classes (see below). This turned out to be a win in terms of clean code and modularity. 
+
+We're still using YUIDoc to generate API docs, since that's got all the tags we need to support an object-oriented API. In future, we may switch to [ESDoc](https://esdoc.org/), however that's a pretty big job since many tags in the API comments will need to be converted. 
+
+## Using Gulp to build
+
+In v0.9 we're now using [Gulp](https://gulpjs.com/) and [Rollup](https://rollupjs.org/guide/en) to build the xeogl binaries. 
+
+This builds two versions of xeogl in the ````build```` directory:
+
+1. xeogl.js - a [UMD](http://bob.yexley.net/umd-javascript-that-runs-anywhere/) module
+2. xeogl.module.js - an [ES6](http://exploringjs.com/es6/ch_modules.html) module 
+
 ## Getting and setting the default scene
 
 In v0.8 we can set and get the current default ````xeogl.Scene```` via the static ````xeogl.scene```` property. In v0.9, I've just replaced that property with ````xeogl.getDefaultScene()```` and ````xeogl.setDefaultScene( myScene )````. 
  
-## Subclassing xeogl component classes
+## Subclassing components
 
-xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
+As mentioned, xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
 
 ```` javascript
 // Define the ColoredTorus component class
