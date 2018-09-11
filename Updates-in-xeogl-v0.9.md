@@ -1,7 +1,7 @@
 [WORK IN PROGRESS]
 [TODO: Copy in some notes from the ES6 issue ticket: https://github.com/xeolabs/xeogl/issues/272]
 
-## Converted to ES6 classes
+ES6 classes
 
 In v0.9 all core components are now implemented as ES6 classes. Therefore, when you need to extend xeogl by subclassing those, your subclasses will also be ES6 classes (see below). This turned out to be a win in terms of clean code and modularity. 
 
@@ -9,7 +9,7 @@ Like THREE.js, only the core components are ES6 modules. The non-core component 
 
 We're still using YUIDoc to generate API docs, since that's got all the tags we need to support an object-oriented API. In future, we may switch to [ESDoc](https://esdoc.org/), however that's a pretty big job since many tags in the API comments will need to be converted. 
 
-## Using Gulp to build
+## Gulp to build
 
 In v0.9 we're now using [Gulp](https://gulpjs.com/) and [Rollup](https://rollupjs.org/guide/en) to build the xeogl binaries. 
 
@@ -119,7 +119,7 @@ coloredTorus.destroy();
 ````
 * We don't need to provide a ````type```` property on our classes anymore, unless you really need that to check their class types. When you don't provide that, your subclasses will just inherit the ````type```` of their superclasses, which is fine for most purposes. 
 
-## Removed some example component subclasses
+## Removed example component subclasses
 
 To keep the maintenance overhead manageable, these classes were removed from the bundled examples:
 
