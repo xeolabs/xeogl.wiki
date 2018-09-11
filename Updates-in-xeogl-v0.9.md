@@ -1,7 +1,19 @@
-[WORK IN PROGRESS]
-[TODO: Copy in some notes from the ES6 issue ticket: https://github.com/xeolabs/xeogl/issues/272]
+# Contents
 
-ES6 classes
+- [V0.9 Overview](#v09-overview)
+- [ES6 classes](#es6-classes)
+- [Gulp to build](#gulp-to-build)
+- [Getting and setting the default scene](#getting-and-setting-the-default-scene)
+- [Subclassing components](#subclassing-components)
+- [Removed example component subclasses](#removed-example-component-subclasses)
+
+# V0.9 Overview
+
+This [v0.9 release](https://github.com/xeolabs/xeogl/releases/tag/v0.9) essentially upgrades xeogl to ES6, which lets us more easily integrate it with our modern JavaScript apps. It also contains one small API change, which was required in order to be able to modularize the library and build it using [Rollup](https://rollupjs.org/guide/en).
+
+## ES6 classes
+
+(_See issue [272](https://github.com/xeolabs/xeogl/issues/272])_)
 
 In v0.9 all core components are now implemented as ES6 classes. Therefore, when you need to extend xeogl by subclassing those, your subclasses will also be ES6 classes (see below). This turned out to be a win in terms of clean code and modularity. 
 
