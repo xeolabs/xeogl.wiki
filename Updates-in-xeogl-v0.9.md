@@ -44,7 +44,7 @@ var theDefaultScene = xeogl.getDefaultScene();
 // Set the default scene
 xeogl.setDefaultScene( new xeogl.Scene({... }) );
 ````
-The reason for this is simply that the ````xeogl```` namespace is constructed by a file that ````exports```` all the members of that namespace, and we're not able to export an object property. So to upgrade your apps, just search for all occurrences of ````xeogl.scene```` in your code and convert accordingly.
+The reason for this is simply that the ````xeogl```` namespace is constructed by a file (````src/xeogl.js````) that ````exports```` all the members of that namespace, and we're not able to export an object property. So to upgrade your apps, just search for all occurrences of ````xeogl.scene```` in your code and convert accordingly.
 
 ## Subclassing components
 
