@@ -21,7 +21,7 @@ Like THREE.js, only the core components are ES6 modules. The non-core component 
 
 We're still using YUIDoc to generate API docs, since that's got all the tags we need to support an object-oriented API. In future, we may switch to [ESDoc](https://esdoc.org/), however that's a pretty big job since many tags in the API comments will need to be converted. 
 
-## Gulp to build
+## Building with Gulp
 
 In v0.9 we're now using [Gulp](https://gulpjs.com/) and [Rollup](https://rollupjs.org/guide/en) to build the xeogl binaries. 
 
