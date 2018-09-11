@@ -22,6 +22,30 @@ This builds two versions of xeogl in the ````build```` directory:
 
 In v0.8 we can set and get the current default ````xeogl.Scene```` via the static ````xeogl.scene```` property. In v0.9, I've just replaced that property with ````xeogl.getDefaultScene()```` and ````xeogl.setDefaultScene( myScene )````. 
  
+In v0.8 (EC5), it was:
+
+````javascript
+// Get default scene, internally creating first if needed
+var theDefaultScene = xeogl.scene; 
+
+// Set the default scene
+xeogl.scene = new xeogl.Scene({... });
+
+// Subsequently created components will be within xeogl.scene
+// if no scene is explicitly provided for them.
+````
+
+Now in v0.9 (EC6) it is:
+
+````javascript
+// Get default scene, internally creating first if needed
+var theDefaultScene = xeogl.getDefaultScene(); 
+
+// Set the default scene
+xeogl.setDefaultScene( new xeogl.Scene({... }) );
+````
+The reason for this is simply that the ````xeogl```` namespace is constructed by a file that ````exports```` all the members of that namespace, and we're not able to export an object property. So to upgrade your apps, just search for all occurrences of ````xeogl.scene```` in your code and convert accordingly.
+
 ## Subclassing components
 
 As mentioned, xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
