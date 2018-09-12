@@ -1,3 +1,5 @@
+[![](http://xeolabs.com/images/wiki/gearbox.png)](http://xeogl.org/examples/#effects_demo_gearbox)
+
 # Contents
 
 - [V0.9 Overview](#v09-overview)
