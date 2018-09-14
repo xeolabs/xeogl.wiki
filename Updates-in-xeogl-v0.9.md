@@ -1,4 +1,6 @@
-[![](http://xeolabs.com/images/wiki/nerves.png)](http://xeogl.org/examples/#importing_gltf_nerves)
+[![](http://xeolabs.com/images/wiki/nerves.png)](http://xeogl.org/examples/#importing_gltf_Nerves)
+
+Annotated hand anatomy model loaded from glTF - [[Run demo](http://xeogl.org/examples/#importing_gltf_Nerves)] 
 
 # Contents
 
