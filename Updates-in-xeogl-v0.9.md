@@ -1,4 +1,4 @@
-[![](http://xeolabs.com/images/wiki/gearbox.png)](http://xeogl.org/examples/#effects_demo_gearbox)
+[![](http://xeolabs.com/images/wiki/nerves.png)](http://xeogl.org/examples/#importing_gltf_nerves)
 
 # Contents
 
