@@ -17,7 +17,7 @@ This [v0.9 release](https://github.com/xeolabs/xeogl/releases/tag/v0.9) essentia
 
 ## ES6 classes
 
-(_See issue [272](https://github.com/xeolabs/xeogl/issues/272])_)
+(_See issue [272](https://github.com/xeolabs/xeogl/issues/272#issue-355641876)_)
 
 In v0.9 all core components are now implemented as ES6 classes. Therefore, when you need to extend xeogl by subclassing those, your subclasses will also be ES6 classes (see below). This turned out to be a win in terms of clean code and modularity. 
 
