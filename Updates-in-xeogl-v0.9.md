@@ -139,6 +139,5 @@ coloredTorus.destroy();
 
 To keep the maintenance overhead manageable, these classes were removed from the bundled examples:
 
-* HeighMapGeometry - a subclass of xeogl.Geometry which generated a heightmap from a texture.
-
+* HeighMapGeometry - a subclass of xeogl.Geometry which generated a heightmap from a texture. 
 
