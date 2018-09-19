@@ -49,6 +49,12 @@ xeogl.scene = new xeogl.Scene({... });
 
 // Subsequently created components will be within xeogl.scene
 // if no scene is explicitly provided for them.
+
+var myObject = new xeogl.Mesh({
+    geometry: new xeogl.TorusGeometry({... }),
+    material: new xeogl.MetallicMaterial({ ... }),
+    //...
+});
 ````
 
 Now in v0.9 (EC6) it is:
@@ -59,6 +65,13 @@ var theDefaultScene = xeogl.getDefaultScene();
 
 // Set the default scene
 xeogl.setDefaultScene( new xeogl.Scene({... }) );
+
+// Create an object in the default scene
+var myObject = new xeogl.Mesh({
+    geometry: new xeogl.TorusGeometry({... }),
+    material: new xeogl.MetallicMaterial({ ... }),
+    //...
+});
 ````
 The reason for this is simply that the ````xeogl```` namespace is constructed by a file (````src/xeogl.js````) that ````exports```` all the members of that namespace, and we're not able to export an object property. 
 
