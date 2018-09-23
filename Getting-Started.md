@@ -50,9 +50,8 @@ the Mesh to fall back on the [Scene](http://xeogl.org/docs/classes/Scene.html)'s
 Animate [Scenes]() by updating properties on their components.
 
 ````javascript
-material.on("diffuse", function(value) {
-    console.log("Material diffuse is now: " + value);
-});
+material.diffuse = [1.0, 1.0, 0.0];
+material.alpha = 0.5;
 ````
 Likewise, you can update properties on any of the Scene's components, such as the 
 default [Camera](http://xeogl.org/docs/classes/Camera.html), which we'll orbit a little bit on each frame:
