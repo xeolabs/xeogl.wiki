@@ -79,7 +79,7 @@ So to upgrade your apps, just search for all occurrences of ````xeogl.scene```` 
 
 ## Subclassing components
 
-As mentioned, xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
+xeogl components are now ES6 classes. Therefore, if you extend those components, your subclasses will now look like this:
 
 ```` javascript
 // Define the ColoredTorus component class
