@@ -2,6 +2,15 @@ Support custom drawables
 
 I've exposed extension points within xeogl's core WebGL renderer, to allow us to create custom "drawables" that plug into the renderer. 
 
+Drawable API
+
+You can now define your own drawable components, to plug into xeogl's WebGL renderer.
+
+The (virtual) Drawable interface defines the contract that your drawable components must implement.
+
+* **isDrawable():boolean** Returns true to indicate that the component implements the Drawable interface.
+* **isStateSortable():boolean** Returns ````true```` if the component should be drawn in order relative to other Drawables that also have this method, which also returns ````true````.
+
 Extending picking to support custom drawables
 
 ````javascript
