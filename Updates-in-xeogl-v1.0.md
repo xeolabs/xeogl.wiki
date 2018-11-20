@@ -15,6 +15,8 @@ The (virtual) Drawable interface defines the contract that your drawable compone
 * **needDrawTransparentFill():boolean** Returns true if the drawable needs to be drawn solid and transparent.
 * **needDrawOpaqueEdges():boolean** Returns true if the drawable needs its edges drawn opaque.
 
+TODO: Add needDrawTransparentFill etc - eg. don;t rely on 'transparent' property, because BigModel `transparent` can be set while it contains BigModelMeshes that are not transparent.
+
 Extending picking to support custom drawables
 
 ````javascript
