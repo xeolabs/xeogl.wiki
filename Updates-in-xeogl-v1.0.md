@@ -10,6 +10,8 @@ The (virtual) Drawable interface defines the contract that your drawable compone
 
 * **isDrawable():boolean** Returns true to indicate that the component implements the Drawable interface.
 * **isStateSortable():boolean** Returns ````true```` if the component should be drawn in order relative to other Drawables that also have this method, which also returns ````true````.
+* **stateSortCompare(drawable1, drawable2):number** Comparison function for sorting the drawable component relative to other drawables of the same class.
+
 
 Extending picking to support custom drawables
 
