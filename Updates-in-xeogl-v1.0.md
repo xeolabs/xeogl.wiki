@@ -1,3 +1,7 @@
+Picking enhancements
+
+TODO: describe new PickResult class.
+
 Support custom drawables
 
 I've exposed extension points within xeogl's core WebGL renderer, to allow us to create custom "drawables" that plug into the renderer. 
